@@ -23,6 +23,7 @@ val omnibotImageBaseUrl = prop("OMNIBOT_IMAGE_BASE_URL")
 val omnibotImageModel = prop("OMNIBOT_IMAGE_MODEL")
     .ifBlank { "gpt-image-2" }
 val omnibotImageApiKey = prop("OMNIBOT_IMAGE_API_KEY")
+val isPublicRelease = prop("OMNIBOT_PUBLIC_RELEASE") == "1"
 val omnibotBaseUrl = prop("OMNIBOT_BASE_URL")
 val omnibotCloudUrl = prop("OMNIBOT_CLOUD_URL").ifBlank { "https://na.omnimind.com.cn" }
 val appUpdateWorkerUrl = prop("OMNIBOT_UPDATE_WORKER_URL")
@@ -33,6 +34,22 @@ val llmThuApiKey = prop("LLMTHU_API_KEY")
 val llmThuModel = prop("LLMTHU_MODEL")
     .ifBlank { "GLM-5.1" }
 val bundleLlmThuProvider = prop("OOB_BUNDLE_LLMTHU_PROVIDER") == "1"
+if (isPublicRelease) {
+    require(omnibotImageApiKey.isBlank() && llmThuApiKey.isBlank() && !bundleLlmThuProvider) {
+        "Public release builds must not embed private API keys; configure providers at runtime instead."
+    }
+}
+val defaultVersionName = "0.7.0.6"
+val defaultVersionCode = 22
+val configuredVersionName = prop("OMNIBOT_VERSION_NAME").ifBlank { defaultVersionName }
+val configuredVersionCode = prop("OMNIBOT_VERSION_CODE").ifBlank { defaultVersionCode.toString() }.toIntOrNull()
+    ?: error("OMNIBOT_VERSION_CODE must be a positive integer")
+require(configuredVersionCode in 1..2_100_000_000) {
+    "OMNIBOT_VERSION_CODE must be between 1 and 2100000000"
+}
+require(configuredVersionName.isNotBlank() && configuredVersionName.length <= 100) {
+    "OMNIBOT_VERSION_NAME must be non-empty and at most 100 characters"
+}
 val omnibotProfile = prop("OMNIBOT_PROFILE").ifBlank { "main" }
 require(omnibotProfile in setOf("main", "investor")) {
     "OMNIBOT_PROFILE must be main or investor: $omnibotProfile"
@@ -203,8 +220,8 @@ android {
         minSdk = 29
         targetSdk = 37
         // Keep the Android version code monotonic for installable updates.
-        versionCode = 22
-        versionName = "0.7.0.6"
+        versionCode = configuredVersionCode
+        versionName = configuredVersionName
         buildConfigField("String", "IMAGE_BASE_URL", buildConfigString(omnibotImageBaseUrl))
         buildConfigField("String", "CLOUD_URL", buildConfigString(omnibotCloudUrl))
         buildConfigField("String", "IMAGE_MODEL", buildConfigString(omnibotImageModel))

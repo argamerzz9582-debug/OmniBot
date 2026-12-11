@@ -14,8 +14,8 @@ permissions:
   contents: read
 
 env:
-  JAVA_VERSION: '21'
-  NODE_VERSION: '22'
+  JAVA_VERSION: '21.0.8'
+  NODE_VERSION: '22.12.0'
   PNPM_VERSION: '10.28.0'
   FLUTTER_VERSION: '3.50.1'
   # API 37 is published by sdkmanager as the minor-version package 37.0.
@@ -29,14 +29,14 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           fetch-depth: 0
           submodules: false
 
       - name: Secret scan (gitleaks)
         if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
-        uses: gitleaks/gitleaks-action@v2
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2.3.9
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}
@@ -46,47 +46,57 @@ jobs:
         run: echo "Skipping gitleaks for fork PRs because repository secrets are not available to pull_request workflows from forks."
 
       - name: Set up JDK 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
         with:
           distribution: temurin
           java-version: ${{ env.JAVA_VERSION }}
 
       - name: Set up pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
         with:
           version: ${{ env.PNPM_VERSION }}
           run_install: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: pnpm
           cache-dependency-path: webchat/pnpm-lock.yaml
+
+      - name: Release versioning tests
+        run: node --test scripts/resolve-release-version.test.mjs scripts/build-local-release.test.mjs
+
+      - name: WebChat tests and typecheck
+        working-directory: webchat
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm test
+          pnpm run typecheck
 
       - name: Verify app-update Worker and models.dev sync
         working-directory: workers/app-update-worker
         run: npm test
 
       - name: Validate Gradle wrappers
-        uses: gradle/actions/wrapper-validation@v4
+        uses: gradle/actions/wrapper-validation@748248ddd2a24f49513d8f472f81c3a07d4d50e1 # v4.4.4
         with:
           allow-checksums: ${{ env.ALLOWED_THIRD_PARTY_WRAPPER_SHA }}
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@748248ddd2a24f49513d8f472f81c3a07d4d50e1 # v4.4.4
         with:
           validate-wrappers: false
 
       - name: Set up Flutter
-        uses: subosito/flutter-action@v2
+        uses: subosito/flutter-action@fd55f4c5af5b953cc57a2be44cb082c8f6635e8e # v2.21.0
         with:
           channel: stable
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3.2.2
         with:
           # The legacy "tools" package was removed from Google's SDK
           # repository; only platform-tools is needed from the defaults.
@@ -94,7 +104,7 @@ jobs:
 
       - name: Cache Android SDK platform
         id: cache-android-platform
-        uses: actions/cache@v4
+        uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809 # v4.2.4
         with:
           path: |
             ${{ env.ANDROID_SDK_ROOT }}/platforms/android-${{ env.ANDROID_PLATFORM_VERSION }}
@@ -109,7 +119,7 @@ jobs:
 
       - name: Cache Android NDK
         id: cache-android-ndk
-        uses: actions/cache@v4
+        uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809 # v4.2.4
         with:
           path: |
             ${{ env.ANDROID_SDK_ROOT }}/ndk/${{ env.NDK_VERSION }}
@@ -144,6 +154,14 @@ jobs:
           ./gradlew --no-daemon --parallel --build-cache --max-workers=2
           -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED"
           :app:testDevelopStandardDebugUnitTest
+          :baselib:testDebugUnitTest
+          :assists:testDebugUnitTest
+          :androidgui:testDebugUnitTest
+          :uikit:testDebugUnitTest
+          :omniflow-android:testDebugUnitTest
+          :core:main:testDebugUnitTest
+          :core:terminal-emulator:testDebugUnitTest
+          :core:terminal-view:testDebugUnitTest
           :app:lintDevelopStandardDebug
           :app:assembleDevelopStandardDebug
           -Ptarget=lib/main_standard.dart

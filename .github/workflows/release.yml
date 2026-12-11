@@ -7,24 +7,23 @@ on:
   workflow_dispatch:
     inputs:
       tag_name:
-        description: 'Optional release tag to create/update. Leave empty to upload artifacts only.'
+        description: 'Optional new version tag (for example v1.2.3). Leave empty to generate a unique tag.'
         required: false
         type: string
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: release-${{ github.workflow }}-${{ github.ref }}
+  group: release-${{ inputs.tag_name || github.ref }}
   cancel-in-progress: false
 
 env:
-  JAVA_VERSION: '21'
-  NODE_VERSION: '22'
+  JAVA_VERSION: '21.0.8'
+  NODE_VERSION: '22.12.0'
   PNPM_VERSION: '10.28.0'
   FLUTTER_VERSION: '3.50.1'
   ANDROID_BUILD_TOOLS_VERSION: '36.0.0'
-  # API 37 is published by sdkmanager as the minor-version package 37.0.
   ANDROID_PLATFORM_VERSION: '37.0'
   ANDROID_CMAKE_VERSION: '3.22.1'
   NDK_VERSION: '28.2.13676358'
@@ -32,149 +31,92 @@ env:
 
 jobs:
   build:
+    name: Build and verify production APK
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    permissions:
+      contents: read
+    outputs:
+      release_tag: ${{ steps.release_ref.outputs.release_tag }}
+      version_name: ${{ steps.release_ref.outputs.version_name }}
+      version_code: ${{ steps.release_ref.outputs.version_code }}
+      safe_ref_name: ${{ steps.release_ref.outputs.safe_ref_name }}
+      apk_name: ${{ steps.release_ref.outputs.apk_name }}
+      source_sha: ${{ steps.release_ref.outputs.source_sha }}
+      cert_sha256: ${{ steps.signing.outputs.cert_sha256 }}
+      release_track: ${{ steps.release_ref.outputs.release_track }}
+      prerelease: ${{ steps.release_ref.outputs.prerelease }}
+      backend_configured: ${{ steps.backend.outputs.configured }}
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           fetch-depth: 0
           submodules: false
 
-      - name: Resolve release reference
+      - name: Resolve immutable release version
         id: release_ref
         shell: bash
         env:
           DISPATCH_TAG_NAME: ${{ inputs.tag_name }}
-        run: |
-          set -euo pipefail
+          EVENT_CREATED: ${{ github.event.created }}
+        run: node scripts/resolve-release-version.mjs
 
-          release_tag_name=""
-          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
-            release_tag_name="${GITHUB_REF_NAME}"
-          elif [[ -n "${DISPATCH_TAG_NAME:-}" ]]; then
-            release_tag_name="${DISPATCH_TAG_NAME#refs/tags/}"
-          fi
-
-          artifact_ref_name="${release_tag_name:-${GITHUB_REF_NAME}}"
-          safe_ref_name="$(printf '%s' "${artifact_ref_name}" | sed 's#[^A-Za-z0-9._-]#-#g')"
-
-          if [[ -z "${safe_ref_name}" ]]; then
-            echo "Unable to derive a non-empty artifact reference name." >&2
-            exit 1
-          fi
-
-          if [[ -n "${release_tag_name}" && "${release_tag_name}" =~ [[:space:]] ]]; then
-            echo "Release tag name must not contain whitespace: ${release_tag_name}" >&2
-            exit 1
-          fi
-
-          echo "artifact_ref_name=${artifact_ref_name}" >> "$GITHUB_OUTPUT"
-          echo "safe_ref_name=${safe_ref_name}" >> "$GITHUB_OUTPUT"
-          echo "release_tag_name=${release_tag_name}" >> "$GITHUB_OUTPUT"
-
-          if [[ -n "${release_tag_name}" ]]; then
-            echo "publish_release=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "publish_release=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Determine release mode
-        id: release_mode
+      - name: Detect optional app-update backend configuration
+        id: backend
         shell: bash
         env:
-          RELEASE_REF_NAME: ${{ steps.release_ref.outputs.artifact_ref_name }}
+          APP_UPDATE_WORKER_TOKEN: ${{ secrets.APP_UPDATE_WORKER_TOKEN }}
         run: |
-          set -euo pipefail
-
-          normalized_ref="${RELEASE_REF_NAME#v}"
-          if [[ "$normalized_ref" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "track=beta" >> "$GITHUB_OUTPUT"
-            echo "draft=false" >> "$GITHUB_OUTPUT"
-            echo "prerelease=true" >> "$GITHUB_OUTPUT"
-          elif [[ "$normalized_ref" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
-            echo "track=stable" >> "$GITHUB_OUTPUT"
-            echo "draft=false" >> "$GITHUB_OUTPUT"
-            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+          if [[ -n "${APP_UPDATE_WORKER_TOKEN:-}" ]]; then
+            echo 'configured=true' >> "$GITHUB_OUTPUT"
           else
-            echo "track=custom" >> "$GITHUB_OUTPUT"
-            echo "draft=true" >> "$GITHUB_OUTPUT"
-            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+            echo 'configured=false' >> "$GITHUB_OUTPUT"
           fi
+          unset APP_UPDATE_WORKER_TOKEN
 
-      - name: Prepare artifact directory
-        id: artifacts
-        shell: bash
-        env:
-          SAFE_REF_NAME: ${{ steps.release_ref.outputs.safe_ref_name }}
-        run: |
-          set -euo pipefail
-
-          release_asset_dir="${RUNNER_TEMP}/release-artifacts/${SAFE_REF_NAME}"
-          mkdir -p "${release_asset_dir}"
-          echo "dir=${release_asset_dir}" >> "$GITHUB_OUTPUT"
-          echo "RELEASE_ASSET_DIR=${release_asset_dir}" >> "$GITHUB_ENV"
-          echo "SAFE_REF_NAME=${SAFE_REF_NAME}" >> "$GITHUB_ENV"
-
-      - name: Free runner disk space
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          df -h
-          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/local/lib/android/sdk/ndk/* || true
-          if [[ -n "${AGENT_TOOLSDIRECTORY:-}" ]]; then
-            sudo rm -rf "${AGENT_TOOLSDIRECTORY}/CodeQL" || true
-          fi
-          df -h
-
-      - name: Set up JDK 21
-        uses: actions/setup-java@v4
+      - name: Set up JDK
+        uses: actions/setup-java@c5195efecf7bdfc987ee8bae7a71cb8b11521c00 # v4.7.1
         with:
           distribution: temurin
           java-version: ${{ env.JAVA_VERSION }}
 
       - name: Set up pnpm
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@a7487c7e89a18df4991f7f222e4898a00d66ddda # v4.1.0
         with:
           version: ${{ env.PNPM_VERSION }}
           run_install: false
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: pnpm
           cache-dependency-path: webchat/pnpm-lock.yaml
 
-      - name: Validate Gradle wrappers
-        uses: gradle/actions/wrapper-validation@v4
-        with:
-          allow-checksums: ${{ env.ALLOWED_THIRD_PARTY_WRAPPER_SHA }}
-
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@748248ddd2a24f49513d8f472f81c3a07d4d50e1 # v4.4.4
         with:
           validate-wrappers: false
 
+      - name: Validate Gradle wrapper
+        uses: gradle/actions/wrapper-validation@748248ddd2a24f49513d8f472f81c3a07d4d50e1 # v4.4.4
+        with:
+          allow-checksums: ${{ env.ALLOWED_THIRD_PARTY_WRAPPER_SHA }}
+
       - name: Set up Flutter
-        uses: subosito/flutter-action@v2
+        uses: subosito/flutter-action@fd55f4c5af5b953cc57a2be44cb082c8f6635e8e # v2.21.0
         with:
           channel: stable
           flutter-version: ${{ env.FLUTTER_VERSION }}
           cache: true
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          # The legacy "tools" package was removed from Google's SDK
-          # repository; only platform-tools is needed from the defaults.
-          packages: platform-tools
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3.2.2
 
-      - name: Cache Android SDK release packages
-        id: cache-android-sdk
-        uses: actions/cache@v4
+      - name: Cache Android SDK components
+        uses: actions/cache@0400d5f644dc74513175e3cd8d07132dd4860809 # v4.2.4
         with:
           path: |
             ${{ env.ANDROID_SDK_ROOT }}/ndk/${{ env.NDK_VERSION }}
@@ -182,251 +124,306 @@ jobs:
             ${{ env.ANDROID_SDK_ROOT }}/build-tools/${{ env.ANDROID_BUILD_TOOLS_VERSION }}
             ${{ env.ANDROID_SDK_ROOT }}/cmake/${{ env.ANDROID_CMAKE_VERSION }}
             ${{ env.ANDROID_SDK_ROOT }}/licenses
-          key: ${{ runner.os }}-android-release-sdk-${{ env.NDK_VERSION }}-${{ env.ANDROID_PLATFORM_VERSION }}-${{ env.ANDROID_BUILD_TOOLS_VERSION }}-${{ env.ANDROID_CMAKE_VERSION }}
+          key: ${{ runner.os }}-android-release-${{ env.NDK_VERSION }}-${{ env.ANDROID_PLATFORM_VERSION }}-${{ env.ANDROID_BUILD_TOOLS_VERSION }}-${{ env.ANDROID_CMAKE_VERSION }}
 
-      - name: Ensure required Android SDK components
+      - name: Install Android SDK components
         shell: bash
         run: |
           set -euo pipefail
-
           set +o pipefail
           yes | sdkmanager --licenses >/dev/null
-          license_status=$?
           set -o pipefail
+          sdkmanager \
+            "platforms;android-${ANDROID_PLATFORM_VERSION}" \
+            "build-tools;${ANDROID_BUILD_TOOLS_VERSION}" \
+            "cmake;${ANDROID_CMAKE_VERSION}" \
+            "ndk;${NDK_VERSION}"
+          echo "ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=$ANDROID_SDK_ROOT/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+          echo "$ANDROID_SDK_ROOT/build-tools/$ANDROID_BUILD_TOOLS_VERSION" >> "$GITHUB_PATH"
+          echo "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
 
-          if [[ "$license_status" -ne 0 ]]; then
-            echo "sdkmanager --licenses failed with exit code ${license_status}" >&2
-            exit "$license_status"
-          fi
+      - name: Release versioning tests
+        run: node --test scripts/resolve-release-version.test.mjs scripts/build-local-release.test.mjs
 
-          declare -a MISSING_PACKAGES=()
+      - name: Install Flutter dependencies
+        working-directory: ui
+        run: flutter pub get --enforce-lockfile
 
-          if [[ ! -d "$ANDROID_SDK_ROOT/ndk/${{ env.NDK_VERSION }}" ]]; then
-            MISSING_PACKAGES+=("ndk;${{ env.NDK_VERSION }}")
-          fi
-
-          if [[ ! -d "$ANDROID_SDK_ROOT/platforms/android-${{ env.ANDROID_PLATFORM_VERSION }}" ]]; then
-            MISSING_PACKAGES+=("platforms;android-${{ env.ANDROID_PLATFORM_VERSION }}")
-          fi
-
-          if [[ ! -d "$ANDROID_SDK_ROOT/build-tools/${{ env.ANDROID_BUILD_TOOLS_VERSION }}" ]]; then
-            MISSING_PACKAGES+=("build-tools;${{ env.ANDROID_BUILD_TOOLS_VERSION }}")
-          fi
-
-          if [[ ! -d "$ANDROID_SDK_ROOT/cmake/${{ env.ANDROID_CMAKE_VERSION }}" ]]; then
-            MISSING_PACKAGES+=("cmake;${{ env.ANDROID_CMAKE_VERSION }}")
-          fi
-
-          if (( ${#MISSING_PACKAGES[@]} == 0 )); then
-            echo "Required Android SDK components are already installed."
-            exit 0
-          fi
-
-          echo "Installing missing Android SDK components:"
-          printf '%s\n' "${MISSING_PACKAGES[@]}"
-          sdkmanager "${MISSING_PACKAGES[@]}"
-
-      - name: Export Android NDK environment
-        shell: bash
+      - name: Flutter tests and analysis
+        working-directory: ui
         run: |
-          echo "ANDROID_NDK_HOME=$ANDROID_SDK_ROOT/ndk/${{ env.NDK_VERSION }}" >> "$GITHUB_ENV"
-          echo "ANDROID_NDK_ROOT=$ANDROID_SDK_ROOT/ndk/${{ env.NDK_VERSION }}" >> "$GITHUB_ENV"
+          flutter test
+          flutter analyze --no-fatal-warnings --no-fatal-infos
 
-      - name: Decode release keystore
+      - name: Install and test WebChat
+        working-directory: webchat
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm test
+          pnpm run typecheck
+
+      - name: Run Android unit tests
+        run: >-
+          ./gradlew --no-daemon --parallel --build-cache --max-workers=2
+          -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED"
+          :app:testDevelopStandardDebugUnitTest
+          :baselib:testDebugUnitTest
+          :assists:testDebugUnitTest
+          :androidgui:testDebugUnitTest
+          :uikit:testDebugUnitTest
+          :omniflow-android:testDebugUnitTest
+          :core:main:testDebugUnitTest
+          :core:terminal-emulator:testDebugUnitTest
+          :core:terminal-view:testDebugUnitTest
+          -Ptarget=lib/main_standard.dart
+
+      - name: Check signing secrets and decode keystore
+        id: signing
         shell: bash
         env:
           RELEASE_KEYSTORE_B64: ${{ secrets.RELEASE_KEYSTORE }}
+          RELEASE_PASSWORD: ${{ secrets.RELEASE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
         run: |
           set -euo pipefail
-
-          if [[ -z "${RELEASE_KEYSTORE_B64}" ]]; then
-            echo "Missing RELEASE_KEYSTORE secret." >&2
+          if [[ -z "${RELEASE_KEYSTORE_B64:-}" || -z "${RELEASE_PASSWORD:-}" || -z "${RELEASE_KEY_ALIAS:-}" ]]; then
+            echo "Missing release signing secrets. Configure RELEASE_KEYSTORE (base64 PKCS12), RELEASE_PASSWORD, and RELEASE_KEY_ALIAS." >&2
             exit 1
           fi
+          export OMNI_RELEASE_STORE_PWD="$RELEASE_PASSWORD"
+          export OMNI_RELEASE_KEY_PWD="${RELEASE_KEY_PASSWORD:-$RELEASE_PASSWORD}"
+          keystore="${RUNNER_TEMP}/release-signing-key.p12"
+          printf '%s' "$RELEASE_KEYSTORE_B64" | base64 --decode > "$keystore"
+          chmod 600 "$keystore"
+          if [[ ! -s "$keystore" ]]; then
+            echo "Decoded release keystore is empty." >&2
+            exit 1
+          fi
+          if ! keytool -list -keystore "$keystore" -storepass "$OMNI_RELEASE_STORE_PWD" -alias "$RELEASE_KEY_ALIAS" >/dev/null 2>&1; then
+            echo "Release keystore/password/alias validation failed." >&2
+            exit 1
+          fi
+          cert_file="${RUNNER_TEMP}/release-cert.der"
+          keytool -exportcert -keystore "$keystore" -storepass "$OMNI_RELEASE_STORE_PWD" -alias "$RELEASE_KEY_ALIAS" -file "$cert_file" >/dev/null 2>&1
+          cert_sha256="$(sha256sum "$cert_file" | awk '{print $1}')"
+          echo "cert_sha256=$cert_sha256" >> "$GITHUB_OUTPUT"
+          unset RELEASE_KEYSTORE_B64 RELEASE_PASSWORD RELEASE_KEY_PASSWORD OMNI_RELEASE_STORE_PWD OMNI_RELEASE_KEY_PWD
 
-          printf '%s' "${RELEASE_KEYSTORE_B64}" | base64 --decode > "${RUNNER_TEMP}/release.jks"
-          chmod 600 "${RUNNER_TEMP}/release.jks"
-
-      - name: Build production release APKs
+      - name: Build productionStandardRelease APK
         shell: bash
         env:
-          RELEASE_REF_NAME: ${{ steps.release_ref.outputs.artifact_ref_name }}
-          RELEASE_ASSET_DIR: ${{ steps.artifacts.outputs.dir }}
+          RELEASE_TAG: ${{ steps.release_ref.outputs.release_tag }}
+          RELEASE_VERSION_NAME: ${{ steps.release_ref.outputs.version_name }}
+          RELEASE_VERSION_CODE: ${{ steps.release_ref.outputs.version_code }}
+          OMNIBOT_PUBLIC_RELEASE: '1'
+          ORG_GRADLE_PROJECT_OMNI_RELEASE_STORE_FILE: ${{ runner.temp }}/release-signing-key.jks
+          ORG_GRADLE_PROJECT_OMNI_RELEASE_STORE_PWD: ${{ secrets.RELEASE_PASSWORD }}
+          ORG_GRADLE_PROJECT_OMNI_RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          ORG_GRADLE_PROJECT_OMNI_RELEASE_KEY_PWD: ${{ secrets.RELEASE_KEY_PASSWORD || secrets.RELEASE_PASSWORD }}
           GRADLE_OPTS: >-
             -Dorg.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED
-          OMNI_RELEASE_STORE_FILE: ${{ runner.temp }}/release.jks
-          OMNI_RELEASE_STORE_PWD: ${{ secrets.RELEASE_PASSWORD }}
-          OMNI_RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
-          OMNI_RELEASE_KEY_PWD: ${{ secrets.RELEASE_PASSWORD }}
         run: |
           set -euo pipefail
+          output_dir="${RUNNER_TEMP}/release-artifacts"
+          mkdir -p "$output_dir"
+          apk_name="${{ steps.release_ref.outputs.apk_name }}"
+          ./gradlew --no-daemon --build-cache --max-workers=2 \
+            -Ptarget=lib/main_standard.dart \
+            -POMNIBOT_VERSION_NAME="$RELEASE_VERSION_NAME" \
+            -POMNIBOT_VERSION_CODE="$RELEASE_VERSION_CODE" \
+            :app:assembleProductionStandardRelease
+          rm -f "${RUNNER_TEMP}/release-signing-key.jks" "${RUNNER_TEMP}/release-cert.der"
+          source_apk="app/build/outputs/apk/productionStandard/release/app-production-standard-release.apk"
+          test -s "$source_apk"
+          cp "$source_apk" "$output_dir/$apk_name"
+          (cd "$output_dir" && sha256sum "$apk_name" > "$apk_name.sha256")
+          printf 'tag=%s\nversionName=%s\nversionCode=%s\ncommit=%s\nbuiltAtUtc=%s\n' \
+            "$RELEASE_TAG" "$RELEASE_VERSION_NAME" "$RELEASE_VERSION_CODE" "$GITHUB_SHA" "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" \
+            > "$output_dir/manifest.txt"
 
-          bash scripts/build-local-release.sh \
-            --edition standard \
-            --tag "${RELEASE_REF_NAME}" \
-            --out-dir "${RELEASE_ASSET_DIR}" \
-            --non-interactive
-
-      - name: Verify release artifacts
+      - name: Verify signed production APK
         shell: bash
         env:
-          RELEASE_ASSET_DIR: ${{ steps.artifacts.outputs.dir }}
-          SAFE_REF_NAME: ${{ steps.release_ref.outputs.safe_ref_name }}
+          EXPECTED_CERT_SHA256: ${{ steps.signing.outputs.cert_sha256 }}
+          EXPECTED_VERSION_NAME: ${{ steps.release_ref.outputs.version_name }}
+          EXPECTED_VERSION_CODE: ${{ steps.release_ref.outputs.version_code }}
+          APK_NAME: ${{ steps.release_ref.outputs.apk_name }}
         run: |
           set -euo pipefail
+          apk="${RUNNER_TEMP}/release-artifacts/${APK_NAME}"
+          EXPECTED_APPLICATION_ID=cn.com.omnimind.bot scripts/verify-release-apk.sh "$apk"
 
-          test -f "${RELEASE_ASSET_DIR}/OpenOmniBot-${SAFE_REF_NAME}-standard.apk"
-          test -f "${RELEASE_ASSET_DIR}/OpenOmniBot-${SAFE_REF_NAME}-standard.apk.sha256"
-          test -f "${RELEASE_ASSET_DIR}/manifest.txt"
-          find "${RELEASE_ASSET_DIR}" -maxdepth 1 -type f -print | sort
-
-      # A tagged/manual release already uploads the same files to the GitHub
-      # Release below. Keep the artifact-only manual mode, but do not pay for
-      # a second upload on the normal release path.
-      - name: Upload release artifacts for artifact-only runs
-        if: steps.release_ref.outputs.publish_release != 'true'
-        uses: actions/upload-artifact@v4
+      - name: Upload verified release artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: release-apk-${{ steps.release_ref.outputs.safe_ref_name }}
+          name: release-apk
           if-no-files-found: error
           path: |
-            ${{ steps.artifacts.outputs.dir }}/*.apk
-            ${{ steps.artifacts.outputs.dir }}/*.sha256
-            ${{ steps.artifacts.outputs.dir }}/manifest.txt
+            ${{ runner.temp }}/release-artifacts/*.apk
+            ${{ runner.temp }}/release-artifacts/*.sha256
+            ${{ runner.temp }}/release-artifacts/manifest.txt
+          retention-days: 14
+
+  publish:
+    name: Publish GitHub Release
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      contents: write
+    steps:
+      - name: Download verified artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release-apk
+          path: release-artifacts
+
+      - name: Recheck artifact integrity
+        shell: bash
+        env:
+          APK_NAME: ${{ needs.build.outputs.apk_name }}
+        run: |
+          set -euo pipefail
+          apk="release-artifacts/${APK_NAME}"
+          test -s "$apk"
+          (cd release-artifacts && sha256sum --check "${APK_NAME}.sha256")
+          unzip -tqq "$apk"
+
+      - name: Reject release collisions
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.build.outputs.release_tag }}
+          SOURCE_SHA: ${{ needs.build.outputs.source_sha }}
+          EVENT_NAME: ${{ github.event_name }}
+          TAG_WAS_SUPPLIED: ${{ inputs.tag_name != '' }}
+        run: |
+          set -euo pipefail
+          if gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release $RELEASE_TAG already exists; refusing to overwrite it." >&2
+            exit 1
+          fi
+          if [[ "$EVENT_NAME" == workflow_dispatch && "$TAG_WAS_SUPPLIED" == true ]]; then
+            if gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${RELEASE_TAG}" >/dev/null 2>&1; then
+              echo "Tag $RELEASE_TAG already exists; refusing to move or reuse it from a manual run." >&2
+              exit 1
+            fi
+          fi
 
       - name: Create GitHub Release
-        if: steps.release_ref.outputs.publish_release == 'true'
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@72f2c25fcb47643c292f7107632f7a47c1df5cd8 # v2.3.2
         with:
-          tag_name: ${{ steps.release_ref.outputs.release_tag_name }}
-          target_commitish: ${{ github.sha }}
-          draft: ${{ steps.release_mode.outputs.draft == 'true' }}
-          prerelease: ${{ steps.release_mode.outputs.prerelease == 'true' }}
+          token: ${{ github.token }}
+          tag_name: ${{ needs.build.outputs.release_tag }}
+          target_commitish: ${{ needs.build.outputs.source_sha }}
+          draft: false
+          prerelease: ${{ needs.build.outputs.prerelease == 'true' }}
           generate_release_notes: true
           fail_on_unmatched_files: true
+          overwrite_files: false
           files: |
-            ${{ steps.artifacts.outputs.dir }}/OpenOmniBot-${{ steps.release_ref.outputs.safe_ref_name }}-standard.apk
-            ${{ steps.artifacts.outputs.dir }}/OpenOmniBot-${{ steps.release_ref.outputs.safe_ref_name }}-standard.apk.sha256
-            ${{ steps.artifacts.outputs.dir }}/manifest.txt
+            release-artifacts/${{ needs.build.outputs.apk_name }}
+            release-artifacts/${{ needs.build.outputs.apk_name }}.sha256
+            release-artifacts/manifest.txt
 
-      - name: Upload APKs to OmniBot website backend
-        if: steps.release_ref.outputs.publish_release == 'true'
+      - name: Verify published release and public APK download
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.build.outputs.release_tag }}
+          APK_NAME: ${{ needs.build.outputs.apk_name }}
+        run: |
+          set -euo pipefail
+          release_json="$(gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,url,assets)"
+          echo "$release_json" | jq -e --arg apk "$APK_NAME" --arg checksum "${APK_NAME}.sha256" \
+            '.isDraft == false and any(.assets[]; .name == $apk) and any(.assets[]; .name == $checksum)' >/dev/null
+          echo "$release_json" | jq -r '.url'
+          verify_dir="${RUNNER_TEMP}/published-release-check"
+          mkdir -p "$verify_dir"
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern "$APK_NAME" --pattern "${APK_NAME}.sha256" --dir "$verify_dir"
+          (cd "$verify_dir" && sha256sum --check "${APK_NAME}.sha256")
+          cmp "release-artifacts/${APK_NAME}" "$verify_dir/${APK_NAME}"
+          download_url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${RELEASE_TAG}/${APK_NAME}"
+          curl --fail --show-error --silent --location --output /dev/null "$download_url"
+          echo "Verified public APK download: $download_url"
+
+  update_backend:
+    name: Sync optional app-update backend
+    runs-on: ubuntu-latest
+    needs: [build, publish]
+    if: needs.build.outputs.backend_configured == 'true'
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout backend upload helper
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Download published artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release-apk
+          path: release-artifacts
+
+      - name: Upload release assets and metadata to backend
         shell: bash
         env:
           APP_UPDATE_WORKER_URL: ${{ vars.OMNIBOT_BACKEND_URL || 'https://omnibot.omnimind.com.cn' }}
           APP_UPDATE_WORKER_TOKEN: ${{ secrets.APP_UPDATE_WORKER_TOKEN }}
-          RELEASE_TAG_NAME: ${{ steps.release_ref.outputs.release_tag_name }}
-          RELEASE_ASSET_DIR: ${{ steps.artifacts.outputs.dir }}
-          SAFE_REF_NAME: ${{ steps.release_ref.outputs.safe_ref_name }}
+          RELEASE_TAG_NAME: ${{ needs.build.outputs.release_tag }}
+          RELEASE_TRACK: ${{ needs.build.outputs.release_track }}
+          RELEASE_PRERELEASE: ${{ needs.build.outputs.prerelease }}
+          APK_NAME: ${{ needs.build.outputs.apk_name }}
         run: |
           set -euo pipefail
-
-          if [[ -z "${APP_UPDATE_WORKER_URL}" || -z "${APP_UPDATE_WORKER_TOKEN}" ]]; then
-            echo "APP_UPDATE_WORKER_URL and APP_UPDATE_WORKER_TOKEN secrets are required to upload APKs." >&2
+          if [[ -z "${APP_UPDATE_WORKER_TOKEN:-}" ]]; then
+            echo "Backend synchronization was selected but APP_UPDATE_WORKER_TOKEN is unavailable." >&2
             exit 1
           fi
-
-          PYTHON_BIN=python3
-          if command -v python3.11 >/dev/null 2>&1; then
-            PYTHON_BIN=python3.11
-          fi
-
-          for edition in standard; do
-            apk_path="${RELEASE_ASSET_DIR}/OpenOmniBot-${SAFE_REF_NAME}-${edition}.apk"
-            sha_path="${apk_path}.sha256"
-            sha256="$(awk '{print $1}' "${sha_path}")"
-            sha_file_sha256="$(sha256sum "${sha_path}" | awk '{print $1}')"
-
-            "${PYTHON_BIN}" scripts/upload_release_asset_to_worker.py \
-              --worker-url "${APP_UPDATE_WORKER_URL}" \
-              --token "${APP_UPDATE_WORKER_TOKEN}" \
-              --tag "${RELEASE_TAG_NAME}" \
-              --file "${apk_path}" \
-              --content-type "application/vnd.android.package-archive" \
-              --sha256 "${sha256}"
-
-            "${PYTHON_BIN}" scripts/upload_release_asset_to_worker.py \
-              --worker-url "${APP_UPDATE_WORKER_URL}" \
-              --token "${APP_UPDATE_WORKER_TOKEN}" \
-              --tag "${RELEASE_TAG_NAME}" \
-              --file "${sha_path}" \
-              --content-type "text/plain; charset=utf-8" \
-              --sha256 "${sha_file_sha256}"
-          done
-
-      - name: Publish release tag to OmniBot website backend
-        if: steps.release_ref.outputs.publish_release == 'true'
-        shell: bash
-        env:
-          APP_UPDATE_WORKER_URL: ${{ vars.OMNIBOT_BACKEND_URL || 'https://omnibot.omnimind.com.cn' }}
-          APP_UPDATE_WORKER_TOKEN: ${{ secrets.APP_UPDATE_WORKER_TOKEN }}
-          RELEASE_TAG_NAME: ${{ steps.release_ref.outputs.release_tag_name }}
-          RELEASE_TRACK: ${{ steps.release_mode.outputs.track }}
-          RELEASE_DRAFT: ${{ steps.release_mode.outputs.draft }}
-          RELEASE_PRERELEASE: ${{ steps.release_mode.outputs.prerelease }}
-          RELEASE_ASSET_DIR: ${{ steps.artifacts.outputs.dir }}
-          SAFE_REF_NAME: ${{ steps.release_ref.outputs.safe_ref_name }}
-        run: |
-          set -euo pipefail
-
-          if [[ -z "${APP_UPDATE_WORKER_URL}" || -z "${APP_UPDATE_WORKER_TOKEN}" ]]; then
-            echo "APP_UPDATE_WORKER_URL and APP_UPDATE_WORKER_TOKEN secrets are required to publish update metadata." >&2
-            exit 1
-          fi
-
-          PYTHON_BIN=python3
-          if command -v python3.11 >/dev/null 2>&1; then
-            PYTHON_BIN=python3.11
-          fi
-
+          sha256="$(awk '{print $1}' "release-artifacts/${APK_NAME}.sha256")"
+          sha_file_sha256="$(sha256sum "release-artifacts/${APK_NAME}.sha256" | awk '{print $1}')"
+          python3 scripts/upload_release_asset_to_worker.py \
+            --worker-url "$APP_UPDATE_WORKER_URL" \
+            --token "$APP_UPDATE_WORKER_TOKEN" \
+            --tag "$RELEASE_TAG_NAME" \
+            --file "release-artifacts/${APK_NAME}" \
+            --content-type "application/vnd.android.package-archive" \
+            --sha256 "$sha256"
+          python3 scripts/upload_release_asset_to_worker.py \
+            --worker-url "$APP_UPDATE_WORKER_URL" \
+            --token "$APP_UPDATE_WORKER_TOKEN" \
+            --tag "$RELEASE_TAG_NAME" \
+            --file "release-artifacts/${APK_NAME}.sha256" \
+            --content-type "text/plain; charset=utf-8" \
+            --sha256 "$sha_file_sha256"
           payload_file="${RUNNER_TEMP}/app-update-worker-payload.json"
-          "${PYTHON_BIN}" - <<'PY' > "${payload_file}"
-          import json
-          import os
-          import time
-          from pathlib import Path
-
-          tag = os.environ["RELEASE_TAG_NAME"]
-          safe_ref = os.environ["SAFE_REF_NAME"]
-          github_repo = os.environ["GITHUB_REPOSITORY"]
-          asset_dir = Path(os.environ["RELEASE_ASSET_DIR"])
-
-          def env_bool(name):
-              return os.environ.get(name, "").lower() == "true"
-
-          def apk_asset(edition):
-              name = f"OpenOmniBot-{safe_ref}-{edition}.apk"
-              apk_path = asset_dir / name
-              sha256 = (asset_dir / f"{name}.sha256").read_text(encoding="utf-8").split()[0]
-              return {
-                  "name": name,
-                  "githubDownloadUrl": f"https://github.com/{github_repo}/releases/download/{tag}/{name}",
-                  "sha256": sha256,
-                  "size": apk_path.stat().st_size,
-              }
-
+          python3 - "$payload_file" <<'PY'
+          import json, os, pathlib, sys, time
+          apk = pathlib.Path('release-artifacts') / os.environ['APK_NAME']
+          tag = os.environ['RELEASE_TAG_NAME']
+          repo = os.environ['GITHUB_REPOSITORY']
           payload = {
-              "tag": tag,
-              "track": os.environ["RELEASE_TRACK"],
-              "draft": env_bool("RELEASE_DRAFT"),
-              "prerelease": env_bool("RELEASE_PRERELEASE"),
-              "publishedAt": int(time.time() * 1000),
-              "releaseUrl": f"https://github.com/{github_repo}/releases/tag/{tag}",
-              # releaseNotes is intentionally omitted: the worker keeps the
-              # changelog curated in the admin console (/admin) across republishes.
-              "assets": [
-                  apk_asset("standard"),
-              ],
+              'tag': tag,
+              'track': os.environ['RELEASE_TRACK'],
+              'draft': False,
+              'prerelease': os.environ['RELEASE_PRERELEASE'].lower() == 'true',
+              'publishedAt': int(time.time() * 1000),
+              'releaseUrl': f'https://github.com/{repo}/releases/tag/{tag}',
+              'assets': [{
+                  'name': apk.name,
+                  'githubDownloadUrl': f'https://github.com/{repo}/releases/download/{tag}/{apk.name}',
+                  'sha256': (apk.parent / f'{apk.name}.sha256').read_text().split()[0],
+                  'size': apk.stat().st_size,
+              }],
           }
-          print(json.dumps(payload, ensure_ascii=False))
+          pathlib.Path(sys.argv[1]).write_text(json.dumps(payload), encoding='utf-8')
           PY
-
           api_url="${APP_UPDATE_WORKER_URL%/}"
           api_url="${api_url%/updates}"
           api_url="${api_url%/admin/releases}/admin/releases"
-
           curl --fail --show-error --silent --location \
-            --request POST "${api_url}" \
+            --request POST "$api_url" \
             --header "Authorization: Bearer ${APP_UPDATE_WORKER_TOKEN}" \
             --header "Content-Type: application/json" \
-            --data-binary @"${payload_file}"
+            --data-binary @"$payload_file"
