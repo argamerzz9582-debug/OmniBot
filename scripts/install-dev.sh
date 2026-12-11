@@ -12,7 +12,7 @@ cd "$ROOT_DIR"
 
 APK="$ROOT_DIR/app/build/outputs/apk/developStandard/debug/app-develop-standard-debug.apk"
 FLUTTER_TARGET="${OOB_FLUTTER_TARGET:-lib/main_standard.dart}"
-PACKAGE_NAME="${OOB_PACKAGE_NAME:-cn.com.omnimind.bot}"
+PACKAGE_NAME="${OOB_PACKAGE_NAME:-com.omnibot.ai}"
 SKIP_BUILD=0
 SKIP_FLUTTER_WEB="${OOB_SKIP_FLUTTER_WEB:-0}"
 INCLUDE_FLUTTER_WEB="${OOB_INCLUDE_FLUTTER_WEB:-0}"
@@ -48,7 +48,7 @@ Options:
   --device <serial>     Target a specific device (passed to adb -s).
   --apk <path>          Install this APK instead of the default debug APK.
   --flutter-target <p>  Flutter entrypoint for Gradle -Ptarget. Default: lib/main_standard.dart.
-  --package <name>      Package to launch after install. Default: cn.com.omnimind.bot.
+  --package <name>      Package to launch after install. Default: com.omnibot.ai.
   --configure-provider  Require model-provider configuration after install.
   --no-configure-provider
                         Do not configure the model provider after install.

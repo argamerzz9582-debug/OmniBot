@@ -44,7 +44,7 @@ function snapshot() {
     /dumped to:/, 'Fresh accessibility snapshot unavailable');
   return [...adb('shell', 'cat', '/data/local/tmp/oob-user-journey.xml').toString()
     .matchAll(/<node\b[^>]*>/g)].map(([n]) => n)
-    .filter(n => field(n, 'package') === 'cn.com.omnimind.bot');
+    .filter(n => field(n, 'package') === 'com.omnibot.ai');
 }
 const label = n => field(n, 'content-desc') || field(n, 'text');
 const report = {name: journey.name, serial, runId,
@@ -111,7 +111,7 @@ try {
         "import sys,json,xml.etree.ElementTree as E; r=E.fromstring(sys.stdin.read()); " +
         "raw=next((n.text for n in r if n.get('name')=='flutter.last_visible_conversation_target'),'null'); " +
         "target=json.loads(raw) or {}; print(json.dumps({k:target.get(k) for k in ('agentId','mode','isNewConversation','conversationId')}))"],
-        {input:adb('exec-out','run-as','cn.com.omnimind.bot','cat','shared_prefs/FlutterSharedPreferences.xml'),encoding:'utf8'}));
+        {input:adb('exec-out','run-as','com.omnibot.ai','cat','shared_prefs/FlutterSharedPreferences.xml'),encoding:'utf8'}));
       assert.equal(target.agentId,step.agentId,'Wrong draft conversation owner');
       assert.equal(target.isNewConversation,true,'Expected an unsent conversation draft');
       assert(target.conversationId == null || target.conversationId === 0,'Draft selection created durable history before send');
@@ -218,9 +218,9 @@ try {
         await new Promise(r=>setTimeout(r,5000));
       }
       if (!cancelInit) {
-        adb('shell','run-as','cn.com.omnimind.bot','test','-s','workspace/AGENTS.md');
+        adb('shell','run-as','com.omnibot.ai','test','-s','workspace/AGENTS.md');
         writeFileSync(resolve(out,`${index}-file.sha256`),
-          adb('shell','run-as','cn.com.omnimind.bot','sha256sum','workspace/AGENTS.md'));
+          adb('shell','run-as','com.omnibot.ai','sha256sum','workspace/AGENTS.md'));
       }
     } else if (step.action === 'unsupported-command') {
       assert(['/pause', '/resume'].includes(step.command), 'Only unsupported lifecycle commands');
@@ -259,8 +259,8 @@ try {
       writeFileSync(resolve(out, `${index}-turn-outcome.json`), JSON.stringify(verified, null, 2));
     } else if (step.action === 'workspace-file-absent') {
       assert(/^OOB_FAILURE_STREAMTOOL_\d+$/.test(step.marker), 'Only synthetic failed-tool output may be checked');
-      adb('shell','run-as','cn.com.omnimind.bot','test','-d','workspace');
-      adb('shell','run-as','cn.com.omnimind.bot','test','!','-e',`workspace/${step.marker}-must-not-exist.txt`);
+      adb('shell','run-as','com.omnibot.ai','test','-d','workspace');
+      adb('shell','run-as','com.omnibot.ai','test','!','-e',`workspace/${step.marker}-must-not-exist.txt`);
     } else if (step.action === 'session-config') {
       const verified=JSON.parse(execFileSync('python3',[resolve(scripts,'assert-agent-session-config.py'),serial,step.marker,step.effort],{encoding:'utf8',timeout:60000}));
       assert(verified.passed);
@@ -325,7 +325,7 @@ try {
       if (step.marker) {
         assert(/^OOB_LIVE_SCHEDULE_[0-9]+$/.test(step.marker));
         let exists = false;
-        try { adb('shell','run-as','cn.com.omnimind.bot','test','-e',`workspace/oob-live-scheduled/${step.marker}.txt`); exists = true; }
+        try { adb('shell','run-as','com.omnibot.ai','test','-e',`workspace/oob-live-scheduled/${step.marker}.txt`); exists = true; }
         catch (error) { assert.equal(error.status, 1, 'Could not verify artifact absence'); }
         assert(!exists, 'Artifact appeared before background acceptance began');
       }
@@ -336,7 +336,7 @@ try {
       const deadline = Date.now() + (step.timeoutMs || 180000);
       let content;
       do {
-        try { content = adb('shell','run-as','cn.com.omnimind.bot','cat',path).toString(); }
+        try { content = adb('shell','run-as','com.omnibot.ai','cat',path).toString(); }
         catch { /* Observe only; never trigger or resubmit the scheduled task. */ }
         if (content?.trim() === `${step.marker}_FIRED`) break;
         await new Promise(r => setTimeout(r, 1500));
@@ -344,12 +344,12 @@ try {
       assert.equal(content?.trim(), `${step.marker}_FIRED`, 'Scheduled artifact not produced before deadline');
       writeFileSync(resolve(out, `${index}-scheduled-file.json`), JSON.stringify({marker:step.marker,content:content.trim(),passed:true}));
     } else if (step.action === 'foreground') {
-      adb('shell', 'am', 'start', '-n', 'cn.com.omnimind.bot/.activity.LauncherActivity');
+      adb('shell', 'am', 'start', '-n', 'com.omnibot.ai/cn.com.omnimind.bot.activity.LauncherActivity');
     } else if (step.action === 'restart') {
       assert(!snapshot().some(n => /^(Stop|停止|停止生成)(\n|$)/.test(label(n))),
         'Cannot restart during an active turn');
-      adb('shell', 'am', 'force-stop', 'cn.com.omnimind.bot');
-      adb('shell', 'am', 'start', '-n', 'cn.com.omnimind.bot/.activity.LauncherActivity');
+      adb('shell', 'am', 'force-stop', 'com.omnibot.ai');
+      adb('shell', 'am', 'start', '-n', 'com.omnibot.ai/cn.com.omnimind.bot.activity.LauncherActivity');
     } else {
       throw new Error('Unknown journey action');
     }

@@ -5,7 +5,7 @@
 import {execFileSync,spawn} from 'node:child_process';
 import {createServer} from 'node:http';
 import assert from 'node:assert/strict';
-const serial=process.argv[2],pkg='cn.com.omnimind.bot';
+const serial=process.argv[2],pkg='com.omnibot.ai';
 assert(/^emulator-\d+$/.test(serial || ''), 'Explicit emulator serial required');
 const q=s=>"'"+s.replaceAll("'","'\\''")+"'";
 const apk=execFileSync('adb',['-s',serial,'shell','pm','path',pkg],{encoding:'utf8'}).trim();

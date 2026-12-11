@@ -27,7 +27,7 @@ function restoredToolOutput(text) {
   const serial = process.env.OOB_FILE_TEST_SERIAL;
   assert(serial, 'OOB_FILE_TEST_SERIAL is required to verify offloaded results on the actual device');
   if (!offloadCache.has(path)) offloadCache.set(path, execFileSync(process.env.ADB || 'adb',
-    ['-s', serial, 'exec-out', 'run-as', 'cn.com.omnimind.bot', 'cat', path.slice(1)],
+    ['-s', serial, 'exec-out', 'run-as', 'com.omnibot.ai', 'cat', path.slice(1)],
     {encoding: 'utf8', maxBuffer: 32 * 1024 * 1024, timeout: 15000}));
   return offloadCache.get(path);
 }

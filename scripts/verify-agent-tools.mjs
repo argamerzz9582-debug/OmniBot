@@ -15,10 +15,10 @@ assert(/^emulator-\d+$/.test(serial || ''), 'Explicit emulator serial required')
 const adb = process.env.ADB || 'adb';
 const run = args => execFileSync(adb, ['-s', serial, ...args],
   {encoding:'utf8', timeout:15000, stdio:['ignore','pipe','pipe']}).trim();
-const apk = run(['shell','pm','path','cn.com.omnimind.bot']);
+const apk = run(['shell','pm','path','com.omnibot.ai']);
 assert(/^package:\/[^\n]+\/base\.apk$/.test(apk));
 const nativeDir = apk.slice(8, -9) + '/lib/arm64';
-const prefix = '/data/user/0/cn.com.omnimind.bot';
+const prefix = '/data/user/0/com.omnibot.ai';
 const quote = s => `'${s.replaceAll("'", "'\\''")}'`;
 const probe = healthCommand
   ? `if ( ${healthCommand} ); then echo OOB_HEALTH:passed; else echo OOB_HEALTH:failed; fi`
@@ -38,7 +38,7 @@ exec /system/bin/sh "$PREFIX/local/bin/init-host" /bin/sh -lc ${quote(probe)}
 `;
 try {
   const output = execFileSync(adb, ['-s', serial, 'shell', 'run-as',
-    'cn.com.omnimind.bot', 'sh'], {input:shell, encoding:'utf8', timeout:60000,
+    'com.omnibot.ai', 'sh'], {input:shell, encoding:'utf8', timeout:60000,
     stdio:['pipe','pipe','pipe']});
   if (agentId) {
     const health = output.match(/^OOB_HEALTH:(passed|failed)$/m)?.[1];

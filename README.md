@@ -253,6 +253,12 @@ production bundle. The build job tests and validates the APK before a separate
 least-privilege job creates a GitHub Release. All workflow actions are pinned
 to immutable commit SHAs.
 
+The Android application ID is `com.omnibot.ai`. The source namespace and
+Flutter platform-channel names remain `cn.com.omnimind.bot`; they are not the
+installed package ID. This differs from previously released APKs, so Android
+will treat this as a separate app rather than an in-place update. Existing
+installations and their app-private data are not migrated automatically.
+
 Before the first run, create a release keystore that you control and add these
 **repository Actions secrets** under **Settings → Secrets and variables →
 Actions** (never commit the keystore or passwords). Keep a secure backup of the
