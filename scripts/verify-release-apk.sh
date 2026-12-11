@@ -7,7 +7,7 @@ if [[ $# -ne 1 ]]; then
 fi
 
 apk_path="$1"
-expected_package="${EXPECTED_APPLICATION_ID:-cn.com.omnimind.bot}"
+expected_package="${EXPECTED_APPLICATION_ID:-com.omnibot.ai}"
 expected_cert="${EXPECTED_CERT_SHA256:-}"
 expected_cert="$(printf '%s' "$expected_cert" | tr -d ':[:space:]' | tr '[:upper:]' '[:lower:]')"
 

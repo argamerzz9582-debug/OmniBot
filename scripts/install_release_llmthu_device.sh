@@ -42,7 +42,7 @@ FLUTTER_ROOT="$flutter_root" \
     -POMNI_RELEASE_KEY_PWD="${OMNI_RELEASE_KEY_PWD:-android}"
 
 adb -s "$device_serial" install -r "$apk_path"
-adb -s "$device_serial" shell am force-stop cn.com.omnimind.bot
-adb -s "$device_serial" shell monkey -p cn.com.omnimind.bot 1 >/dev/null
+adb -s "$device_serial" shell am force-stop com.omnibot.ai
+adb -s "$device_serial" shell monkey -p com.omnibot.ai 1 >/dev/null
 
 echo "Installed the LLMTHU-enabled release APK on $device_serial."

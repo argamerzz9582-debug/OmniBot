@@ -216,7 +216,7 @@ android {
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "cn.com.omnimind.bot"
+        applicationId = "com.omnibot.ai"
         minSdk = 29
         targetSdk = 37
         // Keep the Android version code monotonic for installable updates.

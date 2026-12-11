@@ -253,7 +253,7 @@ jobs:
         run: |
           set -euo pipefail
           apk="${RUNNER_TEMP}/release-artifacts/${APK_NAME}"
-          EXPECTED_APPLICATION_ID=cn.com.omnimind.bot scripts/verify-release-apk.sh "$apk"
+          EXPECTED_APPLICATION_ID=com.omnibot.ai scripts/verify-release-apk.sh "$apk"
 
       - name: Upload verified release artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

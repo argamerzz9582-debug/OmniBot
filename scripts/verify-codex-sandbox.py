@@ -25,10 +25,10 @@ def main():
     adb = ['adb', '-s', args.serial]
     def read(*command):
         return subprocess.check_output(adb + list(command), text=True, timeout=20).strip()
-    apk = read('shell', 'pm', 'path', 'cn.com.omnimind.bot').splitlines()[0].removeprefix('package:')
+    apk = read('shell', 'pm', 'path', 'com.omnibot.ai').splitlines()[0].removeprefix('package:')
     native = str(Path(apk).parent / 'lib/arm64')
-    prefix = '/data/user/0/cn.com.omnimind.bot'
-    package = json.loads(read('exec-out', 'run-as', 'cn.com.omnimind.bot', 'cat',
+    prefix = '/data/user/0/com.omnibot.ai'
+    package = json.loads(read('exec-out', 'run-as', 'com.omnibot.ai', 'cat',
         'local/alpine/root/.npm-global/lib/node_modules/@openai/codex/package.json'))
     command = '/bin/bash -c ' + shlex.quote(
         'printf "OOB_CODEX_SANDBOX_STDOUT\\n"; printf "OOB_CODEX_SANDBOX_STDERR\\n" >&2; exit 7')
@@ -77,7 +77,7 @@ printf 'OOB_PROBE_UID:'; id -u
 /system/bin/sh "$PREFIX/local/bin/init-host" /bin/sh -lc {shlex.quote(guest)}
 printf 'OOB_HOST_EXIT:%s\\n' "$?"
 '''
-        result = subprocess.run(adb + ['shell', '-T', 'run-as', 'cn.com.omnimind.bot',
+        result = subprocess.run(adb + ['shell', '-T', 'run-as', 'com.omnibot.ai',
             '/system/bin/sh', '-c', shlex.quote(shell)], input='', text=True,
             capture_output=True, timeout=30)
         uid = re.search(r'^OOB_PROBE_UID:(\d+)$', result.stdout, re.M)

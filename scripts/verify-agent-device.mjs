@@ -15,10 +15,10 @@ const run = (...args) => execFileSync(adb, ['-s', serial, ...args], {
 try {
   assert.equal(run('get-state'), 'device', 'Device is not online');
   assert.equal(run('shell', 'getprop', 'sys.boot_completed'), '1', 'Boot incomplete');
-  const pkg = run('shell', 'dumpsys', 'package', 'cn.com.omnimind.bot');
+  const pkg = run('shell', 'dumpsys', 'package', 'com.omnibot.ai');
   const version = pkg.match(/versionName=([^\s]+)/)?.[1];
   assert(version, 'App not installed');
-  const pid = run('shell', 'pidof', 'cn.com.omnimind.bot');
+  const pid = run('shell', 'pidof', 'com.omnibot.ai');
   assert(/^\d+( \d+)*$/.test(pid), 'App process is not running');
   const windows = run('shell', 'dumpsys', 'window');
   assert(/mCurrentFocus=.*cn\.com\.omnimind\.bot\//.test(windows),
