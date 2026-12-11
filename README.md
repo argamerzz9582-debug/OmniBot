@@ -231,16 +231,78 @@ cd ..
 ./gradlew :app:installDevelopStandardDebug -Ptarget=lib/main_standard.dart
 ```
 
-For acceptance testing on a physical device, use the repository's LLMTHU
+For local acceptance testing on a physical device, use the repository's LLMTHU
 installation script. It enables the LLMTHU provider by default and reads the
 API key from `LLMTHU_API_KEY` in the current shell. If the key is missing, the
-script fails immediately instead of producing an unusable test APK. Regular
-Release and CI builds still do not automatically bundle the key.
+script fails immediately instead of producing an unusable test APK. Public
+release builds explicitly reject `OMNIBOT_IMAGE_API_KEY`, `LLMTHU_API_KEY`, and
+`OOB_BUNDLE_LLMTHU_PROVIDER=1`; configure private providers in the app at
+runtime instead. Local non-public acceptance builds retain their existing
+configuration options.
 
 ```bash
 export LLMTHU_API_KEY='your-api-key'
 ./scripts/install_release_llmthu_device.sh
 ```
+
+### Publish a signed APK from a fork
+
+The `Release APK` workflow builds the existing `productionStandardRelease`
+variant and packages the Flutter `lib/main_standard.dart` app plus the WebChat
+production bundle. The build job tests and validates the APK before a separate
+least-privilege job creates a GitHub Release. All workflow actions are pinned
+to immutable commit SHAs.
+
+Before the first run, create a release keystore that you control and add these
+**repository Actions secrets** under **Settings → Secrets and variables →
+Actions** (never commit the keystore or passwords). Keep a secure backup of the
+same keystore: Android updates must continue using the original signing key.
+For a new PKCS12 key, for example:
+
+```bash
+keytool -genkeypair -v -storetype PKCS12 -keystore release.p12 \\
+  -alias omnibot-release -keyalg RSA -keysize 4096 -validity 10000
+base64 -w 0 release.p12
+```
+
+Paste only the base64 output into `RELEASE_KEYSTORE`; enter the keystore
+password and alias separately in their respective secrets.
+
+| Secret | Required | Value |
+| --- | --- | --- |
+| `RELEASE_KEYSTORE` | Yes | Base64-encoded PKCS12 keystore. For example, on Linux run `base64 -w 0 release.p12`; paste the output directly into the secret. |
+| `RELEASE_PASSWORD` | Yes | Keystore store password. |
+| `RELEASE_KEY_ALIAS` | Yes | Alias of the release signing key. |
+| `RELEASE_KEY_PASSWORD` | No | Key password only when it differs from `RELEASE_PASSWORD`; otherwise the store password is used. |
+| `APP_UPDATE_WORKER_TOKEN` | No | Optional credential for synchronizing the release to the OmniBot update backend. It is not needed to publish the GitHub Release. |
+
+The workflow fails before building if the required signing secrets are absent,
+invalid, or do not identify a key. It verifies the final APK's signer against
+the configured keystore certificate, along with package ID, non-debuggable
+status, Flutter and WebChat assets, ZIP integrity, and SHA-256 checksum. It will
+not silently publish an unsigned APK or include private API keys.
+
+To publish manually, open **Actions → Release APK → Run workflow**. Supply a
+new `vMAJOR.MINOR.PATCH` tag (for example, `v1.2.3`) or leave the field blank;
+a blank value generates a unique `v<current-version>-build.<run-id>` tag. The
+APK `versionName` is the tag without the leading `v`. The Android `versionCode`
+is the Gradle baseline plus the workflow's monotonically increasing run number.
+The workflow never moves tags or overwrites existing releases; collision checks
+fail the run instead. The local `scripts/build-local-release.sh` helper also
+refuses existing releases unless `--replace-existing-release` is explicitly
+passed. Alternatively, create and push a new version tag:
+
+```bash
+git tag v1.2.3
+git push origin v1.2.3
+```
+
+The release includes the signed APK, its `.sha256` checksum, and a build
+manifest. Re-running against an already published tag is intentionally rejected;
+create a new version tag for a new APK. The optional backend sync runs only when
+`APP_UPDATE_WORKER_TOKEN` is configured and has its own visible job status. Set
+the optional repository variable `OMNIBOT_BACKEND_URL` to override the default
+backend URL.
 
 <h2 id="architecture">Architecture Overview</h2>
 

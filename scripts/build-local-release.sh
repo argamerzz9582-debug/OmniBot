@@ -18,6 +18,7 @@ REF_NAME=""
 SAFE_REF_NAME=""
 OUT_DIR=""
 PUBLISH_GITHUB=0
+REPLACE_EXISTING_RELEASE=0
 PUBLISH_WORKER=0
 GITHUB_REPO="${GITHUB_REPOSITORY:-}"
 GITHUB_TARGET=""
@@ -41,7 +42,9 @@ Options:
                       Defaults to the exact git tag, or v<app versionName>.
   --ref-name NAME     Alias for --tag.
   --out-dir DIR       Defaults to app/build/outputs/release-artifacts/manual/<tag>.
-  --publish-github    Create/update a GitHub release and upload APK assets.
+  --publish-github    Create a GitHub release and upload APK assets.
+  --replace-existing-release
+                      Explicitly replace same-named assets in an existing release.
   --publish-worker    Upload APK assets and release metadata to the update Worker.
   --publish-all       Run both publishing steps.
   --github-repo OWNER/REPO
@@ -301,7 +304,12 @@ publish_github_release() {
   done < <(staged_release_files)
 
   if gh release view "$REF_NAME" --repo "$repo" >/dev/null 2>&1; then
-    echo "GitHub release exists; uploading assets with --clobber..."
+    if [[ "$REPLACE_EXISTING_RELEASE" -ne 1 ]]; then
+      echo "GitHub release $REF_NAME already exists; refusing to replace its assets." >&2
+      echo "Pass --replace-existing-release to explicitly replace same-named assets." >&2
+      exit 1
+    fi
+    echo "Explicit replacement approved for GitHub release $REF_NAME."
     gh release upload "$REF_NAME" "${files[@]}" --repo "$repo" --clobber
     return
   fi
@@ -560,6 +568,9 @@ while [[ $# -gt 0 ]]; do
     --publish-github)
       PUBLISH_GITHUB=1
       ;;
+    --replace-existing-release)
+      REPLACE_EXISTING_RELEASE=1
+      ;;
     --publish-worker)
       PUBLISH_WORKER=1
       ;;
@@ -634,6 +645,11 @@ fi
 SAFE_REF_NAME="$(safe_ref_name "$REF_NAME")"
 if [[ -z "$SAFE_REF_NAME" ]]; then
   echo "Unable to derive a non-empty safe ref name from: $REF_NAME" >&2
+  exit 1
+fi
+
+if [[ "$REPLACE_EXISTING_RELEASE" -eq 1 && "$PUBLISH_GITHUB" -ne 1 ]]; then
+  echo "--replace-existing-release requires --publish-github." >&2
   exit 1
 fi
 

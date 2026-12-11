@@ -309,11 +309,19 @@ flutter analyze --no-fatal-warnings --no-fatal-infos
 - `assists/src/main/java/cn/com/omnimind/assists/AssistsCore.kt`: Task SDK interface
 - `baselib/src/main/java/cn/com/omnimind/baselib/database/`: Database layer
 
-## Version Management
+## Version Management and Android Releases
 
-The app includes automatic version update checking and forced update functionality. Version info is in `app/build.gradle.kts`:
-- `versionCode`: 1
-- `versionName`: "0.5.6.4"
+The app includes automatic version update checking and forced update functionality. The current Android baseline is declared in `app/build.gradle.kts` as `defaultVersionCode = 22` and `defaultVersionName = "0.7.0.6"`. The release workflow overrides both values: `versionName` is the version tag without its leading `v`, and `versionCode` is the baseline plus the monotonically increasing GitHub Actions workflow run number. Do not reuse an existing version tag or alter a published release.
+
+The supported production artifact is `productionStandardRelease`, built with `-Ptarget=lib/main_standard.dart`. Its Gradle `preBuild` dependencies generate and package the WebChat production bundle and plugin assets; do not bypass those tasks. Public release builds set `OMNIBOT_PUBLIC_RELEASE=1`, which rejects embedded `OMNIBOT_IMAGE_API_KEY`, `LLMTHU_API_KEY`, or `OOB_BUNDLE_LLMTHU_PROVIDER=1`. Provider credentials must be configured by the app at runtime for public builds.
+
+Fork release setup and the complete secret names are documented in the README section **Publish a signed APK from a fork**. Required GitHub repository Actions secrets are `RELEASE_KEYSTORE` (base64-encoded PKCS12 keystore), `RELEASE_PASSWORD`, and `RELEASE_KEY_ALIAS`. `RELEASE_KEY_PASSWORD` is optional when distinct from the store password. `APP_UPDATE_WORKER_TOKEN` is optional and only enables the separate website-backend sync job. The workflow verifies keystore inputs before building, checks APK metadata/signing/assets/checksum before publishing, and refuses existing release collisions.
+
+Run the release version resolver tests with:
+
+```bash
+node --test scripts/resolve-release-version.test.mjs scripts/build-local-release.test.mjs
+```
 
 ## External Integrations
 
