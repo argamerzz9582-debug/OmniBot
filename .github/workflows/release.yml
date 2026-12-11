@@ -218,7 +218,7 @@ jobs:
           RELEASE_VERSION_NAME: ${{ steps.release_ref.outputs.version_name }}
           RELEASE_VERSION_CODE: ${{ steps.release_ref.outputs.version_code }}
           OMNIBOT_PUBLIC_RELEASE: '1'
-          ORG_GRADLE_PROJECT_OMNI_RELEASE_STORE_FILE: ${{ runner.temp }}/release-signing-key.jks
+          ORG_GRADLE_PROJECT_OMNI_RELEASE_STORE_FILE: ${{ runner.temp }}/release-signing-key.p12
           ORG_GRADLE_PROJECT_OMNI_RELEASE_STORE_PWD: ${{ secrets.RELEASE_PASSWORD }}
           ORG_GRADLE_PROJECT_OMNI_RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
           ORG_GRADLE_PROJECT_OMNI_RELEASE_KEY_PWD: ${{ secrets.RELEASE_KEY_PASSWORD || secrets.RELEASE_PASSWORD }}
@@ -234,7 +234,7 @@ jobs:
             -POMNIBOT_VERSION_NAME="$RELEASE_VERSION_NAME" \
             -POMNIBOT_VERSION_CODE="$RELEASE_VERSION_CODE" \
             :app:assembleProductionStandardRelease
-          rm -f "${RUNNER_TEMP}/release-signing-key.jks" "${RUNNER_TEMP}/release-cert.der"
+          rm -f "${RUNNER_TEMP}/release-signing-key.p12" "${RUNNER_TEMP}/release-cert.der"
           source_apk="app/build/outputs/apk/productionStandard/release/app-production-standard-release.apk"
           test -s "$source_apk"
           cp "$source_apk" "$output_dir/$apk_name"
