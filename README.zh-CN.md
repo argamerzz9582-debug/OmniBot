@@ -1,6 +1,6 @@
 <p align="center">
   <picture>
-    <img alt="OpenOmniBot" src="docs/pic/OmniBot.png" width="50%">
+    <img alt="OmniBot logo" src="docs/design/app-icons/omnibot-mark.jpg" width="180">
   </picture>
 </p>
 
