@@ -40,52 +40,52 @@ internal object AgentRuntimeErrorSupport {
     const val AGENT_OWNER_CONFLICT = "agent_owner_conflict"
 
     private const val CERTIFICATE_ERROR_MESSAGE =
-        "Provider 的 HTTPS 证书校验失败。请先在系统设置中开启自动日期和时间并确认当前时间正确；" +
-            "如果时间正确，请检查 Provider 的证书链。应用不会关闭证书校验。"
+        "Provider HTTPS certificate validation failed. Enable automatic date and time in system settings and verify the current time; " +
+            "if the time is correct, check the Provider certificate chain. Certificate validation will not be disabled."
 
     fun userFacingMessage(error: Throwable): String? {
         val kind = failureKind(error)
         if (kind in naRuntimeFailureKinds) return naRuntimeFailureMessage(kind!!)
         return when (kind) {
             PROVIDER_QUOTA_EXCEEDED ->
-                "模型服务商额度不足，请检查账户余额或配额后再试。"
+                "The model provider quota is exhausted. Check your account balance or quota and try again."
             PROVIDER_RATE_LIMITED ->
-                "模型服务商限制了请求频率，请稍后再试。"
+                "The model provider has rate-limited requests. Please try again later."
             PROVIDER_REQUEST_LIMITED ->
-                "模型服务商限制了本次请求，请检查额度和请求频率后再试。"
-            PROVIDER_SERVICE_UNAVAILABLE -> "模型服务商暂时不可用，请稍后再试或更换模型连接。"
-            PROVIDER_REQUEST_REJECTED -> "模型服务商拒绝了本次请求，请检查模型及请求配置。"
+                "The model provider rejected this request due to usage limits. Check your quota and request rate, then try again."
+            PROVIDER_SERVICE_UNAVAILABLE -> "The model provider is temporarily unavailable. Try again later or use a different model connection."
+            PROVIDER_REQUEST_REJECTED -> "The model provider rejected this request. Check the model and request configuration."
             PROVIDER_TLS_CERTIFICATE_FAILURE -> CERTIFICATE_ERROR_MESSAGE
             PROVIDER_AUTHENTICATION_FAILED ->
-                "服务商身份验证失败，请检查所选 Provider 的密钥和认证请求头。"
+                "Provider authentication failed. Check the selected Provider key and authentication headers."
             PROVIDER_NOT_BOUND ->
-                "Agent Provider / 模型还没有对齐到 Dispatch Model（scene.dispatch.model）。" +
-                    "Harness 安装不依赖这个绑定；请检查默认 Provider 和模型后重试。"
+                "The Agent Provider/model is not aligned with the Dispatch Model (scene.dispatch.model). " +
+                    "Harness installation does not depend on this binding. Check the default Provider and model, then try again."
             PROVIDER_UNAVAILABLE ->
-                "统一 Agent Provider 不可用或凭据不完整。请检查 Provider 配置后重试。"
+                "The shared Agent Provider is unavailable or its credentials are incomplete. Check the Provider configuration and try again."
             PROVIDER_MODEL_UNAVAILABLE ->
-                "服务商拒绝了当前模型。本轮已停止，请重新选择可用模型后重试。"
+                "The provider rejected the selected model. This turn has stopped. Select an available model and try again."
             PROVIDER_STREAM_IDLE_TIMEOUT ->
-                "Provider 连续一段时间没有返回新的流式更新。请检查接口地址、模型和网络后重试。"
+                "The Provider has not sent a streaming update for a while. Check the endpoint, model, and network, then try again."
             PROVIDER_REQUEST_TIMEOUT ->
-                "服务商请求超时，未能及时收到响应。请稍后重试；这不代表密钥错误或模型列表为空。"
+                "The provider request timed out. Try again later. This does not mean the key is invalid or the model list is empty."
             PROVIDER_STREAM_INTERRUPTED ->
-                "模型响应期间连接中断。本轮已停止，请检查网络后重试；未完成的工具调用不会执行。"
+                "The connection was interrupted while the model was responding. This turn has stopped. Check your network and try again; incomplete tool calls will not run."
             PROVIDER_TOOL_CALL_INCOMPLETE ->
-                "Provider 返回了不完整的工具调用，响应缺少工具名称；" +
-                    "请重试本轮。若持续出现，请检查 Provider 是否完整转发 tool_calls/function.name。"
+                "The Provider returned an incomplete tool call with no tool name; " +
+                    "retry this turn. If the issue persists, check that the Provider forwards tool_calls/function.name correctly."
             HARNESS_PREPARATION_IN_PROGRESS ->
-                "另一个 Harness 正在安装或准备中。当前切换不会等待它；请稍后重试，" +
-                    "或者先切换到已经安装完成的 Harness。"
+                "Another Harness is being installed or prepared. Switching now will not wait for it. Try again later, " +
+                    "or switch to a Harness that is already installed."
             HARNESS_PROFILE_MISSING ->
-                "当前 Harness 的官方 ACP profile 尚未安装。请在 Agent 设置中点击“安装/准备 Harness”，" +
-                    "完成后再重试；应用不会用私有脚本替代 Harness 自己的插件工作流。"
+                "The official ACP profile for this Harness is not installed. In Agent settings, select “Install/Prepare Harness”, " +
+                    "then try again. The app will not replace the Harness plugin workflow with a private script."
             HARNESS_UPGRADE_REQUIRED ->
-                "当前助手运行环境需要升级，请在助手设置中升级或重新安装。"
+                "This assistant runtime needs an upgrade. Upgrade or reinstall it in assistant settings."
             AGENT_IDENTITY_REQUIRED ->
-                "此对话没有可用的助手归属。历史记录仍可查看，请新建对话。"
+                "This conversation has no available assistant owner. You can still view its history; start a new conversation to continue."
             AGENT_OWNER_CONFLICT ->
-                "请求的助手与会话归属不一致，请打开对应会话或新建对话。"
+                "The requested assistant does not match the conversation owner. Open the corresponding conversation or start a new one."
             else -> null
         }
     }

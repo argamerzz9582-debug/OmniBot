@@ -483,7 +483,7 @@ internal class AccessibilityAndroidGuiPlatform(
                 contentDescription?.toString(),
                 text?.toString(),
                 viewIdResourceName,
-            ).firstOrNull { it.isNotBlank() }.orEmpty().ifBlank { "输入框" },
+            ).firstOrNull { it.isNotBlank() }.orEmpty().ifBlank { "Input field" },
             x = bounds.exactCenterX(),
             y = bounds.exactCenterY(),
             nodeResourceId = viewIdResourceName.orEmpty(),

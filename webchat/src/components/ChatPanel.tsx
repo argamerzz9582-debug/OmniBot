@@ -36,15 +36,15 @@ interface ChatPanelProps {
   onAttachmentError: (error: unknown) => void;
 }
 
-const GREETING_WORDS = ["聊天", "执行", "构建", "探索", "规划", "总结", "检索", "记忆"];
+const GREETING_WORDS = ["Chat", "Execute", "Build", "Explore", "Plan", "Summarize", "Search", "Remember"];
 const WORD_ROTATE_INTERVAL = 1800;
 const WORD_SPIN_DURATION = 460;
 
 function formatThinkTime(seconds: number): string {
-  if (seconds < 60) return `${seconds}秒`;
+  if (seconds < 60) return `${seconds} sec`;
   const m = Math.floor(seconds / 60);
   const s = seconds % 60;
-  return `${m}分${s}秒`;
+  return `${m} min ${s} sec`;
 }
 
 function formatRunTime(seconds: number): string {
@@ -115,8 +115,8 @@ function EmptyGreeting() {
   return (
     <div className="empty-state">
       <div className="empty-greeting">
-        <p>你好👋，我是小万</p>
-        <p>我可以帮助你 <SlotWordRotator words={GREETING_WORDS} /></p>
+        <p>Hello 👋, I’m Omnibot</p>
+        <p>I can help you <SlotWordRotator words={GREETING_WORDS} /></p>
       </div>
     </div>
   );
@@ -151,13 +151,13 @@ function fileToAttachment(file: File): Promise<Attachment> {
       dataUrl: String(reader.result),
       isImage: file.type.startsWith("image/"),
     });
-    reader.onerror = () => reject(reader.error ?? new Error(`无法读取 ${file.name}`));
+    reader.onerror = () => reject(reader.error ?? new Error(`Could not read ${file.name}`));
     reader.readAsDataURL(file);
   });
 }
 
 function attachmentName(attachment: Record<string, unknown>): string {
-  return String(attachment.fileName ?? attachment.name ?? "附件");
+  return String(attachment.fileName ?? attachment.name ?? "Attachment");
 }
 
 function attachmentImage(attachment: Record<string, unknown>): string {
@@ -220,8 +220,8 @@ function DeepThinkingMessage({
   const [expanded, setExpanded] = useState(loading);
   const elapsed = useElapsedTime(startTime, loading ? 0 : endTime, loading);
   const timeLabel = elapsed > 0 ? formatThinkTime(elapsed) : "";
-  const title = loading ? "正在思考" : "思考完成";
-  const label = timeLabel ? `${title} (用时${timeLabel})` : title;
+  const title = loading ? "Thinking" : "Thinking complete";
+  const label = timeLabel ? `${title} (in ${timeLabel})` : title;
 
   useEffect(() => {
     if (loading) {
@@ -259,7 +259,7 @@ function DeepThinkingMessage({
             </span>
           </summary>
           {loading && !thinkingText && (
-            <span className="thinking-dots" role="status" aria-label="正在思考">
+            <span className="thinking-dots" role="status" aria-label="Thinking">
               <span /><span /><span />
             </span>
           )}
@@ -276,14 +276,14 @@ function DeepThinkingMessage({
 
 function statusLabel(status: unknown): string {
   return ({
-    running: "运行中",
-    completed: "已完成",
-    success: "已完成",
-    error: "失败",
-    timeout: "超时",
-    interrupted: "已中断",
-    cancelled: "已停止",
-  } as Record<string, string>)[String(status)] ?? String(status || "已完成");
+    running: "Running",
+    completed: "Completed",
+    success: "Completed",
+    error: "Failed",
+    timeout: "Timed out",
+    interrupted: "Interrupted",
+    cancelled: "Stopped",
+  } as Record<string, string>)[String(status)] ?? String(status || "Completed");
 }
 
 function statusClass(status: unknown): string {
@@ -298,14 +298,14 @@ function statusClass(status: unknown): string {
 
 function toolTypeLabel(card: Record<string, unknown>): string {
   const raw = `${String(card.toolType ?? "")} ${String(card.type ?? "")}`.toLowerCase();
-  if (/terminal|shell|command|process/.test(raw)) return "终端";
-  if (/browser|web|navigate/.test(raw)) return "浏览器";
-  if (/search/.test(raw)) return "搜索";
-  if (/file|read|write|edit/.test(raw)) return "文件";
+  if (/terminal|shell|command|process/.test(raw)) return "Terminal";
+  if (/browser|web|navigate/.test(raw)) return "Browser";
+  if (/search/.test(raw)) return "Search";
+  if (/file|read|write|edit/.test(raw)) return "File";
   if (/subagent/.test(raw)) return "SubAgent";
   if (/mcp/.test(raw)) return "MCP";
   if (/codex/.test(raw)) return "Codex";
-  return "工具";
+  return "Tool";
 }
 
 function toolIcon(card: Record<string, unknown>): "terminal" | "browser" | "search" | "file" | "agent" | "workspace" {
@@ -358,7 +358,7 @@ function Message({
 
   // 工具调用卡 (agent_tool_summary 及其他卡片类型)
   if (isCard) {
-    const title = card.toolTitle ?? card.toolName ?? card.displayName ?? card.title ?? card.toolType ?? "工具运行";
+    const title = card.toolTitle ?? card.toolName ?? card.displayName ?? card.title ?? card.toolType ?? "Tool run";
     const status = card.status ?? (message.isLoading ? "running" : "completed");
     const running = String(status) === "running";
     return (
@@ -393,7 +393,7 @@ function Message({
           <details className={`message-reasoning${reasoningStreaming ? " streaming" : ""}`} open={reasoningStreaming}>
             <summary>
               <span className="reasoning-toggle-label">
-                <span className="reasoning-label">{reasoningStreaming ? "正在思考" : "思考过程"}</span>
+                <span className="reasoning-label">{reasoningStreaming ? "Thinking" : "Reasoning"}</span>
                 <Icon className="reasoning-chevron" name="chevron-down" size={16} />
               </span>
             </summary>
@@ -403,7 +403,7 @@ function Message({
           </details>
         )}
         {message.isLoading && !text ? (
-          <span className="thinking-dots" role="status" aria-label="正在思考">
+          <span className="thinking-dots" role="status" aria-label="Thinking">
             <span /><span /><span />
           </span>
         ) : (
@@ -566,7 +566,7 @@ function isLegacyTextSnapshotFallbackCandidate(message: ChatMessage): boolean {
 
 function isCancelledTextMessage(message: ChatMessage): boolean {
   const text = String(messageContent(message).text ?? "").trim().toLowerCase();
-  return text === "任务已取消" || text === "task canceled" || text === "task cancelled";
+  return text === "Task cancelled" || text === "task canceled" || text === "task cancelled";
 }
 
 function isCodexRequestMessage(message: ChatMessage): boolean {
@@ -666,7 +666,7 @@ function AgentRunGroup({ group, agentId }: { group: RunGroup; agentId?: string }
   const [expanded, setExpanded] = useState(group.active);
   const elapsed = Math.max(0, Math.round((group.endTime - group.startTime) / 1000));
   const timeLabel = formatRunTime(elapsed);
-  const label = timeLabel ? `已处理  ${timeLabel}` : "已处理";
+  const label = timeLabel ? `Processed ${timeLabel}` : "Processed";
   const groupMessages = [...group.processMessages, ...group.visibleMessages];
   const groupAgentId = groupMessages.map(messageAgentId).find(Boolean) ?? agentId;
   const activeTailMessage = group.active && groupMessages.length
@@ -813,7 +813,7 @@ export function ChatPanel({
         <button
           className="appbar-icon menu-trigger"
           type="button"
-          aria-label="打开对话列表"
+          aria-label="Open conversation list"
           onClick={onOpenConversations}
         >
           <Icon name="menu" size={20} />
@@ -822,8 +822,8 @@ export function ChatPanel({
           <button
             className="appbar-icon"
             type="button"
-            aria-label={conversation?.isArchived ? "取消归档" : "归档对话"}
-            title={conversation?.isArchived ? "取消归档" : "归档对话"}
+            aria-label={conversation?.isArchived ? "Unarchive" : "Archive conversation"}
+            title={conversation?.isArchived ? "Unarchive" : "Archive conversation"}
             disabled={!canManageConversation}
             onClick={onArchive}
           >
@@ -832,8 +832,8 @@ export function ChatPanel({
           <button
             className="appbar-icon danger"
             type="button"
-            aria-label="删除对话"
-            title="删除对话"
+            aria-label="Delete conversation"
+            title="Delete conversation"
             disabled={!canManageConversation}
             onClick={onDelete}
           >
@@ -871,7 +871,7 @@ export function ChatPanel({
 
       <div className="composer-region">
         {clarifyTaskId && (
-          <div className="clarify-banner">Agent 正在等待你的补充说明，发送下一条消息后继续。</div>
+          <div className="clarify-banner">The agent is waiting for clarification. Send another message to continue.</div>
         )}
         {unavailableMessage ? <p role="status">{unavailableMessage}</p> : (
         <form className="composer" onSubmit={(event) => void submit(event)}>
@@ -892,7 +892,7 @@ export function ChatPanel({
                   )}
                   <button
                     type="button"
-                    aria-label={`移除 ${attachment.fileName}`}
+                    aria-label={`Remove ${attachment.fileName}`}
                     onClick={() => setAttachments((current) => current.filter((_, itemIndex) => itemIndex !== index))}
                   >
                     <Icon name="x" size={12} />
@@ -904,7 +904,7 @@ export function ChatPanel({
           <textarea
             ref={textareaRef}
             rows={1}
-            placeholder="请输入内容"
+            placeholder="Type a message"
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
             onKeyDown={handleKeyDown}
@@ -913,20 +913,20 @@ export function ChatPanel({
             <button
               className="composer-icon-button"
               type="button"
-              aria-label="添加附件"
-              title="添加附件"
+              aria-label="Add attachment"
+              title="Add attachment"
               onClick={() => attachmentInputRef.current?.click()}
             >
               <ComposerAttachmentIcon />
             </button>
             <input ref={attachmentInputRef} type="file" multiple hidden onChange={(event) => void addAttachments(event)} />
-            <span className="composer-hint">Enter 发送 · Shift + Enter 换行</span>
+            <span className="composer-hint">Enter to send · Shift + Enter for a new line</span>
             {activeTaskId && !clarifyTaskId ? (
-              <button className="send-button stop" type="button" aria-label="停止" title="停止" onClick={onCancel}>
+              <button className="send-button stop" type="button" aria-label="Stop" title="Stop" onClick={onCancel}>
                 <ComposerStopIcon />
               </button>
             ) : (
-              <button className={`send-button${sending ? " loading" : ""}`} type="submit" aria-label="发送" disabled={!canSend}>
+              <button className={`send-button${sending ? " loading" : ""}`} type="submit" aria-label="Send" disabled={!canSend}>
                 <ComposerSendIcon />
               </button>
             )}

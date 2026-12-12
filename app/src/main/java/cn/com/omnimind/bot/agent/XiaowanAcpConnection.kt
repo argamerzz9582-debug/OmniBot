@@ -252,12 +252,12 @@ internal class XiaowanAcpConnection(
                     "options" to listOf(
                         mapOf(
                             "optionId" to "allow_once",
-                            "name" to "允许一次",
+                            "name" to "Allow once",
                             "kind" to "allow_once",
                         ),
                         mapOf(
                             "optionId" to "reject_once",
-                            "name" to "拒绝",
+                            "name" to "Deny",
                             "kind" to "reject_once",
                         ),
                     ),
@@ -336,7 +336,7 @@ private class XiaowanAgentSupport(
             implementation = Implementation(
                 name = "xiaowan",
                 version = BuildConfig.VERSION_NAME,
-                title = "小万",
+                title = "Omnibot",
             ),
             _meta = buildJsonObject {
                 put("steering", buildJsonObject { put("supported", true) })
@@ -867,8 +867,8 @@ private class XiaowanAgentSession(
                 "Context compaction failed: ${outcome.reason}"
             }
             streamBridge.emitAssistantSnapshot(
-                if (outcome.compacted) "上下文已压缩，聊天记录已保留。"
-                else "当前暂无可压缩的上下文。",
+                if (outcome.compacted) "Context compacted; chat history has been preserved."
+                else "There is no context to compact yet.",
             )
             send(Event.PromptResponseEvent(PromptResponse(stopReason = StopReason.END_TURN)))
             return@runXiaowanPromptWorker
@@ -1901,7 +1901,7 @@ internal class XiaowanAcpEventBridge(
                 responseText.isEmpty() &&
                 assistantSnapshot.isEmpty()
             ) {
-                "暂时无法生成回复，请重试。"
+                "Unable to generate a reply right now. Please try again."
             } else {
                 responseText
             }

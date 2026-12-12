@@ -1983,7 +1983,7 @@ internal class LocalAcpRuntime(
                 agentId = ownerAgentId,
                 threadId = forked.sessionId.value,
                 cwd = cwd,
-                title = "分支对话",
+                title = "Fork conversation",
                 conversationMode = args.stringValue("conversationMode")
                     ?: AgentSessionBindingRepository.AGENT_MODE_STORAGE_VALUE
             )

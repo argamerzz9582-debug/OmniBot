@@ -67,7 +67,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get languageFollowSystem => 'النظام';
 
   @override
-  String get languageZhHans => '简体中文';
+  String get languageZhHans => 'English';
 
   @override
   String get languageEnglish => 'English';

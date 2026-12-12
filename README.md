@@ -1,12 +1,7 @@
 <p align="center">
   <picture>
-    <img alt="OpenOmniBot" src="docs/pic/OmniBot.png" width="50%">
+    <img alt="OmniBot logo" src="docs/design/app-icons/omnibot-mark.jpg" width="180">
   </picture>
-</p>
-
-<p align="center">
-  <a href="README.md"><b>English</b></a> |
-  <a href="README.zh-CN.md"><b>简体中文</b></a>
 </p>
 
 <h3 align="center">

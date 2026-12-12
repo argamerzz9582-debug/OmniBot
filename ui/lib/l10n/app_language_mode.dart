@@ -13,6 +13,7 @@ enum AppLanguageMode {
 
   static AppLanguageMode fromStorageValue(String? raw) {
     final normalized = raw?.trim();
+    if (normalized == 'zhHans') return AppLanguageMode.en;
     return AppLanguageMode.values.firstWhere(
       (mode) => mode.storageValue == normalized,
       orElse: () => AppLanguageMode.system,
@@ -34,8 +35,8 @@ class ResolvedAppLocale {
   bool get isEnglish => locale.languageCode == 'en';
   bool get isPortuguese => locale.languageCode == 'pt';
   bool get isArabic => locale.languageCode == 'ar';
-  bool get isChinese => locale.languageCode == 'zh';
-  String get brandName => isChinese ? '小万' : 'Omnibot';
+  bool get isChinese => false;
+  String get brandName => 'Omnibot';
 }
 
 ResolvedAppLocale resolveAppLocale({
@@ -45,7 +46,7 @@ ResolvedAppLocale resolveAppLocale({
   final normalizedSystemLocale = _normalizeSupportedLocale(systemLocale);
   final resolvedLocale = switch (mode) {
     AppLanguageMode.system => normalizedSystemLocale,
-    AppLanguageMode.zhHans => const Locale('zh', 'CN'),
+    AppLanguageMode.zhHans => const Locale('en', 'US'),
     AppLanguageMode.en => const Locale('en', 'US'),
     AppLanguageMode.ptBr => const Locale('pt', 'BR'),
     AppLanguageMode.ar => const Locale('ar'),
@@ -61,7 +62,7 @@ ResolvedAppLocale resolveAppLocale({
 Locale _normalizeSupportedLocale(Locale locale) {
   final language = locale.languageCode.toLowerCase();
   if (language == 'zh') {
-    return const Locale('zh', 'CN');
+    return const Locale('en', 'US');
   }
   if (language == 'pt') {
     return const Locale('pt', 'BR');

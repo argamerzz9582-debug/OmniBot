@@ -247,7 +247,7 @@ object EmbeddedTerminalRuntime {
                 success = true,
                 initialized = true,
                 basePackagesReady = isBasePackagesReady(context),
-                message = "内嵌终端环境已就绪。"
+                message = "The embedded terminal environment is ready."
             )
         }
         return environmentWarmupMutex.withLock {
@@ -256,7 +256,7 @@ object EmbeddedTerminalRuntime {
                     success = true,
                     initialized = true,
                     basePackagesReady = isBasePackagesReady(context),
-                    message = "内嵌终端环境已就绪。"
+                    message = "The embedded terminal environment is ready."
                 )
             }
             prepareEnvironment(
@@ -281,7 +281,7 @@ object EmbeddedTerminalRuntime {
                 runtimeReady = false,
                 basePackagesReady = false,
                 missingCommands = emptyList(),
-                message = "当前设备 ABI 不受支持，内嵌终端环境仅支持 arm64-v8a。",
+                message = "This device ABI is not supported. The embedded terminal environment requires arm64-v8a.",
                 nodeReady = false,
                 nodeVersion = null,
                 nodeMinMajor = NODE_MIN_MAJOR,
@@ -301,7 +301,7 @@ object EmbeddedTerminalRuntime {
                 runtimeReady = false,
                 basePackagesReady = false,
                 missingCommands = emptyList(),
-                message = environmentStatus.message.ifBlank { "内嵌终端环境初始化失败。" },
+                message = environmentStatus.message.ifBlank { "Failed to initialize the embedded terminal environment." },
                 nodeReady = false,
                 nodeVersion = null,
                 nodeMinMajor = NODE_MIN_MAJOR,
@@ -332,9 +332,9 @@ object EmbeddedTerminalRuntime {
             markBasePackagesReady(context)
             val readyMessage =
                 if (probeResult.nodeReady && probeResult.pnpmReady) {
-                    "内嵌终端环境和基础 Agent CLI 包均已就绪。"
+                    "The embedded terminal environment and required Agent CLI packages are ready."
                 } else {
-                    "内嵌终端环境和基础 Agent CLI 包已就绪；Node.js/PNPM 状态可在环境页查看。"
+                    "The embedded terminal environment and required Agent CLI packages are ready. Check Node.js/PNPM status on the Environment page."
                 }
             return RuntimeReadinessStatus(
                 supported = true,
@@ -355,7 +355,7 @@ object EmbeddedTerminalRuntime {
             runtimeReady = true,
             basePackagesReady = false,
             missingCommands = missingCommands,
-            message = "检测到基础 Agent CLI 包缺失：${missingCommands.joinToString(", ")}",
+            message = "Missing required Agent CLI packages: ${missingCommands.joinToString(", ")}",
             nodeReady = probeResult.nodeReady,
             nodeVersion = probeResult.nodeVersion,
             nodeMinMajor = NODE_MIN_MAJOR,
@@ -374,14 +374,14 @@ object EmbeddedTerminalRuntime {
                 onProgress,
                 EnvironmentProgress(
                     kind = EnvironmentProgress.Kind.ERROR,
-                    message = "当前设备 ABI 不受支持，内嵌终端环境仅支持 arm64-v8a。"
+                    message = "This device ABI is not supported. The embedded terminal environment requires arm64-v8a."
                 )
             )
             return EnvironmentStatus(
                 success = false,
                 initialized = false,
                 basePackagesReady = false,
-                message = "当前设备 ABI 不受支持，内嵌终端环境仅支持 arm64-v8a。"
+                message = "This device ABI is not supported. The embedded terminal environment requires arm64-v8a."
             )
         }
 
@@ -389,7 +389,7 @@ object EmbeddedTerminalRuntime {
             onProgress,
             EnvironmentProgress(
                 kind = EnvironmentProgress.Kind.STATUS,
-                message = "正在准备 workspace 和运行目录"
+                message = "Preparing the workspace and runtime directories"
             )
         )
         withContext(Dispatchers.IO) {
@@ -401,7 +401,7 @@ object EmbeddedTerminalRuntime {
             onProgress,
             EnvironmentProgress(
                 kind = EnvironmentProgress.Kind.STATUS,
-                message = "正在初始化宿主终端运行时"
+                message = "Initializing the host terminal runtime"
             )
         )
         var runtimeFailureMessage: String? = null
@@ -429,7 +429,7 @@ object EmbeddedTerminalRuntime {
                 )
             }
         if (!initialized) {
-            val failureMessage = runtimeFailureMessage ?: "内嵌终端环境初始化失败。"
+            val failureMessage = runtimeFailureMessage ?: "Failed to initialize the embedded terminal environment."
             emitEnvironmentProgress(
                 onProgress,
                 EnvironmentProgress(
@@ -455,9 +455,9 @@ object EmbeddedTerminalRuntime {
                 EnvironmentProgress(
                     kind = EnvironmentProgress.Kind.STATUS,
                     message = if (basePackagesReady) {
-                        "内嵌终端环境已就绪。"
+                        "The embedded terminal environment is ready."
                     } else {
-                        "内嵌终端环境已就绪，基础 Agent CLI 包尚未完成预装。"
+                        "The embedded terminal environment is ready, but required Agent CLI packages have not finished preinstalling."
                     }
                 )
             )
@@ -466,9 +466,9 @@ object EmbeddedTerminalRuntime {
                 initialized = true,
                 basePackagesReady = basePackagesReady,
                 message = if (basePackagesReady) {
-                    "内嵌终端环境已就绪。"
+                    "The embedded terminal environment is ready."
                 } else {
-                    "内嵌终端环境已就绪，基础 Agent CLI 包尚未完成预装。"
+                    "The embedded terminal environment is ready, but required Agent CLI packages have not finished preinstalling."
                 }
             )
         }
@@ -478,7 +478,7 @@ object EmbeddedTerminalRuntime {
                 onProgress,
                 EnvironmentProgress(
                     kind = EnvironmentProgress.Kind.STATUS,
-                    message = "正在检查基础 Agent CLI 包"
+                    message = "Checking required Agent CLI packages"
                 )
             )
             val preflightProbe = probeBasePackageCommands(context)
@@ -488,14 +488,14 @@ object EmbeddedTerminalRuntime {
                     onProgress,
                     EnvironmentProgress(
                         kind = EnvironmentProgress.Kind.STATUS,
-                        message = "基础 Agent CLI 包已就绪。"
+                        message = "Required Agent CLI packages are ready."
                     )
                 )
                 return@withLock EnvironmentStatus(
                     success = true,
                     initialized = true,
                     basePackagesReady = true,
-                    message = "内嵌终端环境和基础 Agent CLI 包均已就绪。"
+                    message = "The embedded terminal environment and required Agent CLI packages are ready."
                 )
             }
 
@@ -504,7 +504,7 @@ object EmbeddedTerminalRuntime {
                     onProgress,
                     EnvironmentProgress(
                         kind = EnvironmentProgress.Kind.STATUS,
-                        message = "检测到基础 Agent CLI 包缺失：${preflightProbe.missingCommands.joinToString(", ")}"
+                        message = "Missing required Agent CLI packages: ${preflightProbe.missingCommands.joinToString(", ")}"
                     )
                 )
             } else if (preflightProbe.errorMessage != null && isBasePackagesReady(context)) {
@@ -512,7 +512,7 @@ object EmbeddedTerminalRuntime {
                     onProgress,
                     EnvironmentProgress(
                         kind = EnvironmentProgress.Kind.STATUS,
-                        message = "基础 Agent CLI 包检查异常，准备重新安装。"
+                        message = "The required Agent CLI package check failed. Preparing to reinstall."
                     )
                 )
             }
@@ -521,7 +521,7 @@ object EmbeddedTerminalRuntime {
                 onProgress,
                 EnvironmentProgress(
                     kind = EnvironmentProgress.Kind.STATUS,
-                    message = "正在安装基础 Agent CLI 包（git、python、node 等）"
+                    message = "Installing required Agent CLI packages (git, python, node, etc.)"
                 )
             )
             val installResult = manager.executeHiddenCommand(
@@ -549,14 +549,14 @@ object EmbeddedTerminalRuntime {
                         onProgress,
                         EnvironmentProgress(
                             kind = EnvironmentProgress.Kind.STATUS,
-                            message = "基础 Agent CLI 包安装完成。"
+                            message = "Required Agent CLI packages installed."
                         )
                     )
                     return@withLock EnvironmentStatus(
                         success = true,
                         initialized = true,
                         basePackagesReady = true,
-                        message = "内嵌终端环境和基础 Agent CLI 包均已就绪。"
+                        message = "The embedded terminal environment and required Agent CLI packages are ready."
                     )
                 }
                 val failureMessage = postInstallProbe.errorMessage
@@ -636,7 +636,7 @@ object EmbeddedTerminalRuntime {
         onLiveUpdate(
             TermuxLiveUpdate(
                 sessionId = liveSessionId,
-                summary = "正在执行内嵌终端环境命令",
+                summary = "Running an embedded terminal environment command",
                 streamState = "running"
             )
         )
@@ -678,7 +678,7 @@ object EmbeddedTerminalRuntime {
         val timedOut = hiddenResult.state == HiddenExecResult.State.TIMEOUT
         val success = hiddenResult.isOk && hiddenResult.exitCode == 0
         val errorMessage = when {
-            timedOut -> "终端命令等待超时，可能仍在后台继续运行。"
+            timedOut -> "Waiting for the terminal command timed out. It may still be running in the background."
             hiddenResult.error.isNotBlank() -> hiddenResult.error
             !success && trimmedOutput.isBlank() && hiddenResult.rawOutputPreview.isNotBlank() -> hiddenResult.rawOutputPreview
             else -> null
@@ -688,7 +688,7 @@ object EmbeddedTerminalRuntime {
             onLiveUpdate(
                 TermuxLiveUpdate(
                     sessionId = liveSessionId,
-                    summary = if (timedOut) "终端命令超时，已返回当前可见输出" else "终端命令执行完成",
+                    summary = if (timedOut) "Terminal command timed out. Returning the output currently available" else "Terminal command completed",
                     outputDelta = trimmedOutput.takeLast(4000),
                     streamState = if (timedOut) "running" else "completed"
                 )
@@ -723,7 +723,7 @@ object EmbeddedTerminalRuntime {
                     line.take(119).trimEnd() + "…"
                 }
             }
-            ?: "终端输出更新中"
+            ?: "Terminal output is updating"
     }
 
     suspend fun startSession(
@@ -761,7 +761,7 @@ object EmbeddedTerminalRuntime {
                     environment = environment
                 )
                 require(cwdResult.completed && cwdResult.success) {
-                    cwdResult.errorMessage ?: "无法切换到工作目录：$targetWorkingDirectory"
+                    cwdResult.errorMessage ?: "Unable to switch to the working directory: $targetWorkingDirectory"
                 }
             }
 
@@ -799,7 +799,7 @@ object EmbeddedTerminalRuntime {
                 output = "",
                 transcript = "",
                 currentDirectory = DEFAULT_CURRENT_DIRECTORY,
-                errorMessage = "终端会话不存在：$sessionId"
+                errorMessage = "Terminal session not found: $sessionId"
             )
 
         val status = ensureRuntimeEnvironmentReady(context)
@@ -827,7 +827,7 @@ object EmbeddedTerminalRuntime {
                     output = "",
                     transcript = preSnapshot.transcript,
                     currentDirectory = preSnapshot.currentDirectory,
-                    errorMessage = "当前会话仍有命令在执行，请先读取输出或停止会话。"
+                    errorMessage = "A command is still running in this session. Read its output or stop the session first."
                 )
             }
 
@@ -941,7 +941,7 @@ object EmbeddedTerminalRuntime {
                 alreadyRunning = true,
                 currentDirectory = normalizeCurrentDirectory(sessionAccess.session.getCwd().orEmpty()),
                 transcript = buildTranscript(sessionAccess.session.getTranscriptText().trim('\n')),
-                message = "后台服务已在运行。"
+                message = "The background service is already running."
             )
         }
         sessionHandles.remove(sessionId)
@@ -963,7 +963,7 @@ object EmbeddedTerminalRuntime {
             alreadyRunning = false,
             currentDirectory = normalizeCurrentDirectory(session?.getCwd().orEmpty()),
             transcript = buildTranscript(session?.getTranscriptText()?.trim('\n').orEmpty()),
-            message = "后台服务启动命令已发送。"
+            message = "The background service start command was sent."
         )
     }
 
@@ -983,7 +983,7 @@ object EmbeddedTerminalRuntime {
         var previousVisibleOutput = ""
         while (completionTranscript == null) {
             val snapshot = readSnapshot()
-                ?: throw IllegalStateException("终端会话在命令完成前已关闭或被替换")
+                ?: throw IllegalStateException("The terminal session was closed or replaced before the command completed")
             val currentTranscript = snapshot.transcript
             val liveOutput = buildSessionLiveOutputUpdate(
                 previousVisibleOutput = previousVisibleOutput,
@@ -1001,7 +1001,7 @@ object EmbeddedTerminalRuntime {
                 continue
             }
             if (!snapshot.running) {
-                throw IllegalStateException("终端进程在命令完成前已退出（exit=${snapshot.exitCode ?: "unknown"}）")
+                throw IllegalStateException("The terminal process exited before the command completed (exit=${snapshot.exitCode ?: "unknown"})")
             }
             delay(150)
         }
@@ -1079,7 +1079,7 @@ object EmbeddedTerminalRuntime {
             output = cleanedOutput,
             transcript = snapshot.transcript,
             currentDirectory = snapshot.currentDirectory,
-            errorMessage = if (parsed.exitCode == 0) null else "终端会话命令执行失败（exit=${parsed.exitCode})"
+            errorMessage = if (parsed.exitCode == 0) null else "Terminal session command failed (exit=${parsed.exitCode})"
         )
     }
 
@@ -1161,7 +1161,7 @@ object EmbeddedTerminalRuntime {
         environment: Map<String, String>
     ): String = withContext(Dispatchers.IO) {
         val normalizedCommand = command.replace("\r\n", "\n").replace("\r", "\n").trim()
-        require(normalizedCommand.isNotEmpty()) { "command 不能为空" }
+        require(normalizedCommand.isNotEmpty()) { "command cannot be empty" }
         val scriptId = UUID.randomUUID().toString().replace("-", "")
         val normalizedWorkingDirectory = workingDirectory?.trim().orEmpty()
         val serviceScript = writeSessionTempScript(
@@ -1581,10 +1581,10 @@ object EmbeddedTerminalRuntime {
                 output.isNotBlank() -> output
                 fallback.isNotBlank() -> fallback
                 result.error.isNotBlank() -> result.error
-                else -> "未知错误"
+                else -> "Unknown error"
             }
             return BasePackageProbeResult(
-                errorMessage = "基础 Agent CLI 包检查失败：$details"
+                errorMessage = "Required Agent CLI package check failed: $details"
             )
         }
 
@@ -1645,7 +1645,7 @@ object EmbeddedTerminalRuntime {
             )
         }
         return BasePackageProbeResult(
-            errorMessage = "基础 Agent CLI 包检查失败：探测结果无法解析。",
+            errorMessage = "Required Agent CLI package check failed: probe output could not be parsed.",
             nodeReady = nodeReady,
             nodeVersion = nodeVersion,
             nodeMajor = nodeMajor,
@@ -1698,16 +1698,16 @@ object EmbeddedTerminalRuntime {
             output.isNotBlank() -> output
             result.rawOutputPreview.isNotBlank() -> result.rawOutputPreview.takeLast(1200)
             result.error.isNotBlank() -> result.error
-            else -> "未知错误"
+            else -> "Unknown error"
         }
-        return "内嵌终端环境已初始化，但基础 Agent CLI 包安装失败：$details"
+        return "The embedded terminal environment is initialized, but required Agent CLI package installation failed: $details"
     }
 
     private fun buildMissingBasePackageFailureMessage(missingCommands: List<String>): String {
         if (missingCommands.isEmpty()) {
-            return "内嵌终端环境已初始化，但基础 Agent CLI 包安装后仍未通过校验。"
+            return "The embedded terminal environment is initialized, but required Agent CLI packages did not pass validation after installation."
         }
-        return "内嵌终端环境已初始化，但基础 Agent CLI 包仍缺失：${missingCommands.joinToString(", ")}"
+        return "The embedded terminal environment is initialized, but required Agent CLI packages are still missing: ${missingCommands.joinToString(", ")}"
     }
 
     private fun shouldSuppressTerminalLine(line: String): Boolean {

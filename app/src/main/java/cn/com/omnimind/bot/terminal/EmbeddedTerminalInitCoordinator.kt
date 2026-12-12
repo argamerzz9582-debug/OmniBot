@@ -176,7 +176,7 @@ object EmbeddedTerminalInitCoordinator {
             val current = activeRun?.takeIf { !it.isCompleted }
             if (current != null) {
                 if (embeddedTerminalInitState.request != request) {
-                    return failure("另一个终端环境准备任务正在运行，请稍后再试。")
+                    return failure("Another terminal setup task is already running. Please try again later.")
                 }
                 current
             } else {
@@ -195,7 +195,7 @@ object EmbeddedTerminalInitCoordinator {
 
     fun cancelCurrent(): Boolean = synchronized(stateLock) {
         val job = activeJob?.takeIf { !it.isCompleted } ?: return false
-        job.cancel(CancellationException("用户取消终端环境准备"))
+        job.cancel(CancellationException("User canceled terminal environment setup"))
         true
     }
 
@@ -215,10 +215,10 @@ object EmbeddedTerminalInitCoordinator {
                 }
                 completeRun(deferred, result)
             } catch (error: CancellationException) {
-                completeRun(deferred, failure("终端环境准备已取消，已保留下载进度。"), cancelled = true)
+                completeRun(deferred, failure("Terminal environment setup was canceled. Download progress has been preserved."), cancelled = true)
             } catch (error: Exception) {
                 OmniLog.e(TAG, "Failed to prepare embedded terminal runtime", error)
-                completeRun(deferred, failure(error.message ?: "检查内嵌终端环境失败"))
+                completeRun(deferred, failure(error.message ?: "Failed to check the embedded terminal environment"))
             }
         }
         activeJob = job
@@ -226,7 +226,7 @@ object EmbeddedTerminalInitCoordinator {
         // The same completion boundary also releases that reservation.
         job.invokeOnCompletion { error ->
             if (error is CancellationException) {
-                completeRun(deferred, failure("终端环境准备已取消，已保留下载进度。"), cancelled = true)
+                completeRun(deferred, failure("Terminal environment setup was canceled. Download progress has been preserved."), cancelled = true)
             }
         }
         return deferred to job
@@ -264,7 +264,7 @@ object EmbeddedTerminalInitCoordinator {
         context: Context,
         selectedPackageIds: List<String>?
     ): TermuxLiveEnvironmentResult {
-        emitEmbeddedTerminalInitProgress(kind = "status", message = "开始准备内嵌终端环境")
+        emitEmbeddedTerminalInitProgress(kind = "status", message = "Preparing the embedded terminal environment")
         val runtimeStatus = TermuxCommandRunner.prepareLiveEnvironment(
             context = context,
             installBasePackages = selectedPackageIds == null
@@ -298,7 +298,7 @@ object EmbeddedTerminalInitCoordinator {
     ): TermuxLiveEnvironmentResult {
         emitEmbeddedTerminalInitProgress(
             kind = "status",
-            message = "正在准备 ${distribution.displayName} 终端环境",
+            message = "Preparing the ${distribution.displayName} terminal environment",
             phase = "checking",
             distribution = distribution.id
         )
@@ -318,11 +318,11 @@ object EmbeddedTerminalInitCoordinator {
             )
         }
         if (!initialized) {
-            return failure(runtimeFailureMessage ?: "${distribution.displayName} 终端环境准备失败。")
+            return failure(runtimeFailureMessage ?: "Failed to prepare the ${distribution.displayName} terminal environment.")
         }
         emitEmbeddedTerminalInitProgress(
             kind = "status",
-            message = "正在验证 ${distribution.displayName} 终端环境",
+            message = "Verifying the ${distribution.displayName} terminal environment",
             phase = "verifying",
             distribution = distribution.id,
             explicitProgress = 0.98
@@ -336,9 +336,9 @@ object EmbeddedTerminalInitCoordinator {
         if (!probe.isOk || probe.exitCode != 0) {
             val details = probe.error.ifBlank {
                 EmbeddedTerminalRuntime.sanitizeTerminalNoise(probe.output).trim().takeLast(800)
-                    .ifBlank { "运行时验证未通过（退出码 ${probe.exitCode}）。" }
+                    .ifBlank { "Runtime verification failed (exit code ${probe.exitCode})." }
             }
-            return failure("${distribution.displayName} 终端环境验证失败：$details")
+            return failure("Failed to verify the ${distribution.displayName} terminal environment: $details")
         }
         // Commit selection before publishing success or admitting another run.
         // A cancelled preparation leaves the previous distribution selected.
@@ -350,7 +350,7 @@ object EmbeddedTerminalInitCoordinator {
             success = true,
             wrapperReady = true,
             sharedStorageReady = true,
-            message = "${distribution.displayName} 终端环境已就绪。"
+            message = "The ${distribution.displayName} terminal environment is ready."
         )
     }
 
@@ -417,8 +417,8 @@ object EmbeddedTerminalInitCoordinator {
             completed = false,
             success = null,
             progress = 0.02,
-            stage = "准备开始",
-            logLines = listOf("[系统] 正在启动内嵌终端环境初始化..."),
+            stage = "Getting ready",
+            logLines = listOf("[System] Starting embedded terminal environment setup..."),
             startedAt = now,
             updatedAt = now
         )
@@ -501,9 +501,9 @@ object EmbeddedTerminalInitCoordinator {
     ) {
         val normalizedMessage = finalMessage.trim().ifBlank {
             if (success) {
-                "内嵌终端环境和基础 Agent CLI 包均已就绪。"
+                "The embedded terminal environment and required Agent CLI packages are ready."
             } else {
-                "检查内嵌终端环境失败"
+                "Failed to check the embedded terminal environment"
             }
         }
         synchronized(stateLock) {
@@ -551,9 +551,9 @@ object EmbeddedTerminalInitCoordinator {
     ): List<String> {
         val prefix =
             when (kind) {
-                "error" -> "[错误] "
+                "error" -> "[Error] "
                 "output" -> ""
-                else -> "[阶段] "
+                else -> "[Stage] "
             }
         return lines.map { line -> "$prefix$line" }
     }
@@ -602,22 +602,22 @@ object EmbeddedTerminalInitCoordinator {
         val normalizedMessage = message.trim()
         val stageProgress =
             when {
-                normalizedMessage.contains("开始准备内嵌终端环境") -> 0.04
-                normalizedMessage.contains("正在准备 workspace 和运行目录") -> 0.10
-                normalizedMessage.contains("正在初始化宿主终端运行时") -> 0.14
-                normalizedMessage.contains("正在校验终端环境运行资源") -> 0.24
-                normalizedMessage.contains("正在安装终端环境运行资源") -> 0.42
-                normalizedMessage.contains("宿主终端环境校验完成") -> 0.60
-                normalizedMessage.contains("正在检查基础 Agent CLI 包") -> 0.68
-                normalizedMessage.contains("基础 Agent CLI 包已就绪") -> 0.96
-                normalizedMessage.contains("正在安装基础 Agent CLI 包") -> 0.72
-                normalizedMessage.contains("基础 Agent CLI 包安装完成") -> 0.98
-                normalizedMessage.contains("正在检查所选开发工具") -> 0.64
-                normalizedMessage.contains("正在安装所选开发工具") -> 0.72
-                normalizedMessage.contains("正在验证所选开发工具") -> 0.96
-                normalizedMessage.contains("开发环境配置完成") -> 0.99
-                normalizedMessage.contains("所选开发工具已就绪") -> 0.99
-                normalizedMessage.contains("均已就绪") -> 1.0
+                normalizedMessage.contains("Preparing the embedded terminal environment") -> 0.04
+                normalizedMessage.contains("Preparing the workspace and runtime directories") -> 0.10
+                normalizedMessage.contains("Initializing the host terminal runtime") -> 0.14
+                normalizedMessage.contains("Verifying terminal runtime resources") -> 0.24
+                normalizedMessage.contains("Installing terminal runtime resources") -> 0.42
+                normalizedMessage.contains("Host terminal environment verification complete") -> 0.60
+                normalizedMessage.contains("Checking required Agent CLI packages") -> 0.68
+                normalizedMessage.contains("Required Agent CLI packages are ready") -> 0.96
+                normalizedMessage.contains("Installing required Agent CLI packages") -> 0.72
+                normalizedMessage.contains("Required Agent CLI package installation complete") -> 0.98
+                normalizedMessage.contains("Checking the selected development tools") -> 0.64
+                normalizedMessage.contains("Installing the selected development tools") -> 0.72
+                normalizedMessage.contains("Verifying the selected development tools") -> 0.96
+                normalizedMessage.contains("Development environment setup completed") -> 0.99
+                normalizedMessage.contains("The selected development tools are ready") -> 0.99
+                normalizedMessage.contains("are ready") -> 1.0
                 else -> null
             }
         if (stageProgress != null) {

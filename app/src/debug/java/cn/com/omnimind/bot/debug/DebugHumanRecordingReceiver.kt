@@ -46,8 +46,8 @@ class DebugHumanRecordingReceiver : BroadcastReceiver() {
             "start" -> {
                 HumanTrajectoryLearningSession.start(
                     context = context,
-                    name = intent.text("name").ifBlank { "设备验收录制" },
-                    description = intent.text("description").ifBlank { "设备验收录制" },
+name = intent.text("name").ifBlank { "Device acceptance recording" },
+            description = intent.text("description").ifBlank { "Device acceptance recording" },
                     enableRawTouch = false,
                     enableDebugScreenshots = false,
                 )

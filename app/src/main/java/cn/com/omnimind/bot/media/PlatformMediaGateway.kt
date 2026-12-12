@@ -76,7 +76,7 @@ internal class PlatformMediaGatewayExecutor(
             return PlatformGatewayException(
                 statusCode = 401,
                 errorCode = "invalid_access_token",
-                message = "登录状态已失效，请重新登录",
+                message = "Your session has expired. Please sign in again.",
                 cause = error,
             )
         }
@@ -84,14 +84,14 @@ internal class PlatformMediaGatewayExecutor(
             return PlatformGatewayException(
                 statusCode = null,
                 errorCode = "account_credential_storage_unavailable",
-                message = "登录凭证暂时无法读取，请重启应用后重试",
+                message = "Unable to read your sign-in credentials. Restart the app and try again.",
                 cause = error,
             )
         }
         return PlatformGatewayException(
             statusCode = null,
             errorCode = "account_refresh_failed",
-            message = "登录状态暂时无法验证，请检查网络后重试",
+            message = "Unable to verify your session. Check your network and try again.",
             cause = error,
         )
     }
@@ -101,7 +101,7 @@ internal class PlatformMediaGatewayExecutor(
             throw PlatformGatewayException(
                 statusCode = null,
                 errorCode = "platform_unavailable",
-                message = access.unavailableReason ?: "平台 AI 当前不可用",
+                message = access.unavailableReason ?: "Platform AI is currently unavailable.",
             )
         }
         val gateway = access.platformGatewayUrl?.trim()?.trimEnd('/').orEmpty()
@@ -110,7 +110,7 @@ internal class PlatformMediaGatewayExecutor(
             throw PlatformGatewayException(
                 statusCode = null,
                 errorCode = "invalid_gateway_url",
-                message = "官方 AI 网关地址无效",
+                message = "The official AI gateway URL is invalid.",
             )
         }
         val token = access.bearerToken?.trim().orEmpty()
@@ -118,7 +118,7 @@ internal class PlatformMediaGatewayExecutor(
             throw PlatformGatewayException(
                 statusCode = 401,
                 errorCode = "invalid_access_token",
-                message = "登录状态已失效，请重新登录",
+                message = "Your session has expired. Please sign in again.",
             )
         }
         return PlatformGatewayCredentials(gateway, token)
@@ -206,17 +206,17 @@ internal object PlatformMediaProtocol {
     private fun userMessage(statusCode: Int, code: String?): String {
         stableUserMessageForErrorCode(code)?.let { return it }
         return when (code?.lowercase()) {
-            "invalid_access_token" -> "登录状态已失效，请重新登录"
-            "account_credential_storage_unavailable" -> "登录凭证暂时无法读取，请重启应用后重试"
-            "account_refresh_failed" -> "登录状态暂时无法验证，请检查网络后重试"
-            "access_denied" -> "当前官方模型或接口不可用"
+            "invalid_access_token" -> "Your session has expired. Please sign in again."
+            "account_credential_storage_unavailable" -> "Unable to read your sign-in credentials. Restart the app and try again."
+            "account_refresh_failed" -> "Unable to verify your session. Check your network and try again."
+            "access_denied" -> "The current official model or endpoint is unavailable."
             else -> when (statusCode) {
-                401 -> "登录状态已失效，请重新登录"
-                403 -> "当前官方模型或接口不可用"
-                413 -> "媒体文件过大，请缩小后重试"
-                429 -> "请求过于频繁，请稍后重试"
-                in 400..499 -> "官方 AI 请求参数无效"
-                else -> "官方 AI 服务暂时不可用，请稍后重试"
+                401 -> "Your session has expired. Please sign in again."
+                403 -> "The current official model or endpoint is unavailable."
+                413 -> "The media file is too large. Reduce its size and try again."
+                429 -> "Too many requests. Please try again later."
+                in 400..499 -> "The official AI request parameters are invalid."
+                else -> "The official AI service is temporarily unavailable. Please try again later."
             }
         }
     }
@@ -225,13 +225,13 @@ internal object PlatformMediaProtocol {
         when (code?.trim()?.lowercase()) {
             "insufficient_energy", "insufficient_quota", "insufficient_platform_quota",
             "quota_exceeded", "quota_exhausted" ->
-                "平台额度不足，请充值或切换 BYOK"
+                "Platform quota exhausted. Add credit or switch to BYOK."
             "quota_service_unavailable", "platform_quota_service_unavailable" ->
-                "平台额度服务暂时不可用，请稍后重试"
+                "Platform quota service is temporarily unavailable. Please try again later."
             "platform_pricing_unavailable", "platform_model_pricing_unavailable" ->
-                "平台计费配置暂时不可用，请稍后重试"
+                "Platform billing configuration is temporarily unavailable. Please try again later."
             "platform_model_service_unavailable" ->
-                "官方模型服务暂时不可用，请稍后重试"
+                "The official model service is temporarily unavailable. Please try again later."
             else -> null
         }
 
@@ -239,7 +239,7 @@ internal object PlatformMediaProtocol {
         PlatformGatewayException(
             statusCode = null,
             errorCode = "response_too_large",
-            message = "官方 AI 返回的媒体文件过大（上限 ${maxBytes / (1024 * 1024)} MB）",
+            message = "The media file returned by the official AI service is too large (limit: ${maxBytes / (1024 * 1024)} MB).",
         )
 
     private fun kotlinx.serialization.json.JsonElement?.primitiveContent(): String? =

@@ -72,7 +72,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageFollowSystem => 'System';
 
   @override
-  String get languageZhHans => '简体中文';
+  String get languageZhHans => 'English';
 
   @override
   String get languageEnglish => 'English';

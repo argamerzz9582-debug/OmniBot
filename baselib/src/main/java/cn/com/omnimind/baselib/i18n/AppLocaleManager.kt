@@ -16,6 +16,7 @@ enum class AppLanguageMode(val storageValue: String) {
     companion object {
         fun fromStorageValue(raw: String?): AppLanguageMode {
             val normalized = raw?.trim()
+            if (normalized == ZH_HANS.storageValue) return EN
             return entries.firstOrNull { it.storageValue == normalized } ?: SYSTEM
         }
     }
@@ -78,7 +79,7 @@ object AppLocaleManager {
         systemLocale: Locale
     ): PromptLocale {
         return when (mode) {
-            AppLanguageMode.ZH_HANS -> PromptLocale.ZH_CN
+            AppLanguageMode.ZH_HANS -> PromptLocale.EN_US
             AppLanguageMode.EN, AppLanguageMode.PT_BR, AppLanguageMode.AR -> PromptLocale.EN_US
             AppLanguageMode.SYSTEM -> normalize(systemLocale)
         }
@@ -88,12 +89,12 @@ object AppLocaleManager {
         val mode = readStoredLanguageMode(context)
         val sysLocale = systemLocale(context)
         return when (mode) {
-            AppLanguageMode.ZH_HANS -> Locale.SIMPLIFIED_CHINESE
+            AppLanguageMode.ZH_HANS -> Locale.US
             AppLanguageMode.EN -> Locale.US
             AppLanguageMode.PT_BR -> Locale.forLanguageTag("pt-BR")
             AppLanguageMode.AR -> Locale.forLanguageTag("ar")
             AppLanguageMode.SYSTEM -> when (sysLocale.language.lowercase()) {
-                "zh" -> Locale.SIMPLIFIED_CHINESE
+                "zh" -> Locale.US
                 "pt" -> Locale.forLanguageTag("pt-BR")
                 "ar" -> Locale.forLanguageTag("ar")
                 else -> Locale.US
@@ -131,7 +132,7 @@ object AppLocaleManager {
 
     fun brandName(locale: PromptLocale): String {
         return when (locale) {
-            PromptLocale.ZH_CN -> "小万"
+            PromptLocale.ZH_CN -> "Omnibot"
             PromptLocale.EN_US -> "Omnibot"
         }
     }
@@ -180,11 +181,5 @@ object AppLocaleManager {
         }
     }
 
-    private fun normalize(locale: Locale): PromptLocale {                 
-        return if (locale.language.lowercase() == "zh") {  
-            PromptLocale.ZH_CN
-        } else {
-            PromptLocale.EN_US
-        }                                                                 
-    }
+    private fun normalize(locale: Locale): PromptLocale = PromptLocale.EN_US
 }
