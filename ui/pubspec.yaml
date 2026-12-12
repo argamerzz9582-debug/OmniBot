@@ -105,6 +105,7 @@ flutter:
     - assets/welcome/permission_installed_apps.svg
     - assets/welcome/permission_overlay.svg
     - assets/common/
+    - assets/common/brand/
     - assets/memory/
     - assets/my/
     - assets/app_icons/
