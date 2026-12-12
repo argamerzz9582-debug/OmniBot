@@ -164,6 +164,7 @@ jobs:
           pnpm run typecheck
 
       - name: Run Android unit tests
+        shell: bash
         run: >-
           ./gradlew --no-daemon --parallel --build-cache --max-workers=2
           -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8 --enable-native-access=ALL-UNNAMED"
@@ -177,6 +178,22 @@ jobs:
           :core:terminal-emulator:testDebugUnitTest
           :core:terminal-view:testDebugUnitTest
           -Ptarget=lib/main_standard.dart
+          2>&1 | tee "$RUNNER_TEMP/android-tests.log"
+
+      - name: Report failed Android tests
+        if: failure()
+        run: |
+          if [[ -f "$RUNNER_TEMP/android-tests.log" ]]; then
+            awk '/^e: |^Execution failed|^> |No space left/ && ++n <= 12 {print "::error::" substr($0,1,500)}' "$RUNNER_TEMP/android-tests.log"
+          fi
+          python3 - <<'PY'
+          import pathlib, xml.etree.ElementTree as ET
+          for report in pathlib.Path('.').glob('**/test-results/**/TEST-*.xml'):
+              for case in ET.parse(report).iter('testcase'):
+                  for failure in case.findall('failure'):
+                      message = failure.get('message', '').split('\n')[0][:500]
+                      print(f"::error::{case.get('classname')}.{case.get('name')}: {message}")
+          PY
 
       - name: Check signing secrets and decode keystore
         id: signing
