@@ -1,0 +1,30 @@
+[
+  {
+    "pattern": "ui/lib/l10n/app_zh.arb",
+    "reason": "Simplified Chinese localization bundle for the zh locale. Preserved so Chinese users keep a translated app."
+  },
+  {
+    "pattern": "ui/lib/l10n/app_en.arb",
+    "reason": "English bundle; remaining Han text is example value metadata only."
+  },
+  {
+    "pattern": "ui/lib/l10n/generated/**",
+    "reason": "Generated localization classes, including the zh bundle."
+  },
+  {
+    "pattern": "README.zh-CN.md",
+    "reason": "Intentionally localized Chinese README."
+  },
+  {
+    "pattern": "**/*.zh-CN.md",
+    "reason": "Intentionally localized Chinese documentation."
+  },
+  {
+    "pattern": "app/src/main/res/values-zh/**",
+    "reason": "Android zh resources kept for the Chinese locale."
+  },
+  {
+    "pattern": "docs/redesign/**",
+    "reason": "This report quotes sampled strings and lists remaining exceptions."
+  }
+]
