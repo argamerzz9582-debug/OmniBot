@@ -16,13 +16,13 @@ class AcpAgentProfileStoreTest {
     val directory = TemporaryFolder()
 
     @Test
-    fun `changing language updates catalog labels while retaining agent configuration and bindings`() {
+    fun `legacy language preferences resolve to English catalog labels while retaining agent configuration and bindings`() {
         val context = acpProfileStoreTestContext(directory.root)
         val languagePreferences = context.getSharedPreferences("FlutterSharedPreferences", Context.MODE_PRIVATE)
         languagePreferences.edit().putString("flutter.language_option", "zhHans").commit()
         val store = AcpAgentProfileStore(context)
         val original = store.requireProfile(AcpAgentProfileStore.XIAOWAN_AGENT_ID)
-        assertEquals("小万", original.name)
+        assertEquals("Omnibot", original.name)
         val configured = store.save(original.copy(
             command = "custom-xiaowan-acp",
             arguments = listOf("--fixture"),
