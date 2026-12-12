@@ -313,11 +313,10 @@ class OmniSettingsTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = context.omniPalette;
     final effectiveTitleColor = isDestructive
-        ? const Color(0xFFE05252)
+        ? palette.danger
         : palette.textPrimary;
     final effectiveIconColor =
-        iconColor ??
-        (isDestructive ? const Color(0xFFE05252) : palette.textPrimary);
+        iconColor ?? (isDestructive ? palette.danger : palette.textPrimary);
     final hasLeading = leading != null || icon != null;
     final effectiveShowChevron =
         showChevron ?? (onTap != null && trailing == null);
@@ -1275,11 +1274,11 @@ InputDecoration omniSettingsInputDecoration(
     ),
     errorBorder: OutlineInputBorder(
       borderRadius: borderRadius,
-      borderSide: const BorderSide(color: Color(0xFFE05252), width: 0.9),
+      borderSide: BorderSide(color: palette.danger, width: 0.9),
     ),
     focusedErrorBorder: OutlineInputBorder(
       borderRadius: borderRadius,
-      borderSide: const BorderSide(color: Color(0xFFE05252), width: 1.2),
+      borderSide: BorderSide(color: palette.danger, width: 1.2),
     ),
   );
 }

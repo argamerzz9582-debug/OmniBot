@@ -1,73 +1,75 @@
 /* ---------------------------------------------------------------------------
- * 设计令牌 —— 与 Flutter 端 OmniThemePalette(light/dark) 完全对齐
+ * Design tokens, aligned with the Flutter OmniThemePalette(light/dark).
  * ------------------------------------------------------------------------- */
 :root {
   color-scheme: light;
 
-  /* 调色板 (OmniThemePalette.light) */
-  --page: #f4f7fb;
+  /* Palette (OmniThemePalette.light), sampled from the approved O mark. */
+  --page: #f7f5fb;
   --surface: #ffffff;
-  --surface-secondary: #f0f5fc;
-  --surface-elevated: #e9f0f9;
-  --preview: #f6faff;
-  --line: #e2eaf4;
-  --line-strong: #d3deec;
-  --text: #353e53;
-  --text-secondary: #71809b;
-  --muted: #71809b;
-  --subtle: #98a5bb;
-  --accent: #2c7feb;
-  --accent-soft: rgb(44 127 235 / 9%);
-  --accent-link: #2c7feb;
-  --scrim: rgb(11 18 32 / 30%);
-  --shadow-color: rgb(26 36 51 / 8%);
-  --drawer: #f5f5f5;
-  --app-chrome: #f2f3f5;
-  --chat-background: #f9fafb;
+  --surface-secondary: #f1edf8;
+  --surface-elevated: #e8e2f4;
+  --preview: #f1edf8;
+  --line: #e6dff1;
+  --line-strong: #cfc5e3;
+  --text: #171223;
+  --text-secondary: #5f5872;
+  --muted: #5f5872;
+  --subtle: #6e6785;
+  --accent: #57479f;
+  --accent-soft: rgb(91 75 168 / 10%);
+  --accent-link: #57479f;
+  --accent-coral: #b84055;
+  --accent-lavender: #8c7ae0;
+  --scrim: rgb(23 18 35 / 32%);
+  --shadow-color: rgb(31 23 48 / 10%);
+  --drawer: #f7f5fb;
+  --app-chrome: #f7f5fb;
+  --chat-background: #fbf9fe;
 
-  /* 聊天视觉配置 (AppBackgroundVisualProfile 默认浅色) */
-  --user-bubble: rgb(241 248 255 / 90%);
-  --appbar-icon: #4a5872;
-  --island-border: #d9e6fb;
-  --composer-surface: rgb(249 252 255 / 94%);
+  /* Chat visual config (AppBackgroundVisualProfile, default light). */
+  --user-bubble: rgb(237 231 251 / 92%);
+  --appbar-icon: #4b4160;
+  --island-border: #e0d9ef;
+  --composer-surface: rgb(255 255 255 / 94%);
 
-  /* 附件 (attachmentSurface/Border/Icon/Text) */
-  --attach-surface: #e4eeff;
-  --attach-border: #d0defa;
-  --attach-icon: #375eaf;
-  --attach-text: #35517a;
+  /* Attachments (surface / border / icon / text). */
+  --attach-surface: #eae3f8;
+  --attach-border: #dcd2ef;
+  --attach-icon: #6c57c9;
+  --attach-text: #4b3f73;
 
-  /* 品牌渐变 (浅: #2DA5F0 -> #1930D9) */
-  --grad-brand: linear-gradient(135deg, #2da5f0, #1930d9);
-  /* Composer 流动描边 (浅色彩虹, 水平线性渐变, stops 对齐 Flutter) */
-  --composer-flow: #ff6a01 0%, #f8c91c 20%, #8a2be2 40%, #00bfff 62%, #ff0055 82%, #ff6a01 100%;
+  /* Brand gradient: violet to coral, matching the reference mark. */
+  --grad-brand: linear-gradient(135deg, #8c7ae0, #d95f74);
+  /* Composer flowing border: brand hue sweep, stops mirror Flutter. */
+  --composer-flow: #8c7ae0 0%, #b7a6ef 22%, #f0a0b0 46%, #d95f74 68%, #a896f0 88%, #8c7ae0 100%;
   --composer-inner-border: rgb(255 255 255 / 10%);
-  --composer-glow: rgb(47 123 255 / 10%);
-  --composer-glow-hover: rgb(47 123 255 / 15%);
-  --composer-glow-strong: rgb(47 123 255 / 20%);
+  --composer-glow: rgb(108 87 201 / 10%);
+  --composer-glow-hover: rgb(108 87 201 / 15%);
+  --composer-glow-strong: rgb(108 87 201 / 22%);
 
-  /* 工具状态色 (agent_tool_transcript.dart) */
-  --tool-success: #2f8f4e;
-  --tool-error: #ff6464;
-  --tool-timeout: #ff8a3d;
-  --tool-interrupted: #ffc04d;
-  --tool-running: #2c7feb;
+  /* Tool status colors (agent_tool_transcript.dart). */
+  --tool-success: #256b4d;
+  --tool-error: #b02f44;
+  --tool-timeout: #a15a00;
+  --tool-interrupted: #8a5a00;
+  --tool-running: #57479f;
 
-  --danger: #d65a64;
-  --danger-soft: #fff3f4;
-  --danger-hover: #fff1f2;
-  --code-bg: #e9f0f9;
+  --danger: #b02f44;
+  --danger-soft: #fdeef1;
+  --danger-hover: #fbe4e9;
+  --code-bg: #f1edf8;
   --code-text: inherit;
-  --code-inline-text: #35517a;
-  --toast-bg: #26364d;
-  --toast-text: #ffffff;
+  --code-inline-text: #4b3f73;
+  --toast-bg: #241e32;
+  --toast-text: #f5f1fb;
   --pill-tag-bg: rgb(255 255 255 / 78%);
   --highlight-line: rgb(255 255 255 / 86%);
 
   --pane-shadow: 0 8px 26px var(--shadow-color);
-  --font-main: "PingFang SC", Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-main: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "Helvetica Neue", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --font-serif: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia, "Times New Roman", serif;
+  --font-serif: Georgia, "Times New Roman", serif;
 
   font-family: var(--font-main);
   font-synthesis: none;
@@ -77,55 +79,62 @@
   :root {
     color-scheme: dark;
 
-    /* 调色板 (OmniThemePalette.dark) */
-    --page: #151617;
-    --surface: #1c1e1f;
-    --surface-secondary: #242728;
-    --surface-elevated: #2d3032;
-    --preview: #1a1b1c;
-    --line: #373a3c;
-    --line-strong: #484c4f;
-    --text: #f2efe8;
-    --text-secondary: #c9c3b8;
-    --muted: #c9c3b8;
-    --subtle: #9a9488;
-    --accent: #98ad90;
-    --accent-soft: rgb(152 173 144 / 13%);
-    --accent-link: #a9bd9f;
-    --scrim: rgb(18 19 20 / 65%);
-    --shadow-color: rgb(0 0 0 / 15%);
-    --drawer: #171819;
-    --app-chrome: #171819;
-    --chat-background: #1c1e1f;
+    /* Palette (OmniThemePalette.dark). */
+    --page: #141019;
+    --surface: #1c1726;
+    --surface-secondary: #241e32;
+    --surface-elevated: #2e2740;
+    --preview: #1c1726;
+    --line: #332b47;
+    --line-strong: #4a4066;
+    --text: #f5f1fb;
+    --text-secondary: #c2b9d4;
+    --muted: #c2b9d4;
+    --subtle: #9790aa;
+    --accent: #c9bdfb;
+    --accent-soft: rgb(201 189 251 / 14%);
+    --accent-link: #c9bdfb;
+    --accent-coral: #f07c90;
+    --accent-lavender: #b4a6f4;
+    --scrim: rgb(8 5 16 / 66%);
+    --shadow-color: rgb(0 0 0 / 32%);
+    --drawer: #141019;
+    --app-chrome: #141019;
+    --chat-background: #141019;
 
-    --user-bubble: #242728;
-    --appbar-icon: #c9c3b8;
-    --island-border: #3a3e40;
-    --composer-surface: rgb(28 30 31 / 94%);
+    --user-bubble: #2b2440;
+    --appbar-icon: #c2b9d4;
+    --island-border: #3a3152;
+    --composer-surface: rgb(28 23 38 / 94%);
 
-    --attach-surface: #26292b;
-    --attach-border: #3a3e40;
-    --attach-icon: #a9bd9f;
-    --attach-text: #c9c3b8;
+    --attach-surface: #2b2440;
+    --attach-border: #3a3152;
+    --attach-icon: #b4a6f4;
+    --attach-text: #d6cfe8;
 
-    /* 品牌渐变 (深: #AA9774 -> #8FA38A) */
-    --grad-brand: linear-gradient(135deg, #aa9774, #8fa38a);
-    /* Composer 流动描边 (深色大地色系, 水平线性渐变) */
-    --composer-flow: #8c775d 0%, #b5a27d 20%, #99ad91 40%, #d5c6ab 62%, #889b80 82%, #8c775d 100%;
-    --composer-inner-border: rgb(72 76 79 / 42%);
-    --composer-glow: rgb(152 173 144 / 8%);
-    --composer-glow-hover: rgb(152 173 144 / 12%);
-    --composer-glow-strong: rgb(152 173 144 / 18%);
+    /* Brand gradient: lavender to coral for dark surfaces. */
+    --grad-brand: linear-gradient(135deg, #a896f0, #f07c90);
+    /* Composer flowing border: dark brand hue sweep. */
+    --composer-flow: #a896f0 0%, #c9bdfb 22%, #f2a8b6 46%, #f07c90 68%, #b7a6ef 88%, #a896f0 100%;
+    --composer-inner-border: rgb(72 64 102 / 42%);
+    --composer-glow: rgb(180 166 244 / 10%);
+    --composer-glow-hover: rgb(180 166 244 / 15%);
+    --composer-glow-strong: rgb(180 166 244 / 22%);
 
-    --tool-running: #2c7feb;
-    --danger: #ff8a8f;
-    --danger-soft: rgb(255 100 100 / 10%);
-    --danger-hover: rgb(255 100 100 / 14%);
-    --code-bg: #2d3032;
-    --code-inline-text: #c9c3b8;
-    --toast-bg: #e9f0f9;
-    --toast-text: #26364d;
-    --pill-tag-bg: rgb(45 48 50 / 78%);
+    --tool-success: #63d2a2;
+    --tool-error: #f2778b;
+    --tool-timeout: #f0be6a;
+    --tool-interrupted: #e8cf8a;
+    --tool-running: #b4a6f4;
+
+    --danger: #f2778b;
+    --danger-soft: rgb(242 119 139 / 12%);
+    --danger-hover: rgb(242 119 139 / 18%);
+    --code-bg: #241e32;
+    --code-inline-text: #d6cfe8;
+    --toast-bg: #f5f1fb;
+    --toast-text: #241e32;
+    --pill-tag-bg: rgb(43 36 64 / 78%);
     --highlight-line: rgb(255 255 255 / 8%);
   }
 }
@@ -170,7 +179,7 @@ a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 summary:focus-visible {
-  outline: 2px solid rgb(44 127 235 / 32%);
+  outline: 2px solid color-mix(in srgb, var(--accent) 42%, transparent);
   outline-offset: 2px;
 }
 
@@ -180,7 +189,7 @@ summary:focus-visible {
   input:focus-visible,
   textarea:focus-visible,
   summary:focus-visible {
-    outline-color: rgb(152 173 144 / 40%);
+    outline-color: color-mix(in srgb, var(--accent) 48%, transparent);
   }
 }
 
@@ -193,7 +202,7 @@ button:disabled {
   display: none !important;
 }
 
-/* 细滚动条 (WebKit) */
+/* Slim scrollbars (WebKit). */
 *::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -209,7 +218,7 @@ button:disabled {
 }
 
 /* ---------------------------------------------------------------------------
- * 登录页
+ * Login
  * ------------------------------------------------------------------------- */
 .login-view {
   min-height: 100svh;
@@ -260,16 +269,9 @@ button:disabled {
 }
 
 .login-form input:focus {
-  border-color: rgb(44 127 235 / 44%);
+  border-color: color-mix(in srgb, var(--accent) 52%, transparent);
   background: var(--surface);
-  box-shadow: 0 0 0 4px rgb(44 127 235 / 8%);
-}
-
-@media (prefers-color-scheme: dark) {
-  .login-form input:focus {
-    border-color: rgb(152 173 144 / 44%);
-    box-shadow: 0 0 0 4px rgb(152 173 144 / 10%);
-  }
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 10%, transparent);
 }
 
 .primary-button,
@@ -283,7 +285,7 @@ button:disabled {
 @media (prefers-color-scheme: dark) {
   .primary-button,
   .primary-small-button {
-    color: #151617;
+    color: #141019;
   }
 }
 
@@ -306,7 +308,7 @@ button:disabled {
 }
 
 /* ---------------------------------------------------------------------------
- * 主布局 —— 无卡片外壳的连续三栏布局
+ * Main layout: continuous three-column shell without card frames.
  * ------------------------------------------------------------------------- */
 .app-view {
   width: 100%;
@@ -430,7 +432,7 @@ button:disabled {
 }
 
 /* ---------------------------------------------------------------------------
- * 会话侧栏 (home_drawer)
+ * Conversation sidebar (home_drawer).
  * ------------------------------------------------------------------------- */
 .conversation-pane {
   display: flex;
@@ -850,7 +852,7 @@ button:disabled {
   font-weight: 600;
 }
 
-/* 分组头作为 button: 重置 + 可点击折叠 */
+/* Group header as a button: reset plus click-to-collapse. */
 button.conversation-section-header {
   width: 100%;
   border: 0;
@@ -874,7 +876,7 @@ button.conversation-section-header:hover {
   opacity: .82;
 }
 
-/* chevron: 展开朝下, 折叠朝右(-90deg) — 复刻 AnimatedRotation turns:-0.25 */
+/* Chevron: down when expanded, right (-90deg) when collapsed. */
 .section-chevron {
   margin-left: auto;
   flex: 0 0 auto;
@@ -885,7 +887,7 @@ button.conversation-section-header:hover {
   transform: rotate(-90deg);
 }
 
-/* 分组体: 折叠动画 (260ms easeInOutCubicEmphasized) */
+/* Group body: collapse animation (260ms ease-in-out cubic). */
 .section-body {
   overflow: hidden;
   max-height: 5000px;
@@ -1028,7 +1030,7 @@ button.conversation-section-header:hover {
 }
 
 /* ---------------------------------------------------------------------------
- * 聊天头部 (ChatAppBar)
+ * Chat header (ChatAppBar).
  * ------------------------------------------------------------------------- */
 .chat-pane {
   display: flex;
@@ -1094,7 +1096,7 @@ button.conversation-section-header:hover {
 }
 
 /* ---------------------------------------------------------------------------
- * 消息列表 (ChatMessageList + MessageBubble)
+ * Message list (ChatMessageList + MessageBubble).
  * ------------------------------------------------------------------------- */
 .message-list {
   flex: 1 1 0;
@@ -1106,7 +1108,7 @@ button.conversation-section-header:hover {
   scrollbar-color: rgb(113 128 155 / 16%) transparent;
 }
 
-/* 空状态问候 (chat_empty_greeting) */
+/* Empty state greeting (chat_empty_greeting). */
 .empty-state {
   min-height: 100%;
   display: flex;
@@ -1134,7 +1136,7 @@ button.conversation-section-header:hover {
   color: var(--muted);
 }
 
-/* 老虎机关键词: 衬线体 + 强调色, 1800ms 切换 */
+/* Slot-machine keyword: serif accent, 1800ms rotation. */
 .greeting-word {
   position: relative;
   display: inline-block;
@@ -1146,7 +1148,7 @@ button.conversation-section-header:hover {
   white-space: nowrap;
 }
 
-/* 隐藏测量层: 堆叠取最宽词作为容器宽度, 换词不抖动 */
+/* Hidden sizer: widest word fixes the width so rotation cannot jitter. */
 .greeting-word .word-sizer {
   visibility: hidden;
   display: block;
@@ -1169,7 +1171,7 @@ button.conversation-section-header:hover {
   animation: slot-word-out 460ms cubic-bezier(.22, 1, .36, 1) both;
 }
 
-/* 消息行: 用户靠右, AI 无气泡纯文本 */
+/* Message row: user right-aligned, assistant plain text. */
 .message-row {
   display: flex;
   margin-top: 8px;
@@ -1211,7 +1213,7 @@ button.conversation-section-header:hover {
   color: var(--danger);
 }
 
-/* 正文 Markdown 渲染 (OmnibotMarkdownBody) */
+/* Markdown body rendering (OmnibotMarkdownBody). */
 .message-text {
   overflow-wrap: anywhere;
   color: var(--text);
@@ -1359,7 +1361,7 @@ button.conversation-section-header:hover {
   border-radius: 12px;
 }
 
-/* 三点思考动画 (ThinkingDotsIndicator: 8px 圆点, 600ms 浮动, 150ms 阶梯) */
+/* Thinking dots (ThinkingDotsIndicator: 8px dots, 600ms float, 150ms stagger). */
 .thinking-dots {
   display: inline-flex;
   align-items: center;
@@ -1384,7 +1386,7 @@ button.conversation-section-header:hover {
   animation-delay: 300ms;
 }
 
-/* 思考过程卡片 (DeepThinkingCard): 30px头像 + shimmer计时标题 + 1px 左竖线内容 */
+/* Reasoning card: 30px avatar, shimmer timer title, 1px left rule. */
 .message-reasoning {
   margin-bottom: 9px;
 }
@@ -1440,7 +1442,7 @@ button.conversation-section-header:hover {
   min-width: 0;
 }
 
-/* chevron: 展开朝下(0°), 折叠朝上(180°) — 复刻 keyboard_arrow_down_rounded 翻转 */
+/* Chevron: down when expanded (0deg), up when collapsed (180deg). */
 .reasoning-chevron {
   flex: 0 0 auto;
   color: var(--subtle);
@@ -1451,7 +1453,7 @@ button.conversation-section-header:hover {
   transform: rotate(180deg);
 }
 
-/* shimmer 仅作用于文字标签 (stage 1-3), 不影响头像 */
+/* Shimmer applies to the text label only, never the avatar. */
 .message-reasoning.streaming .reasoning-label {
   background: linear-gradient(90deg, var(--muted) 8%, var(--surface) 50%, var(--muted) 92%);
   background-size: 220% 100%;
@@ -1479,7 +1481,7 @@ button.conversation-section-header:hover {
   font-size: 12px;
 }
 
-/* 附件 (图片 84x84 圆角12 / 文件 chip) */
+/* Attachments (84x84 rounded image preview, file chip). */
 .message-attachments,
 .attachment-list {
   display: flex;
@@ -1526,8 +1528,8 @@ button.conversation-section-header:hover {
 }
 
 /* ---------------------------------------------------------------------------
- * Agent 运行分组折叠 (agent_run_group_message.dart)
- * [30px头像] 已处理  47s [chevron] — 折叠时隐藏过程消息(思考+工具), 仅显示最终回复
+ * Agent run group folding (agent_run_group_message.dart).
+ * Avatar, "Processed 47s", chevron. Collapsed hides process items.
  * ------------------------------------------------------------------------- */
 .agent-run-group {
   margin-top: 8px;
@@ -1609,7 +1611,7 @@ button.conversation-section-header:hover {
 }
 
 /* ---------------------------------------------------------------------------
- * 工具调用卡片 (AgentToolSummaryCard) —— 胶囊式, 状态色 8% 底
+ * Tool call card (AgentToolSummaryCard): pill with 8% status tint.
  * ------------------------------------------------------------------------- */
 .card-message {
   margin: 8px 0 0;
@@ -1682,7 +1684,7 @@ button.conversation-section-header:hover {
   white-space: nowrap;
 }
 
-/* 运行中标题流光 (Shimmer) */
+/* Running title shimmer. */
 .tool-heading strong.shimmer {
   background: linear-gradient(90deg, var(--text) 8%, var(--surface) 50%, var(--text) 92%);
   background-size: 220% 100%;
@@ -1739,7 +1741,7 @@ button.conversation-section-header:hover {
 }
 
 /* ---------------------------------------------------------------------------
- * 输入区 (ChatInputArea composer)
+ * Composer (ChatInputArea).
  * ------------------------------------------------------------------------- */
 .composer-region {
   flex: 0 0 auto;
@@ -1770,9 +1772,9 @@ button.conversation-section-header:hover {
 }
 
 /*
- * 1.5px 水平流动渐变描边
- * 复刻 Flutter _ComposerFlowBorderPainter: 水平 LinearGradient 沿圆角矩形路径 stroke,
- * idle 时 opacity 0.3→0.7 呼吸 (8s), hover 锁定 0.82, focus 拉满 1.0 并加速至 5s
+ * 1.5px flowing gradient border.
+ * Mirrors Flutter _ComposerFlowBorderPainter: horizontal gradient stroked
+ * along the rounded path; idle breathes 0.3-0.7 (8s), hover holds 0.82,
  */
 .composer::before {
   content: "";
@@ -1877,7 +1879,7 @@ button.conversation-section-header:hover {
   text-align: right;
 }
 
-/* 发送/停止按钮直接复用 Flutter composer 的 24px/20px 图标结构。 */
+/* Send/stop reuse the Flutter composer 24px/20px icon structure. */
 .send-button {
   width: 28px;
   height: 28px;
@@ -2018,7 +2020,7 @@ button.conversation-section-header:hover {
 }
 
 /* ---------------------------------------------------------------------------
- * 上下文面板 (工作区 / 浏览器)
+ * Context pane (workspace / browser).
  * ------------------------------------------------------------------------- */
 .context-pane {
   display: grid;
@@ -2311,7 +2313,7 @@ button.conversation-section-header:hover {
 }
 
 /* ---------------------------------------------------------------------------
- * 移动端适配
+ * Mobile adaptations.
  * ------------------------------------------------------------------------- */
 .mobile-nav,
 .conversation-scrim {
@@ -2539,7 +2541,7 @@ button.conversation-section-header:hover {
 }
 
 /* ---------------------------------------------------------------------------
- * 动画 (与 Flutter 曲线对齐: easeOutCubic ≈ cubic-bezier(.22,1,.36,1))
+ * Animations (aligned with Flutter: easeOutCubic is cubic-bezier(.22,1,.36,1)).
  * ------------------------------------------------------------------------- */
 @keyframes composer-slide {
   from { background-position: 0% 0; }
@@ -2609,4 +2611,127 @@ button.conversation-section-header:hover {
 @keyframes toast-in {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------------------------------------------------------------------------
+ * Brand layer
+ * ------------------------------------------------------------------------- */
+
+.brand-mark {
+  display: block;
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 20px rgb(108 87 201 / 22%));
+}
+
+.login-view {
+  background:
+    radial-gradient(60% 50% at 18% 8%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 70%),
+    radial-gradient(50% 45% at 88% 92%, color-mix(in srgb, var(--accent-coral) 10%, transparent), transparent 72%),
+    var(--page);
+}
+
+.login-brand {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  margin-bottom: 26px;
+  text-align: center;
+}
+
+.login-brand .brand-mark {
+  width: 64px;
+  height: 64px;
+}
+
+.login-brand h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.login-brand p {
+  margin: 0;
+  max-width: 32ch;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.login-footnote {
+  margin: 14px 0 0;
+  color: var(--subtle);
+  font-size: 11.5px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.login-panel .primary-button {
+  background: var(--grad-brand);
+  color: #fff;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  transition: transform 160ms ease, box-shadow 160ms ease, filter 160ms ease;
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+.login-panel .primary-button:hover:not(:disabled) {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+.login-panel .primary-button:active:not(:disabled) {
+  transform: translateY(0) scale(0.995);
+}
+
+.empty-greeting .brand-mark {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 18px;
+}
+
+.empty-greeting p:first-of-type {
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+
+/* User bubbles pick up the brand lavender and an asymmetric tail radius. */
+.message-row.user .message-content {
+  border-radius: 18px 18px 6px 18px;
+  border: 1px solid color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.message-row.assistant .message-content {
+  line-height: 1.62;
+}
+
+/* Composer keeps the same glass surface, with a brand focus ring. */
+.composer:focus-within {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 16%, transparent), var(--pane-shadow);
+}
+
+/* Coarse pointers get at least 44px tap targets. */
+@media (pointer: coarse) {
+  .topbar-icon,
+  .sidebar-round-button,
+  .composer-icon-button,
+  .send-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* System reduced-motion is a hard guarantee, not only a hint. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

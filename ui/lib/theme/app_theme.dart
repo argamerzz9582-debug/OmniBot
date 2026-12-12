@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:ui/theme/app_colors.dart';
 import 'package:ui/theme/omni_theme_palette.dart';
 import 'package:ui/widgets/omni_menu.dart';
 
@@ -44,8 +43,10 @@ class AppTheme {
       onTertiary: palette.surfacePrimary,
       tertiaryContainer: palette.surfaceElevated,
       onTertiaryContainer: palette.textPrimary,
-      error: AppColors.alertRed,
+      error: palette.danger,
       onError: Colors.white,
+      errorContainer: palette.danger.withValues(alpha: isDark ? 0.18 : 0.10),
+      onErrorContainer: palette.danger,
       surface: palette.surfacePrimary,
       onSurface: palette.textPrimary,
       onSurfaceVariant: palette.textSecondary,
@@ -68,6 +69,11 @@ class AppTheme {
       outline: palette.borderStrong,
       outlineVariant: palette.borderSubtle,
       surfaceTint: Colors.transparent,
+      // Brand-tinted tonal roles: used by chips, badges and selection states.
+      primaryFixed: palette.brandSurface,
+      primaryFixedDim: palette.brandGradientStart,
+      onPrimaryFixed: palette.textPrimary,
+      onPrimaryFixedVariant: palette.brandPrimary,
     );
 
     final baseTheme = ThemeData(
@@ -100,15 +106,10 @@ class AppTheme {
         backgroundColor: palette.pageBackground,
         surfaceTintColor: Colors.transparent,
       ),
-      dividerTheme: DividerThemeData(
-        color: palette.borderSubtle,
-        thickness: 1,
-        space: 1,
-      ),
       inputDecorationTheme: globalInputDecorationTheme,
       chipTheme: ChipThemeData(
         backgroundColor: palette.surfaceElevated,
-        selectedColor: palette.accentPrimary,
+        selectedColor: palette.brandSurface,
         disabledColor: palette.surfaceSecondary,
         labelStyle: TextStyle(
           color: palette.textSecondary,
@@ -116,7 +117,7 @@ class AppTheme {
           fontWeight: FontWeight.w600,
         ),
         secondaryLabelStyle: TextStyle(
-          color: onAccentColor,
+          color: palette.brandPrimary,
           fontSize: 13,
           fontWeight: FontWeight.w600,
         ),
@@ -125,7 +126,7 @@ class AppTheme {
         side: BorderSide.none,
       ),
       sliderTheme: SliderThemeData(
-        activeTrackColor: palette.accentPrimary,
+        activeTrackColor: palette.brandPrimary,
         inactiveTrackColor: palette.borderSubtle,
         thumbColor: palette.accentPrimary,
         overlayColor: palette.accentPrimary.withValues(alpha: 0.14),
@@ -134,13 +135,13 @@ class AppTheme {
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return onAccentColor;
+            return isDark ? palette.pageBackground : Colors.white;
           }
-          return palette.surfacePrimary;
+          return isDark ? palette.textSecondary : palette.surfacePrimary;
         }),
         trackColor: WidgetStateProperty.resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return palette.accentPrimary;
+            return isDark ? palette.brandPrimary : palette.accentPrimary;
           }
           return palette.borderStrong;
         }),
@@ -152,6 +153,8 @@ class AppTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
+          backgroundColor: palette.accentPrimary,
+          foregroundColor: onAccentColor,
           disabledBackgroundColor: palette.surfaceElevated,
           disabledForegroundColor: palette.textTertiary,
           minimumSize: const Size(0, 44),
@@ -190,9 +193,41 @@ class AppTheme {
         backgroundColor: palette.surfacePrimary,
         surfaceTintColor: Colors.transparent,
         modalBarrierColor: palette.overlayScrim,
+        dragHandleColor: palette.borderStrong,
+        showDragHandle: true,
         shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
         ),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: palette.surfaceElevated,
+        contentTextStyle: TextStyle(color: palette.textPrimary, fontSize: 13),
+        actionTextColor: palette.brandPrimary,
+        behavior: SnackBarBehavior.floating,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: palette.borderSubtle),
+        ),
+      ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: palette.brandPrimary,
+        linearTrackColor: palette.segmentTrack,
+        circularTrackColor: palette.segmentTrack,
+      ),
+      iconTheme: IconThemeData(color: palette.textSecondary, size: 22),
+      tooltipTheme: TooltipThemeData(
+        decoration: BoxDecoration(
+          color: palette.surfaceElevated,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: palette.borderSubtle),
+        ),
+        textStyle: TextStyle(color: palette.textPrimary, fontSize: 12),
+      ),
+      dividerTheme: DividerThemeData(
+        color: palette.borderSubtle,
+        thickness: 1,
+        space: 1,
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: palette.surfacePrimary,
@@ -252,7 +287,7 @@ class AppTheme {
     required OmniThemePalette palette,
   }) {
     final fillColor = palette.surfaceSecondary;
-    final radius = BorderRadius.circular(10);
+    final radius = BorderRadius.circular(12);
     return InputDecorationTheme(
       filled: true,
       fillColor: fillColor,
@@ -276,16 +311,18 @@ class AppTheme {
       focusedBorder: OutlineInputBorder(
         borderRadius: radius,
         borderSide: BorderSide(
-          color: palette.accentPrimary.withValues(alpha: 0.64),
+          color: palette.brandPrimary.withValues(alpha: 0.72),
+          width: 1.4,
         ),
+        gapPadding: 3,
       ),
       errorBorder: OutlineInputBorder(
         borderRadius: radius,
-        borderSide: const BorderSide(color: AppColors.alertRed),
+        borderSide: BorderSide(color: palette.danger),
       ),
       focusedErrorBorder: OutlineInputBorder(
         borderRadius: radius,
-        borderSide: const BorderSide(color: AppColors.alertRed, width: 1.5),
+        borderSide: BorderSide(color: palette.danger, width: 1.5),
       ),
     );
   }

@@ -8,11 +8,12 @@ import 'package:ui/features/home/pages/command_overlay/widgets/cards/bot_status.
     show ShimmeringStatusText;
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/widgets/agent_brand_icon.dart';
+import 'package:ui/widgets/omni_motion.dart';
 
 /// The single header rendered above every agent turn.
 ///
-/// There used to be two of these — one for a run in flight ("正在处理 Ns") and a
-/// different one for a run restored from history (`已处理 <elapsed>` with a fold
+/// There used to be two of these — one for a run in flight ("Processing Ns") and
+/// a different one for a run restored from history ("Processed <elapsed>" with a fold
 /// chevron). Because they were separate widgets fed by separate state, a live
 /// turn could sprout one header per streamed message while a restored turn
 /// could end up with none. One widget driven by one status makes both failures
@@ -157,6 +158,14 @@ class _AgentRunHeaderState extends State<AgentRunHeader> {
           key: ValueKey('agent-run-acp-avatar-${widget.taskId}'),
           agentId: widget.agentId,
         ),
+        if (running) ...[
+          const SizedBox(width: 6),
+          OmniStatusOrb(
+            key: ValueKey('agent-run-status-orb-${widget.taskId}'),
+            state: OmniStatusOrbState.working,
+            size: 14,
+          ),
+        ],
         const SizedBox(width: 8),
         ConstrainedBox(
           constraints: BoxConstraints(

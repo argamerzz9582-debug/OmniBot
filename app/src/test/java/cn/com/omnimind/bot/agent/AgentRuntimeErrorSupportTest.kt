@@ -25,7 +25,7 @@ class AgentRuntimeErrorSupportTest {
                 kotlinx.serialization.json.Json.parseToJsonElement(outgoing.data.toString()),
             )
             assertEquals(kind, AgentRuntimeErrorSupport.failureKind(incoming))
-            assertTrue(AgentRuntimeErrorSupport.userFacingMessage(incoming).orEmpty().contains("对话"))
+            assertTrue(AgentRuntimeErrorSupport.userFacingMessage(incoming).orEmpty().contains("conversation"))
         }
     }
 
@@ -37,7 +37,7 @@ class AgentRuntimeErrorSupportTest {
         )
         assertEquals("harness_upgrade_required", AgentRuntimeErrorSupport.failureKind(error))
         assertEquals(
-            "当前助手运行环境需要升级，请在助手设置中升级或重新安装。",
+            "This assistant runtime needs an upgrade. Upgrade or reinstall it in assistant settings.",
             AgentRuntimeErrorSupport.userFacingMessage(error),
         )
         val outgoing = AgentRuntimeErrorSupport.acpPromptFailure("Upgrade required", error)
@@ -94,7 +94,7 @@ class AgentRuntimeErrorSupportTest {
     fun requestTimeoutDoesNotClaimMissingCredentialsOrEmptyModels() {
         val error = IllegalStateException("model fetch failed", java.net.SocketTimeoutException("timeout"))
         assertEquals("provider_request_timeout", AgentRuntimeErrorSupport.failureKind(error))
-        assertTrue(AgentRuntimeErrorSupport.userFacingMessage(error)!!.contains("服务商请求超时"))
+        assertTrue(AgentRuntimeErrorSupport.userFacingMessage(error)!!.contains("provider request timed out"))
     }
     @Test
     fun authenticationFailureIsNotReportedAsMissingModel() {
@@ -102,29 +102,29 @@ class AgentRuntimeErrorSupportTest {
             "AuthenticationError: OpenAIException 身份验证失败。Error happened to model=GLM-4.5-Air")) {
             val error = IllegalStateException(message)
             assertEquals("provider_authentication_failed", AgentRuntimeErrorSupport.failureKind(error))
-            assertTrue(AgentRuntimeErrorSupport.userFacingMessage(error)!!.contains("身份验证失败"))
+            assertTrue(AgentRuntimeErrorSupport.userFacingMessage(error)!!.contains("authentication failed"))
         }
     }
     @Test
     fun `incomplete call diagnostic never invents a retry`() {
         val message = AgentRuntimeErrorSupport.userFacingMessage(AgentIncompleteToolCallException(0)).orEmpty()
-        assertTrue(message.contains("不完整"))
-        assertTrue(!message.contains("已自动重试"))
+        assertTrue(message.contains("incomplete"))
+        assertTrue(!message.contains("automatically retried"))
     }
 
     @Test
     fun `upstream invalid model failure explains model selection without a cache refresh`() {
         val error = IllegalStateException("chat completion stream request failed(404): NotFoundError: OpenAIException - Invalid model.Error happened to model=GLM-5")
         assertEquals("provider_model_unavailable", AgentRuntimeErrorSupport.failureKind(error))
-        assertTrue(AgentRuntimeErrorSupport.userFacingMessage(error).orEmpty().contains("重新选择"))
-        assertTrue(!AgentRuntimeErrorSupport.userFacingMessage(error).orEmpty().contains("刷新"))
+        assertTrue(AgentRuntimeErrorSupport.userFacingMessage(error).orEmpty().contains("Select an available model"))
+        assertTrue(!AgentRuntimeErrorSupport.userFacingMessage(error).orEmpty().contains("refresh"))
     }
 
     @Test
     fun `provider connection abort identifies an interrupted response`() {
         val error = AgentStreamRequestException(200, "Software caused connection abort", null)
         assertEquals("provider_stream_interrupted", AgentRuntimeErrorSupport.failureKind(error))
-        assertTrue(AgentRuntimeErrorSupport.userFacingMessage(error).orEmpty().contains("连接中断"))
+        assertTrue(AgentRuntimeErrorSupport.userFacingMessage(error).orEmpty().contains("connection was interrupted"))
     }
 
     @Test
@@ -140,8 +140,8 @@ class AgentRuntimeErrorSupportTest {
 
         val message = AgentRuntimeErrorSupport.userFacingMessage(error)
 
-        assertTrue(message.orEmpty().contains("自动日期和时间"))
-        assertTrue(message.orEmpty().contains("不会关闭证书校验"))
+        assertTrue(message.orEmpty().contains("automatic date and time"))
+        assertTrue(message.orEmpty().contains("Certificate validation will not be disabled"))
         assertEquals(
             AgentRuntimeErrorSupport.PROVIDER_TLS_CERTIFICATE_FAILURE,
             AgentRuntimeErrorSupport.failureKind(error)
@@ -167,7 +167,7 @@ class AgentRuntimeErrorSupportTest {
         assertTrue(
             AgentRuntimeErrorSupport.userFacingMessage(error)
                 .orEmpty()
-                .contains("没有返回新的流式更新")
+                .contains("has not sent a streaming update")
         )
     }
 
@@ -197,7 +197,7 @@ class AgentRuntimeErrorSupportTest {
         ).orEmpty()
 
         assertTrue(message.contains("scene.dispatch.model"))
-        assertTrue(message.contains("Harness 安装不依赖这个绑定"))
+        assertTrue(message.contains("Harness installation does not depend on this binding"))
     }
 
     @Test
@@ -226,7 +226,7 @@ class AgentRuntimeErrorSupportTest {
             AgentRuntimeErrorSupport.PROVIDER_TOOL_CALL_INCOMPLETE,
             AgentRuntimeErrorSupport.failureKind(error)
         )
-        assertTrue(message.contains("工具调用"))
+        assertTrue(message.contains("tool call"))
         assertTrue(message.contains("Provider"))
         assertTrue(!message.contains("missing function.name"))
     }
@@ -245,7 +245,7 @@ class AgentRuntimeErrorSupportTest {
         assertTrue(
             AgentRuntimeErrorSupport.userFacingMessage(error)
                 .orEmpty()
-                .contains("不会等待")
+                .contains("will not wait")
         )
     }
 
@@ -262,7 +262,7 @@ class AgentRuntimeErrorSupportTest {
         assertTrue(
             AgentRuntimeErrorSupport.userFacingMessage(error)
                 .orEmpty()
-                .contains("官方 ACP profile")
+                .contains("official ACP profile")
         )
     }
 

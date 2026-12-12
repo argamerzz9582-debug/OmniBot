@@ -2308,7 +2308,7 @@ class AgentOrchestratorTest {
         assertEquals(503, ((result as AgentResult.Error).exception as? AgentStreamRequestException)?.statusCode)
         assertEquals("chat completion stream request failed(503): upstream temporarily unavailable", result.exception?.message)
         assertEquals(1, llmClient.requests.size)
-        assertEquals("模型服务商暂时不可用，请稍后再试或更换模型连接。", callback.errors.single())
+        assertEquals("The model provider is temporarily unavailable. Try again later or use a different model connection.", callback.errors.single())
         assertTrue(callback.lastErrorRetryable)
         assertTrue(callback.finalChatMessages().isEmpty())
     }
@@ -2364,7 +2364,7 @@ class AgentOrchestratorTest {
         assertEquals(500, ((result as AgentResult.Error).exception as? AgentStreamRequestException)?.statusCode)
         assertEquals("chat completion stream request failed(500): internal server error", result.exception?.message)
         assertEquals(1, llmClient.requests.size)
-        assertEquals("模型服务商暂时不可用，请稍后再试或更换模型连接。", callback.errors.single())
+        assertEquals("The model provider is temporarily unavailable. Try again later or use a different model connection.", callback.errors.single())
         org.junit.Assert.assertSame(originalFailure, (result as AgentResult.Error).exception)
         assertTrue(callback.lastErrorRetryable)
     }
@@ -2395,7 +2395,7 @@ class AgentOrchestratorTest {
         assertEquals(429, ((result as AgentResult.Error).exception as? AgentStreamRequestException)?.statusCode)
         assertEquals("chat completion stream request failed(429): request rejected", result.exception?.message)
         assertEquals(1, llmClient.requests.size)
-        assertEquals("模型服务商额度不足，请检查账户余额或配额后再试。", callback.errors.single())
+        assertEquals("The model provider quota is exhausted. Check your account balance or quota and try again.", callback.errors.single())
         assertTrue(callback.lastErrorRetryable)
     }
 
@@ -2429,7 +2429,7 @@ class AgentOrchestratorTest {
         assertEquals("chat completion stream request failed(503): upstream temporarily unavailable", result.exception?.message)
         assertEquals(1, llmClient.requests.size)
         assertEquals(
-            "模型服务商暂时不可用，请稍后再试或更换模型连接。",
+            "The model provider is temporarily unavailable. Try again later or use a different model connection.",
             callback.errors.single()
         )
         assertTrue(callback.lastErrorRetryable)
@@ -2464,7 +2464,7 @@ class AgentOrchestratorTest {
         assertTrue(result is AgentResult.Error)
         assertEquals(400, ((result as AgentResult.Error).exception as? AgentStreamRequestException)?.statusCode)
         assertEquals("chat completion stream request failed(400): invalid request payload", result.exception?.message)
-        assertEquals("模型服务商拒绝了本次请求，请检查模型及请求配置。", callback.errors.single())
+        assertEquals("The model provider rejected this request. Check the model and request configuration.", callback.errors.single())
         assertTrue(callback.lastErrorRetryable)
         assertTrue(callback.finalChatMessages().isEmpty())
     }

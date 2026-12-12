@@ -5,8 +5,10 @@ import {
   type ChangeEvent,
   type FormEvent,
   type KeyboardEvent,
+  type UIEvent,
 } from "react";
 import { agentAvatarUrl, isRecord } from "../api";
+import { shouldFollowLatest } from "../conversationNavigation";
 import { formatBytes, markdownToHtml, messageContent, messageTime } from "../format";
 import { buildRunTimeline } from "../runTimeline";
 import type { Attachment, ChatMessage, Conversation } from "../types";
@@ -18,6 +20,7 @@ import {
 import { Icon } from "./Icon";
 
 const naAvatarUrl = new URL("../assets/na-avatar.png", import.meta.url).href;
+const brandMarkUrl = new URL("../assets/omnibot-mark-128.png", import.meta.url).href;
 
 interface ChatPanelProps {
   conversation: Conversation | null;
@@ -73,7 +76,7 @@ function useElapsedTime(start: number, end: number, active: boolean): number {
   return elapsed;
 }
 
-/** 复刻 Flutter _SlotWordRotator: 随机初始词, 每 1800ms 随机换词, 460ms 上滑+淡入淡出 */
+/** Mirrors Flutter _SlotWordRotator: random start word, 1800ms rotation, 460ms slide. */
 function SlotWordRotator({ words }: { words: string[] }) {
   const [current, setCurrent] = useState(() => Math.floor(Math.random() * words.length));
   const [previous, setPrevious] = useState<number | null>(null);
@@ -99,7 +102,7 @@ function SlotWordRotator({ words }: { words: string[] }) {
 
   return (
     <span className="greeting-word">
-      {/* 隐藏测量层: 容器宽度始终取最长词, 避免换词时抖动 */}
+      {/* Hidden sizer: the widest word fixes the width so rotation cannot jitter. */}
       {words.map((word) => (
         <span className="word-sizer" aria-hidden="true" key={word}>{word}</span>
       ))}
@@ -115,6 +118,7 @@ function EmptyGreeting() {
   return (
     <div className="empty-state">
       <div className="empty-greeting">
+        <img className="brand-mark" src={brandMarkUrl} alt="" aria-hidden="true" />
         <p>Hello 👋, I’m Omnibot</p>
         <p>I can help you <SlotWordRotator words={GREETING_WORDS} /></p>
       </div>
@@ -192,7 +196,7 @@ function MessageAttachments({ attachments }: { attachments: Record<string, unkno
   );
 }
 
-/** 深度思考卡 —— 带计时文案 (正在思考/思考完成 + 用时Xs) + shimmer + 可选头像 */
+/** Reasoning card: timer label, shimmer, optional avatar. */
 function DeepThinkingMessage({
   card,
   classes,
@@ -343,7 +347,7 @@ function Message({
   const isCard = Number(message.type) === 2 || rawCard;
   const cardType = String(card.type ?? "");
 
-  // 深度思考卡 → 可折叠思考块 (不要作为工具卡显示)
+  // Reasoning card becomes a collapsible thought block, not a tool card.
   if (isCard && cardType === "deep_thinking") {
     return (
       <DeepThinkingMessage
@@ -356,7 +360,7 @@ function Message({
     );
   }
 
-  // 工具调用卡 (agent_tool_summary 及其他卡片类型)
+  // Tool call card (agent_tool_summary and other card types).
   if (isCard) {
     const title = card.toolTitle ?? card.toolName ?? card.displayName ?? card.title ?? card.toolType ?? "Tool run";
     const status = card.status ?? (message.isLoading ? "running" : "completed");
@@ -421,8 +425,8 @@ function Message({
 }
 
 /* ---------------------------------------------------------------------------
- * Agent 运行分组折叠 (复刻 agent_run_timeline.dart / agent_run_group_message.dart)
- * 同一 parentTaskId 的思考、工具和中间文本共享一个折叠头，最终回复常驻显示。
+ * Agent run group folding (mirrors agent_run_timeline.dart).
+ * Items sharing a parentTaskId fold under one header; the final reply stays visible.
  * ------------------------------------------------------------------------- */
 
 interface RunGroup {
@@ -730,6 +734,9 @@ export function ChatPanel({
   const [draft, setDraft] = useState("");
   const [attachments, setAttachments] = useState<Attachment[]>([]);
   const messageListRef = useRef<HTMLDivElement>(null);
+  // True while the reader is parked at the newest message. Streaming must not
+  // drag the viewport back down when they scrolled up to read history.
+  const stickToLatestRef = useRef(true);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const attachmentInputRef = useRef<HTMLInputElement>(null);
   const sortedMessages = [...messages].sort((left, right) => messageTime(left) - messageTime(right));
@@ -767,8 +774,18 @@ export function ChatPanel({
 
   useEffect(() => {
     const list = messageListRef.current;
-    if (list) list.scrollTop = list.scrollHeight;
+    if (!list || !stickToLatestRef.current) return;
+    list.scrollTop = list.scrollHeight;
   }, [messages, activeTaskId]);
+
+  function handleMessageListScroll(event: UIEvent<HTMLDivElement>) {
+    const list = event.currentTarget;
+    stickToLatestRef.current = shouldFollowLatest({
+      scrollHeight: list.scrollHeight,
+      scrollTop: list.scrollTop,
+      clientHeight: list.clientHeight,
+    });
+  }
 
   useEffect(() => {
     const textarea = textareaRef.current;
@@ -780,6 +797,8 @@ export function ChatPanel({
   async function submit(event?: FormEvent<HTMLFormElement>) {
     event?.preventDefault();
     if (!canSend) return;
+    // Sending is an explicit intent to see the newest turn.
+    stickToLatestRef.current = true;
     onClearError();
     const sent = await onSend(draft.trim(), attachments);
     if (sent) {
@@ -844,7 +863,7 @@ export function ChatPanel({
 
       {globalError && <div className="global-error" role="alert">{globalError}</div>}
 
-      <div className="message-list" aria-live="polite" ref={messageListRef}>
+      <div className="message-list" aria-live="polite" ref={messageListRef} onScroll={handleMessageListScroll}>
         {!sortedMessages.length && <EmptyGreeting />}
         {buildGroups(sortedMessages, activeTaskId).map((item, index) => {
           if (item.kind === "run") {

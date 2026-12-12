@@ -76,9 +76,9 @@ class XiaowanAcpPresentationBridgeTest {
     }
 
     @Test
-    fun `tool titles follow the context language through completion`() = runBlocking {
+    fun `tool titles remain English through completion for legacy and English preferences`() = runBlocking {
         for ((locale, title) in listOf(
-            PromptLocale.ZH_CN to "写入文件",
+            PromptLocale.ZH_CN to "Write File",
             PromptLocale.EN_US to "Write File",
         )) {
             val updates = mutableListOf<SessionUpdate>()
@@ -719,7 +719,7 @@ class XiaowanAcpPresentationBridgeTest {
         )
 
         val message = updates.filterIsInstance<SessionUpdate.AgentMessageChunk>().single()
-        assertEquals("暂时无法生成回复，请重试。", (message.content as ContentBlock.Text).text)
+        assertEquals("Unable to generate a reply right now. Please try again.", (message.content as ContentBlock.Text).text)
         val namespace = (message._meta as JsonObject)["cn.com.omnimind.agent"] as JsonObject
         val completion = namespace["completion"] as JsonObject
         assertEquals("none", completion["outputKind"]?.jsonPrimitive?.content)

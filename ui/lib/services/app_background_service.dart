@@ -90,48 +90,48 @@ class AppBackgroundVisualProfile {
 
   Color get primaryTextColor =>
       customPrimaryTextColor ??
-      (usesLightText ? const Color(0xFFF4F8FE) : const Color(0xFF353E53));
+      (usesLightText ? const Color(0xFFF5F1FB) : const Color(0xFF1E1830));
 
   Color get secondaryTextColor => customPrimaryTextColor != null
       ? customPrimaryTextColor!.withValues(alpha: 0.82)
       : usesLightText
-      ? const Color(0xFFD5E3F2)
-      : const Color(0xFF617390);
+      ? const Color(0xFFD6CFE8)
+      : const Color(0xFF574E6B);
 
   Color get subtleTextColor => customPrimaryTextColor != null
       ? customPrimaryTextColor!.withValues(alpha: 0.64)
       : usesLightText
-      ? const Color(0xFFB4C4D8)
-      : const Color(0xFF9DA9BB);
+      ? const Color(0xFFB5ABC9)
+      : const Color(0xFF857C99);
 
   Color get appBarIconColor =>
-      usesLightText ? const Color(0xFFF4F8FE) : const Color(0xFF4A5872);
+      usesLightText ? const Color(0xFFF5F1FB) : const Color(0xFF4B4160);
 
   Color get islandBorderColor => usesLightText
       ? Colors.white.withValues(alpha: 0.18)
-      : const Color(0xFFD9E6FB);
+      : const Color(0xFFE0D9EF);
 
   Color get userBubbleColor =>
-      usesLightText ? const Color(0x3322344B) : const Color(0xE6F1F8FF);
+      usesLightText ? const Color(0x38241840) : const Color(0xE6EDE7F8);
 
   Color get attachmentSurfaceColor =>
-      usesLightText ? const Color(0x33283D58) : const Color(0xFFE4EEFF);
+      usesLightText ? const Color(0x332B2144) : const Color(0xFFEAE3F8);
 
   Color get attachmentBorderColor => usesLightText
       ? Colors.white.withValues(alpha: 0.14)
-      : const Color(0xFFD0DEFA);
+      : const Color(0xFFDCD2EF);
 
   Color get attachmentIconColor =>
-      usesLightText ? const Color(0xFFD8E7F8) : const Color(0xFF375EAF);
+      usesLightText ? const Color(0xFFDCD4F0) : const Color(0xFF6C57C9);
 
   Color get attachmentTextColor =>
-      usesLightText ? const Color(0xFFE9F2FC) : const Color(0xFF35517A);
+      usesLightText ? const Color(0xFFEFEAF9) : const Color(0xFF4B3F73);
 
   Color get accentBlue =>
-      usesLightText ? const Color(0xFFBFD8FF) : const Color(0xFF4F83FF);
+      usesLightText ? const Color(0xFFC9BDFB) : const Color(0xFF57479F);
 
   Color get accentGreen =>
-      usesLightText ? const Color(0xFFA9F0B6) : const Color(0xFF52C41A);
+      usesLightText ? const Color(0xFFA9F0C6) : const Color(0xFF256B4D);
 
   String get previewToneLabel => usesCustomTextColor
       ? (LegacyTextLocalizer.isEnglish ? 'Custom Color' : '自定义颜色')

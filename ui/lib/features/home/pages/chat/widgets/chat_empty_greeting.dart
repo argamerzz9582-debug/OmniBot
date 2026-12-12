@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:ui/features/home/widgets/home_quick_prompt_icon.dart';
 import 'package:ui/services/home_greeting_settings_service.dart';
 import 'package:ui/theme/theme_context.dart';
+import 'package:ui/widgets/omni_brand_mark.dart';
 
 const List<String> _kChatGreetingWordsZh = <String>[
   '聊天',
@@ -148,6 +149,14 @@ class ChatEmptyGreeting extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Padding(
+                      padding: EdgeInsets.only(bottom: compact ? 10 : 14),
+                      child: OmniBrandMark(
+                        key: const ValueKey('chat-empty-brand-mark'),
+                        size: compact ? 34 : 42,
+                        glow: true,
+                      ),
+                    ),
                     Text(
                       headline,
                       textAlign: TextAlign.left,

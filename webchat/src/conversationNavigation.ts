@@ -20,3 +20,19 @@ export function appendConversationNavigation(
     index: keys.length - 1,
   };
 }
+
+/**
+ * Decides whether a streaming update may follow the newest message.
+ *
+ * A reader who scrolled up must not be dragged back down by incoming tokens.
+ * The 96 px slack absorbs small layout shifts (image decode, font swap) without
+ * treating an intentional scroll as "still at the bottom".
+ */
+export function shouldFollowLatest(scroll: {
+  scrollHeight: number;
+  scrollTop: number;
+  clientHeight: number;
+}): boolean {
+  const distance = scroll.scrollHeight - scroll.scrollTop - scroll.clientHeight;
+  return distance < 96;
+}

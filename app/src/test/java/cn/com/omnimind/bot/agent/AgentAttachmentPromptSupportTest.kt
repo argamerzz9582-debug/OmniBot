@@ -19,7 +19,7 @@ class AgentAttachmentPromptSupportTest {
         )
 
         assertTrue(text.contains("请用 PaddleOCR 识别这张图"))
-        assertTrue(text.contains("已添加到 workspace"))
+        assertTrue(text.contains("Added to the workspace"))
         assertTrue(text.contains("- comment.png: /workspace/.omnibot/attachments/task/comment.png"))
     }
 }

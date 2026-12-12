@@ -6,6 +6,9 @@
     <color name="teal_200">#FF03DAC5</color>
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
-    <color name="launcher_icon_background">#FFE9F0F9</color>
+    <color name="launcher_icon_background">#FFF7F5FB</color>
+    <!-- Default (brand) adaptive icon plate. Variant icons keep the light plate. -->
+    <color name="launcher_icon_background_brand">#FF1B1530</color>
+    <color name="launcher_icon_splash_plate">#FFF7F5FB</color>
     <color name="white">#FFFFFFFF</color>
 </resources>

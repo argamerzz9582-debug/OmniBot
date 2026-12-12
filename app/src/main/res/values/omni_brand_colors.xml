@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Explicit variants also support startup before the stored UI mode applies. -->
-    <color name="omni_brand_primary_light">#2C7FEB</color>
-    <color name="omni_brand_primary_dark">#98AD90</color>
-    <color name="omni_brand_surface_light">#E6EDFF</color>
-    <color name="omni_brand_surface_dark">#2E382D</color>
+    <color name="omni_brand_primary_light">#5B4BA8</color>
+    <color name="omni_brand_primary_dark">#B4A6F4</color>
+    <color name="omni_brand_surface_light">#EDE7FB</color>
+    <color name="omni_brand_surface_dark">#2B2440</color>
 
     <color name="omni_brand_primary">@color/omni_brand_primary_light</color>
     <color name="omni_brand_surface">@color/omni_brand_surface_light</color>

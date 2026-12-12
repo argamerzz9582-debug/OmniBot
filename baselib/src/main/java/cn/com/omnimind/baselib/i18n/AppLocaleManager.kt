@@ -70,7 +70,7 @@ object AppLocaleManager {
     fun resolvePromptLocale(context: Context): PromptLocale {
         return resolvePromptLocale(
             mode = readStoredLanguageMode(context),
-            systemLocale = systemLocale(context)
+            systemLocale = resolveUiLocale(context)
         )
     }
 
@@ -79,7 +79,7 @@ object AppLocaleManager {
         systemLocale: Locale
     ): PromptLocale {
         return when (mode) {
-            AppLanguageMode.ZH_HANS -> PromptLocale.EN_US
+            AppLanguageMode.ZH_HANS -> PromptLocale.ZH_CN
             AppLanguageMode.EN, AppLanguageMode.PT_BR, AppLanguageMode.AR -> PromptLocale.EN_US
             AppLanguageMode.SYSTEM -> normalize(systemLocale)
         }
@@ -181,5 +181,6 @@ object AppLocaleManager {
         }
     }
 
-    private fun normalize(locale: Locale): PromptLocale = PromptLocale.EN_US
+    private fun normalize(locale: Locale): PromptLocale =
+        if (locale.language == "zh") PromptLocale.ZH_CN else PromptLocale.EN_US
 }

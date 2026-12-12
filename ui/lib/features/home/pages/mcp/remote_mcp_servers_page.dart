@@ -453,12 +453,24 @@ class _InputField extends StatelessWidget {
   final FocusNode? focusNode;
   final String label;
   final String? hint;
+  final bool obscureText;
+  final String? errorText;
+  final Widget? suffixIcon;
+  final TextInputType? keyboardType;
+  final TextInputAction? textInputAction;
+  final ValueChanged<String>? onChanged;
 
   const _InputField({
     required this.controller,
     this.focusNode,
     required this.label,
     this.hint,
+    this.obscureText = false,
+    this.errorText,
+    this.suffixIcon,
+    this.keyboardType,
+    this.textInputAction,
+    this.onChanged,
   });
 
   @override
@@ -467,11 +479,19 @@ class _InputField extends StatelessWidget {
     return TextField(
       controller: controller,
       focusNode: focusNode,
+      obscureText: obscureText,
+      keyboardType: keyboardType,
+      textInputAction: textInputAction,
+      onChanged: onChanged,
+      autocorrect: false,
+      enableSuggestions: false,
       style: TextStyle(fontSize: 15, color: palette.textPrimary),
       decoration: omniSettingsInputDecoration(
         context,
         labelText: label,
         hintText: hint,
+        errorText: errorText,
+        suffixIcon: suffixIcon,
       ),
     );
   }
@@ -494,6 +514,8 @@ class _RemoteMcpServerEditorSheetState
   late final TextEditingController _tokenController;
   final FocusNode _nameFocusNode = FocusNode();
   late bool _enabled;
+  bool _obscureToken = true;
+  String? _endpointError;
 
   @override
   void initState() {
@@ -527,14 +549,36 @@ class _RemoteMcpServerEditorSheetState
     Navigator.of(context).pop(value);
   }
 
+  /// Returns an actionable message for an unusable endpoint, or null.
+  ///
+  /// Only http(s) URLs with a host are accepted. The transport details are
+  /// validated here so a typo cannot be persisted as a broken MCP server.
+  String? _validateEndpoint(String endpoint, bool english) {
+    final uri = Uri.tryParse(endpoint);
+    if (uri == null || !uri.hasScheme || uri.host.isEmpty) {
+      return english
+          ? 'Enter a full URL, for example https://example.com/mcp'
+          : '请输入完整地址，例如 https://example.com/mcp';
+    }
+    if (uri.scheme != 'http' && uri.scheme != 'https') {
+      return english
+          ? 'Only http and https endpoints are supported'
+          : '仅支持 http 或 https 地址';
+    }
+    return null;
+  }
+
   void _submit() {
+    final english = Localizations.localeOf(context).languageCode == 'en';
     final name = _nameController.text.trim();
     final endpoint = _endpointController.text.trim();
-    if (name.isEmpty || endpoint.isEmpty) {
+    final endpointError = _validateEndpoint(endpoint, english);
+    if (endpointError != null) setState(() => _endpointError = endpointError);
+    if (name.isEmpty || endpoint.isEmpty || endpointError != null) {
       showToast(
-        Localizations.localeOf(context).languageCode == 'en'
-            ? 'Please enter both name and address'
-            : '请填写名称和地址',
+        english
+            ? 'Check the highlighted fields and try again'
+            : '请检查标红的输入项后重试',
         type: ToastType.error,
       );
       return;
@@ -598,6 +642,14 @@ class _RemoteMcpServerEditorSheetState
                   controller: _endpointController,
                   label: 'Endpoint URL',
                   hint: 'https://example.com/mcp',
+                  keyboardType: TextInputType.url,
+                  textInputAction: TextInputAction.next,
+                  errorText: _endpointError,
+                  onChanged: (_) {
+                    if (_endpointError != null) {
+                      setState(() => _endpointError = null);
+                    }
+                  },
                 ),
                 const SizedBox(height: 12),
                 _InputField(
@@ -605,6 +657,25 @@ class _RemoteMcpServerEditorSheetState
                   label: Localizations.localeOf(context).languageCode == 'en'
                       ? 'Bearer Token (Optional)'
                       : 'Bearer Token（可选）',
+                  obscureText: _obscureToken,
+                  suffixIcon: IconButton(
+                    tooltip: _obscureToken
+                        ? (Localizations.localeOf(context).languageCode == 'en'
+                              ? 'Show token'
+                              : '显示 Token')
+                        : (Localizations.localeOf(context).languageCode == 'en'
+                              ? 'Hide token'
+                              : '隐藏 Token'),
+                    icon: Icon(
+                      _obscureToken
+                          ? LucideIcons.eye
+                          : LucideIcons.eyeOff,
+                      size: 18,
+                      color: context.omniPalette.textSecondary,
+                    ),
+                    onPressed: () =>
+                        setState(() => _obscureToken = !_obscureToken),
+                  ),
                 ),
                 const SizedBox(height: 14),
                 Row(
