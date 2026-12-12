@@ -34,7 +34,7 @@ object ExternalApkInstaller {
     private const val FILE_PROVIDER_AUTHORITY_SUFFIX = ".fileprovider"
     private const val DOWNLOAD_DIR_NAME = "external_apk"
     private const val DOWNLOAD_NOTIFICATION_CHANNEL_ID = "app_update_download"
-    private const val DOWNLOAD_NOTIFICATION_CHANNEL_NAME = "应用更新下载"
+    private const val DOWNLOAD_NOTIFICATION_CHANNEL_NAME = "App update download"
     private const val DOWNLOAD_NOTIFICATION_ID = 1102
 
     const val STATUS_INSTALLER_LAUNCHED = "installer_launched"
@@ -85,7 +85,7 @@ object ExternalApkInstaller {
             return ExternalApkInstallResult(
                 success = false,
                 status = STATUS_INSTALL_PERMISSION_REQUIRED,
-                message = "请先允许本应用安装未知应用，然后再次点击安装 $displayName。"
+                message = "Allow this app to install unknown apps, then tap Install for $displayName again."
             )
         }
 
@@ -97,11 +97,11 @@ object ExternalApkInstaller {
             apkFileName = apkFileName,
             notifier = notifier
         ) ?: run {
-            notifier.showFailed("$displayName 安装包下载失败，请稍后重试。")
+            notifier.showFailed("Failed to download the $displayName installer. Please try again later.")
             return ExternalApkInstallResult(
                 success = false,
                 status = STATUS_DOWNLOAD_FAILED,
-                message = "$displayName 安装包下载失败，请稍后重试。"
+                message = "Failed to download the $displayName installer. Please try again later."
             )
         }
 
@@ -114,18 +114,18 @@ object ExternalApkInstaller {
             ExternalApkInstallResult(
                 success = true,
                 status = STATUS_INSTALLER_LAUNCHED,
-                message = "$displayName 安装包已下载完成，已打开系统安装界面。",
+                message = "The $displayName installer was downloaded. The system installer is now open.",
                 filePath = apkFile.absolutePath
             )
         } else {
             notifier.showFailed(
-                "$displayName 安装包已下载完成，但无法打开系统安装界面。",
+                "The $displayName installer was downloaded, but the system installer could not be opened.",
                 apkFile = apkFile
             )
             ExternalApkInstallResult(
                 success = false,
                 status = STATUS_INSTALL_FAILED,
-                message = "$displayName 安装包已下载完成，但无法打开系统安装界面。",
+                message = "The $displayName installer was downloaded, but the system installer could not be opened.",
                 filePath = apkFile.absolutePath
             )
         }
@@ -274,7 +274,7 @@ object ExternalApkInstaller {
             hasShownIndeterminateProgress = true
             notify(
                 baseBuilder()
-                    .setContentText("正在下载最新版本")
+                    .setContentText("Downloading the latest version")
                     .setProgress(0, 0, true)
                     .setOngoing(true)
             )
@@ -288,7 +288,7 @@ object ExternalApkInstaller {
                 hasShownIndeterminateProgress = true
                 notify(
                     baseBuilder()
-                        .setContentText("正在下载最新版本")
+                        .setContentText("Downloading the latest version")
                         .setProgress(0, 0, true)
                         .setOngoing(true)
                 )
@@ -305,7 +305,7 @@ object ExternalApkInstaller {
             lastProgress = progress
             notify(
                 baseBuilder()
-                    .setContentText("已下载 $progress%")
+                    .setContentText("Downloaded $progress%")
                     .setProgress(100, progress, false)
                     .setOngoing(progress < 100)
             )
@@ -316,7 +316,7 @@ object ExternalApkInstaller {
             lastProgress = 100
             notify(
                 baseBuilder()
-                    .setContentText("已下载 100%")
+                    .setContentText("Downloaded 100%")
                     .setProgress(100, 100, false)
                     .setOngoing(false)
             )
@@ -325,13 +325,13 @@ object ExternalApkInstaller {
         fun showCompleted(apkFile: File) {
             val pendingIntent = buildInstallPendingIntent(context, apkFile)
             val builder = baseBuilder()
-                .setContentText("下载完成，点击继续安装")
+                .setContentText("Download complete. Tap to continue installation.")
                 .setProgress(0, 0, false)
                 .setOngoing(false)
                 .setAutoCancel(true)
             if (pendingIntent != null) {
                 builder.setContentIntent(pendingIntent)
-                builder.addAction(R.mipmap.ic_launcher, "立即安装", pendingIntent)
+                builder.addAction(R.mipmap.ic_launcher, "Install now", pendingIntent)
             }
             notify(builder)
         }
@@ -345,7 +345,7 @@ object ExternalApkInstaller {
                 .setAutoCancel(true)
             if (pendingIntent != null) {
                 builder.setContentIntent(pendingIntent)
-                builder.addAction(R.mipmap.ic_launcher, "再次安装", pendingIntent)
+                builder.addAction(R.mipmap.ic_launcher, "Install again", pendingIntent)
             }
             notify(builder)
         }
@@ -353,7 +353,7 @@ object ExternalApkInstaller {
         private fun baseBuilder(): NotificationCompat.Builder {
             return NotificationCompat.Builder(context, DOWNLOAD_NOTIFICATION_CHANNEL_ID)
                 .setSmallIcon(R.drawable.ic_notification)
-                .setContentTitle("$displayName 版本更新")
+                .setContentTitle("$displayName update")
                 .setOnlyAlertOnce(true)
                 .setPriority(NotificationCompat.PRIORITY_LOW)
         }
@@ -393,7 +393,7 @@ object ExternalApkInstaller {
                 DOWNLOAD_NOTIFICATION_CHANNEL_NAME,
                 NotificationManager.IMPORTANCE_LOW
             ).apply {
-                description = "显示应用更新下载进度"
+                description = "Show app update download progress"
             }
             manager.createNotificationChannel(channel)
         }

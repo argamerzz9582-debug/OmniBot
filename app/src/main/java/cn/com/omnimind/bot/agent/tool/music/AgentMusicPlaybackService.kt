@@ -600,21 +600,21 @@ class AgentMusicPlaybackService : Service() {
                 requestCode = 811002,
                 action = ACTION_PAUSE,
                 iconRes = android.R.drawable.ic_media_pause,
-                title = "暂停"
+                title = "Pause"
             )
         } else {
             compactActions += buildNotificationAction(
                 requestCode = 811003,
                 action = ACTION_RESUME,
                 iconRes = android.R.drawable.ic_media_play,
-                title = "继续"
+                title = "Resume"
             )
         }
         compactActions += buildNotificationAction(
             requestCode = 811004,
             action = ACTION_STOP,
             iconRes = android.R.drawable.ic_menu_close_clear_cancel,
-            title = "停止"
+            title = "Stop"
         )
 
         val builder = Notification.Builder(this, CHANNEL_ID)

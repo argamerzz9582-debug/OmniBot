@@ -88,8 +88,8 @@ class EmbeddedTerminalAutoStartManager(
         val normalizedName = name.trim()
         val normalizedCommand = command.trim()
         val normalizedWorkingDirectory = workingDirectory?.trim()?.takeIf { it.isNotEmpty() }
-        require(normalizedName.isNotEmpty()) { "名称不能为空" }
-        require(normalizedCommand.isNotEmpty()) { "命令不能为空" }
+        require(normalizedName.isNotEmpty()) { "Name cannot be empty" }
+        require(normalizedCommand.isNotEmpty()) { "Command cannot be empty" }
 
         val tasks = loadTasks().toMutableList()
         val existingIndex = id?.trim()?.takeIf { it.isNotEmpty() }?.let { taskId ->
@@ -135,7 +135,7 @@ class EmbeddedTerminalAutoStartManager(
                 taskId = normalizedTaskId,
                 started = false,
                 alreadyRunning = false,
-                message = "未找到对应的自启动任务。",
+                message = "The requested startup task was not found.",
                 sessionId = ""
             )
         return launchTask(task)

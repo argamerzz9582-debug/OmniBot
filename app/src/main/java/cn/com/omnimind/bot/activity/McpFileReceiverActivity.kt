@@ -44,7 +44,7 @@ class McpFileReceiverActivity : ComponentActivity() {
         val mimeTypeHint = intent.type
         if (uris.isEmpty() && sharedText.isNullOrBlank()) {
             OmniLog.w(TAG, "No share content found in intent: ${intent.action}")
-            Toast.makeText(this, "未找到可分享的内容", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, "No shareable content found", Toast.LENGTH_SHORT).show()
             finish()
             return
         }
@@ -119,13 +119,13 @@ class McpFileReceiverActivity : ComponentActivity() {
                     )
                     Toast.makeText(
                         this@McpFileReceiverActivity,
-                        "已填入新对话，请确认后发送",
+                        "Added to a new conversation. Review it, then send.",
                         Toast.LENGTH_SHORT,
                     ).show()
                 } else {
                     Toast.makeText(
                         this@McpFileReceiverActivity,
-                        "分享内容处理失败",
+                        "Failed to process shared content",
                         Toast.LENGTH_SHORT,
                     ).show()
                 }
@@ -157,13 +157,13 @@ class McpFileReceiverActivity : ComponentActivity() {
                     )
                     Toast.makeText(
                         this@McpFileReceiverActivity,
-                        "已添加到 Workspace，请确认后发送",
+                        "Added to the workspace. Review it, then send.",
                         Toast.LENGTH_SHORT,
                     ).show()
                 } else {
                     Toast.makeText(
                         this@McpFileReceiverActivity,
-                        "分享内容处理失败",
+                        "Failed to process shared content",
                         Toast.LENGTH_SHORT,
                     ).show()
                 }
@@ -199,10 +199,10 @@ class McpFileReceiverActivity : ComponentActivity() {
                     )
                     val message = when {
                         workspaceUris.isNotEmpty() && receivedFileCount > 0 ->
-                            "已添加到 Workspace，并接收 ${receivedFileCount} 个文件"
-                        workspaceUris.isNotEmpty() -> "已添加到 Workspace，请确认后发送"
-                        receivedFileCount > 0 -> "已填入新对话，并接收 ${receivedFileCount} 个文件"
-                        else -> "已填入新对话，请确认后发送"
+                            "Added to the workspace and received ${receivedFileCount} files"
+                        workspaceUris.isNotEmpty() -> "Added to the workspace. Review it, then send."
+                        receivedFileCount > 0 -> "Added to a new conversation and received ${receivedFileCount} files"
+                        else -> "Added to a new conversation. Review it, then send."
                     }
                     Toast.makeText(
                         this@McpFileReceiverActivity,
@@ -212,13 +212,13 @@ class McpFileReceiverActivity : ComponentActivity() {
                 } else if (receivedFileCount > 0) {
                     Toast.makeText(
                         this@McpFileReceiverActivity,
-                        if (receivedFileCount == 1) "文件接收成功" else "已接收 ${receivedFileCount} 个文件",
+                        if (receivedFileCount == 1) "File received successfully" else "Received ${receivedFileCount} files",
                         Toast.LENGTH_SHORT,
                     ).show()
                 } else {
                     Toast.makeText(
                         this@McpFileReceiverActivity,
-                        "分享内容处理失败",
+                        "Failed to process shared content",
                         Toast.LENGTH_SHORT,
                     ).show()
                 }
@@ -233,13 +233,13 @@ class McpFileReceiverActivity : ComponentActivity() {
             withContext(Dispatchers.Main) {
                 if (receivedFileCount > 0) {
                     val message = if (receivedFileCount == 1) {
-                        "文件接收成功"
+                        "File received successfully"
                     } else {
-                        "已接收 ${receivedFileCount} 个文件"
+                        "Received ${receivedFileCount} files"
                     }
                     Toast.makeText(this@McpFileReceiverActivity, message, Toast.LENGTH_SHORT).show()
                 } else {
-                    Toast.makeText(this@McpFileReceiverActivity, "文件接收失败", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@McpFileReceiverActivity, "Failed to receive file", Toast.LENGTH_SHORT).show()
                 }
                 finish()
             }

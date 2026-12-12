@@ -32,7 +32,7 @@ export function createConversationDraft(
   if (!owner) throw new Error("agent_identity_required: new conversation");
   return {
     id: DRAFT_CONVERSATION_ID,
-    title: "新对话",
+    title: "New conversation",
     mode,
     agentId: owner,
     messageCount: 0,

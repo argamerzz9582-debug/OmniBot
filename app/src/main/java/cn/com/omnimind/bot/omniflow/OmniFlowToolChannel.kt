@@ -89,7 +89,7 @@ class OmniFlowToolChannel(context: Context) {
         result: MethodChannel.Result,
     ) {
         val arguments = call.arguments.asStringMap()
-        val name = arguments.text("name").ifBlank { "手动录制" }
+        val name = arguments.text("name").ifBlank { "Manual recording" }
         val description = arguments.text("description").ifBlank { name }
         val enableDebugScreenshots = arguments.bool("enable_debug_screenshots")
 
@@ -101,7 +101,7 @@ class OmniFlowToolChannel(context: Context) {
                         "success" to false,
                         "phase" to "failed",
                         "error_code" to "OOB_ACCESSIBILITY_REQUIRED",
-                        "error_message" to "无障碍服务未就绪，无法开始手动录制",
+                        "error_message" to "Accessibility service is not ready. Manual recording cannot start.",
                     )
                 }
                 val learningResult = HumanTrajectoryLearningSession.start(
@@ -118,7 +118,7 @@ class OmniFlowToolChannel(context: Context) {
                 if (!HumanTrajectoryLearningSession.pauseActive()) {
                     HumanTrajectoryLearningSession.cancelActive(
                         expectedRunId = runId,
-                        message = "无法进入手动录制待机状态",
+                        message = "Unable to enter manual recording standby mode",
                     )
                     return@runCatching finalizedPayload(learningResult.await(), "failed")
                 }
@@ -134,7 +134,7 @@ class OmniFlowToolChannel(context: Context) {
                 if (!overlayShown) {
                     HumanTrajectoryLearningSession.cancelActive(
                         expectedRunId = runId,
-                        message = "悬浮窗无法显示，手动录制已取消",
+                        message = "The floating window could not be displayed. Manual recording was canceled.",
                     )
                 }
                 finalizedPayload(

@@ -17,7 +17,7 @@ internal class AgentAttachmentPreparationException(message: String) :
 
 internal fun readAgentAttachmentBytes(file: File): ByteArray {
     if (!file.exists() || !file.isFile) {
-        throw AgentAttachmentPreparationException("附件文件不可读：${file.name}")
+        throw AgentAttachmentPreparationException("Attachment file is not readable: ${file.name}")
     }
     // Do not impose an application-defined attachment quota here. The byte
     // array still naturally fails if the process cannot allocate it, and the
@@ -53,7 +53,7 @@ internal object AgentWorkspaceAttachmentSupport {
         val workspaceManager = AgentWorkspaceManager(context)
         workspaceManager.ensureRuntimeDirectories()
         val batchDirectory = createAttachmentBatchDirectory(workspaceManager, taskId)
-            ?: throw AgentAttachmentPreparationException("无法创建附件工作区")
+            ?: throw AgentAttachmentPreparationException("Unable to create the attachment workspace")
         return try {
             val prepared = rawAttachments.map { attachment ->
                 prepareSingleAttachment(
@@ -118,7 +118,7 @@ internal object AgentWorkspaceAttachmentSupport {
                 uri = contentUri,
                 attachment = attachment
             ) ?: throw AgentAttachmentPreparationException(
-                "无法读取附件，请重新选择后再试：${resolveAttachmentName(attachment, "attachment")}"
+                "Unable to read the attachment. Select it again and retry: ${resolveAttachmentName(attachment, "attachment")}"
             )
         }
 
@@ -135,7 +135,7 @@ internal object AgentWorkspaceAttachmentSupport {
                 attachment = attachment
             ) ?: if (isImage) {
                 throw AgentAttachmentPreparationException(
-                    "无法读取图片附件，请重新选择后再试：${source.name}"
+                    "Unable to read the image attachment. Select it again and retry: ${source.name}"
                 )
             } else {
                 attachment
@@ -146,7 +146,7 @@ internal object AgentWorkspaceAttachmentSupport {
         if (dataUrl.isEmpty()) {
             if (isImage && localPath.isNotEmpty()) {
                 throw AgentAttachmentPreparationException(
-                    "图片附件不存在或已失去访问权限：${resolveAttachmentName(attachment, localPath)}"
+                    "The image attachment is missing or access was revoked: ${resolveAttachmentName(attachment, localPath)}"
                 )
             }
             return attachment
@@ -158,7 +158,7 @@ internal object AgentWorkspaceAttachmentSupport {
             dataUrl = dataUrl,
             attachment = attachment
         ) ?: throw AgentAttachmentPreparationException(
-            "无法读取图片附件，请重新选择后再试：${resolveAttachmentName(attachment, "attachment")}"
+            "Unable to read the image attachment. Select it again and retry: ${resolveAttachmentName(attachment, "attachment")}"
         )
     }
 
@@ -176,7 +176,7 @@ internal object AgentWorkspaceAttachmentSupport {
         val target = File(batchDirectory, "${UUID.randomUUID()}_${sanitizeFileName(preferredName)}")
         return try {
             val input = context.contentResolver.openInputStream(uri)
-                ?: throw AgentAttachmentPreparationException("系统未授予附件读取权限")
+                ?: throw AgentAttachmentPreparationException("The system did not grant permission to read the attachment")
             input.use { source ->
                 target.outputStream().use { sink ->
                     copyAttachmentStream(source, sink)

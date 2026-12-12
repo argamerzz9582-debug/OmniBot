@@ -715,7 +715,7 @@ object AppUpdateManager {
                     policyKnown = false,
                     policyEnabled = false,
                     minimumVersion = "",
-                    message = "云服务最低版本策略无效，请稍后重试",
+                    message = "The minimum-version policy from the cloud service is invalid. Please try again later.",
                     checkedAt = checkedAt,
                     now = checkedAt,
                 ),
@@ -774,7 +774,7 @@ object AppUpdateManager {
                 policyKnown = false,
                 currentVersion = normalizedCurrent,
                 minimumVersion = normalizedMinimum,
-                message = "无法验证云服务最低版本，请联网检查更新",
+                message = "Unable to verify the minimum version from the cloud service. Connect to the internet and check for updates.",
             )
         }
         if (!policyEnabled) {
@@ -793,7 +793,7 @@ object AppUpdateManager {
                 policyKnown = false,
                 currentVersion = normalizedCurrent,
                 minimumVersion = normalizedMinimum,
-                message = "云服务最低版本策略无效，请稍后重试",
+                message = "The minimum-version policy from the cloud service is invalid. Please try again later.",
             )
         }
         val allowed = compareVersions(normalizedCurrent, normalizedMinimum) >= 0
@@ -806,7 +806,7 @@ object AppUpdateManager {
                 ""
             } else {
                 message.ifBlank {
-                    "当前版本过旧，请升级至 v$normalizedMinimum 或更高版本后使用账号与官方云服务"
+                    "This version is too old. Upgrade to v$normalizedMinimum or later to use an account and official cloud services."
                 }
             },
         )

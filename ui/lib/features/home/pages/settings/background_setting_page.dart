@@ -854,10 +854,6 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
                             label: context.l10n.languageFollowSystem,
                           ),
                           OmniSettingsOption(
-                            value: AppLanguageMode.zhHans,
-                            label: context.l10n.languageZhHans,
-                          ),
-                          OmniSettingsOption(
                             value: AppLanguageMode.en,
                             label: context.l10n.languageEnglish,
                           ),
@@ -889,11 +885,6 @@ class _BackgroundSettingPageState extends State<BackgroundSettingPage>
                         value: AppLanguageMode.system,
                         label: context.l10n.languageFollowSystem,
                         id: 'system',
-                      ),
-                      OmniSegmentedOption<AppLanguageMode>(
-                        value: AppLanguageMode.zhHans,
-                        label: context.l10n.languageZhHans,
-                        id: 'zhHans',
                       ),
                       OmniSegmentedOption<AppLanguageMode>(
                         value: AppLanguageMode.en,

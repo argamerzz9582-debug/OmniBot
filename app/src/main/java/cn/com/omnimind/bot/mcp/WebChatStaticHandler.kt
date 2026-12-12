@@ -71,7 +71,7 @@ object WebChatStaticHandler {
         call.respondText(
             """
             <!doctype html>
-            <html lang="zh-CN">
+            <html lang="en">
             <head>
               <meta charset="utf-8" />
               <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -85,7 +85,7 @@ object WebChatStaticHandler {
             <body>
               <div class="card">
                 <h2>Web Chat Bundle Missing</h2>
-                <p>尚未找到 Web Chat 静态资源，请重新构建并安装最新 APK。</p>
+                <p>Web Chat assets were not found. Rebuild and install the latest APK.</p>
               </div>
             </body>
             </html>

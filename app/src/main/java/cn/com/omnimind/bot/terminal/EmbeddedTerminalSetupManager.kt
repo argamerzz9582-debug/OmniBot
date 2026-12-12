@@ -83,7 +83,7 @@ class EmbeddedTerminalSetupManager(
     ): Map<String, Boolean> = withContext(Dispatchers.IO) {
         val inventory = getPackageInventory()
         packageIds.associateWith { id ->
-            checkNotNull(inventory[id]?.ready) { "组件 $id 检测失败，请重新检测后安装。" }
+            checkNotNull(inventory[id]?.ready) { "Component $id could not be checked. Check it again before installation." }
         }
     }
 
@@ -107,9 +107,9 @@ class EmbeddedTerminalSetupManager(
                     .takeLast(1000)
                 throw IllegalStateException(
                     if (details.isNotBlank()) {
-                        "环境检测失败，无法确认组件状态：$details"
+                        "Environment check failed. Unable to verify component status: $details"
                     } else {
-                        "环境检测失败，无法确认组件状态。"
+                        "Environment check failed. Unable to verify component status."
                     }
                 )
             }
@@ -135,19 +135,19 @@ class EmbeddedTerminalSetupManager(
         if (requestedIds.isEmpty()) {
             return@withContext InstallResult(
                 success = false,
-                message = "请选择至少一个需要安装的组件。"
+                message = "Select at least one component to install."
             )
         }
 
         try {
-            onProgress("status", "正在检查所选开发工具")
+            onProgress("status", "Checking the selected development tools")
             val currentStatus = getPackageInstallStatus(requestedIds)
             val installIds = requestedIds.filter { currentStatus[it] != true }
             if (installIds.isEmpty()) {
-                onProgress("status", "所选开发工具已就绪")
+                onProgress("status", "The selected development tools are ready")
                 return@withContext InstallResult(
                     success = true,
-                    message = "所选组件均已安装。"
+                    message = "All selected components are already installed."
                 )
             }
 
@@ -155,11 +155,11 @@ class EmbeddedTerminalSetupManager(
             if (commands.isEmpty()) {
                 return@withContext InstallResult(
                     success = false,
-                    message = "未生成任何安装命令，请检查所选组件。"
+                    message = "No installation commands were generated. Check the selected components."
                 )
             }
 
-            onProgress("status", "正在安装所选开发工具：${installIds.joinToString(", ")}")
+            onProgress("status", "Installing selected development tools: ${installIds.joinToString(", ")}")
             val commandSequence = commands + EnvironmentSetupLogic.buildValidationCommands(installIds)
             val output = StringBuilder()
             val hiddenResult = withLocalTerminalManager { manager ->
@@ -187,15 +187,15 @@ class EmbeddedTerminalSetupManager(
                 return@withContext InstallResult(
                     success = false,
                     message = if (details.isNotBlank()) {
-                        "环境配置失败：$details"
+                        "Environment setup failed: $details"
                     } else {
-                        "环境配置失败，请稍后重试。"
+                        "Environment setup failed. Please try again later."
                     },
                     output = output.toString().trim()
                 )
             }
 
-            onProgress("status", "正在验证所选开发工具")
+            onProgress("status", "Verifying the selected development tools")
             val refreshedStatus = getPackageInstallStatus(installIds)
             val remaining = installIds.filter { refreshedStatus[it] != true }
             if (remaining.isNotEmpty()) {
@@ -210,19 +210,19 @@ class EmbeddedTerminalSetupManager(
                 )
             }
 
-            onProgress("status", "开发环境配置完成")
+            onProgress("status", "Development environment setup completed")
             InstallResult(
                 success = true,
-                message = "环境配置完成：${installIds.joinToString(", ")}",
+                message = "Environment setup completed: ${installIds.joinToString(", ")}",
                 output = output.toString().trim()
             )
         } catch (error: CancellationException) {
             throw error
         } catch (error: Exception) {
-            onProgress("error", error.message ?: "环境配置失败，请稍后重试。")
+            onProgress("error", error.message ?: "Environment setup failed. Please try again later.")
             InstallResult(
                 success = false,
-                message = error.message ?: "环境配置失败，请稍后重试。"
+                message = error.message ?: "Environment setup failed. Please try again later."
             )
         }
     }
@@ -240,7 +240,7 @@ class EmbeddedTerminalSetupManager(
                     running = false,
                     completed = true,
                     success = false,
-                    message = "请选择至少一个需要安装的组件。",
+                    message = "Select at least one component to install.",
                     selectedPackageIds = emptyList()
                 )
                 updateInstallSessionSnapshot(snapshot)
@@ -260,7 +260,7 @@ class EmbeddedTerminalSetupManager(
                         running = false,
                         completed = true,
                         success = true,
-                        message = "所选组件均已安装。",
+                        message = "All selected components are already installed.",
                         selectedPackageIds = requestedIds
                     )
                     updateInstallSessionSnapshot(snapshot)
@@ -273,7 +273,7 @@ class EmbeddedTerminalSetupManager(
                         running = false,
                         completed = true,
                         success = false,
-                        message = "未生成任何安装命令，请检查所选组件。",
+                        message = "No installation commands were generated. Check the selected components.",
                         selectedPackageIds = installIds
                     )
                     updateInstallSessionSnapshot(snapshot)
@@ -286,7 +286,7 @@ class EmbeddedTerminalSetupManager(
                         runCatching { manager.closeSession(previousSessionId) }
                     }
 
-                    val session = manager.createNewSession("环境配置", TerminalType.LOCAL)
+                    val session = manager.createNewSession("Environment setup", TerminalType.LOCAL)
                     manager.switchToSession(session.id)
 
                     val startedSnapshot = InstallSessionSnapshot(
@@ -294,7 +294,7 @@ class EmbeddedTerminalSetupManager(
                         running = true,
                         completed = false,
                         success = null,
-                        message = "环境配置进行中，请在下方终端查看安装输出。",
+                        message = "Environment setup is in progress. Check the terminal below for installation output.",
                         selectedPackageIds = installIds
                     )
                     updateInstallSessionSnapshot(startedSnapshot)
@@ -381,7 +381,7 @@ class EmbeddedTerminalSetupManager(
         diagnostics: String,
         tailOutput: String = ""
     ): String {
-        val message = StringBuilder("以下组件安装后仍未通过校验：${remaining.joinToString(", ")}")
+        val message = StringBuilder("The following components did not pass validation after installation: ${remaining.joinToString(", ")}")
         if (diagnostics.isNotBlank()) {
             message.append("\n")
             message.append(diagnostics)

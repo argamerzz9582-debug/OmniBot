@@ -53,7 +53,7 @@ class VlmToolHandler(context: Context) : ToolHandler {
             ?.takeIf(String::isNotEmpty)
             ?: return ToolExecutionResult.Error(
                 OmniVlmPlugin.RUN_LOG_TOOL,
-                helper.localized("缺少 goal"),
+                helper.localized("Missing goal"),
             )
         val runId = "gui-${UUID.randomUUID()}"
         toolHandle.bindStopAction {
@@ -62,7 +62,7 @@ class VlmToolHandler(context: Context) : ToolHandler {
         helper.reportToolProgress(
             callback = callback,
             toolName = OmniVlmPlugin.RUN_LOG_TOOL,
-            progress = "VLM正在配置",
+            progress = "Setting up VLM",
             extras = mapOf(
                 "run_id" to runId,
                 "stage" to "vlm_runtime_prepare",
@@ -70,7 +70,7 @@ class VlmToolHandler(context: Context) : ToolHandler {
             toolHandle = toolHandle,
         )
         if (!OmniFlowPluginRuntime.isEnabled()) {
-            val message = "手机操作模块未启用。请打开插件市场 → OmniFlow → 启用插件（若尚未安装则先安装），确认无障碍服务已开启，并在模型场景中配置 Agent Provider/模型后重试。"
+            val message = "The device-control module is disabled. Open Plugin Marketplace → OmniFlow and enable the plugin (install it first if needed). Make sure Accessibility is enabled and configure an Agent Provider/model in Model Scenarios, then try again."
             persistFailure(runId, goal, "omniflow_disabled", message)
             return failedRunResult(
                 runId = runId,
@@ -137,15 +137,15 @@ class VlmToolHandler(context: Context) : ToolHandler {
             }
             val content = firstNonBlank(result["finished_content"])
             if (doneReason == "waiting_input") {
-                val question = content.ifBlank { "请提供继续执行所需的信息。" }
+                val question = content.ifBlank { "Provide the information needed to continue." }
                 return ToolExecutionResult.Error(
                     OmniVlmPlugin.RUN_LOG_TOOL,
-                    "视觉任务需要额外输入，当前未提供交互通道：$question",
+                    "The visual task needs additional input, but no interaction channel is available: $question",
                 )
             }
             if (doneReason == "cancelled") {
                 val message = firstNonBlank(result["error_message"], result["error_code"])
-                    .ifBlank { "视觉任务已停止" }
+                    .ifBlank { "Visual task stopped" }
                 val payload = buildVlmTaskContextPayload(
                     requestedRunId = runId,
                     goal = goal,
@@ -161,7 +161,7 @@ class VlmToolHandler(context: Context) : ToolHandler {
                 val encoded = helper.encodeLocalizedPayload(payload)
                 return ToolExecutionResult.Interrupted(
                     toolName = OmniVlmPlugin.RUN_LOG_TOOL,
-                    summaryText = helper.localized("视觉任务已停止"),
+                    summaryText = helper.localized("Visual task stopped"),
                     previewJson = encoded,
                     rawResultJson = encoded,
                     interruptedBy = "user",
@@ -179,7 +179,7 @@ class VlmToolHandler(context: Context) : ToolHandler {
                     finalStateId = finalStateId,
                 )
             }
-            val completed = content.ifBlank { "视觉任务已完成" }
+            val completed = content.ifBlank { "Visual task completed" }
             val stepCount = runStepCount(resultRunId)
             val payload = buildVlmTaskContextPayload(
                 requestedRunId = runId,
@@ -218,7 +218,7 @@ class VlmToolHandler(context: Context) : ToolHandler {
                 runId = runId,
                 goal = goal,
                 doneReason = "cancelled",
-                message = error.message.orEmpty().ifBlank { "视觉任务已停止" },
+                message = error.message.orEmpty().ifBlank { "Visual task stopped" },
             )
             throw error
         } catch (error: Exception) {
@@ -319,7 +319,7 @@ class VlmToolHandler(context: Context) : ToolHandler {
             ?.isConfigured() == true
         if (boundProviderReady || ModelProviderConfigStore.getConfig().isConfigured()) return null
 
-        return "小万官方内置模型暂不可用，请稍后重试或在模型场景中选择其他 Provider。"
+        return "The built-in Omnibot model is temporarily unavailable. Try again later or select another Provider in Model Scenarios."
     }
 }
 
@@ -356,9 +356,9 @@ internal fun buildVlmTaskContextPayload(
         put(
             "registration_hint",
             if (autoRegistered) {
-                "本次任务已自动注册为复用指令，可在复用指令中直接执行。"
+                "This task was automatically saved as a reusable instruction. You can run it from Reusable Instructions."
             } else {
-                "本次成功操作已保存为 RunLog，可注册为复用指令以便下次快速执行。"
+                "This successful action was saved as a RunLog. Register it as a reusable instruction for quick execution next time."
             },
         )
     }

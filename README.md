@@ -4,11 +4,6 @@
   </picture>
 </p>
 
-<p align="center">
-  <a href="README.md"><b>English</b></a> |
-  <a href="README.zh-CN.md"><b>简体中文</b></a>
-</p>
-
 <h3 align="center">
 Your On-Device AI Assistant
 </h3>

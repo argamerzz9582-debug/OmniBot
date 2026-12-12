@@ -10,65 +10,69 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get memoryShortRetention => '短期记忆持续保存在本地，不会自动过期。长按条目可删除单条或多选删除。';
+  String get memoryShortRetention =>
+      'Short-term memories stay on this device without automatic expiry. Long-press an entry to delete it or select several to delete.';
 
   @override
-  String get memoryShortDeleteConfirm => '删除短期记忆？';
+  String get memoryShortDeleteConfirm => 'Delete short-term memories?';
 
   @override
   String get memoryShortDeleteScope =>
-      '仅删除选中的短期原文及其检索索引，不可撤销。不会删除聊天记录、随手记原件或已提炼的长期记忆，也不会清空当前对话上下文。';
+      'Permanently deletes only the selected short-term entries and their search index. Chat history, original quick notes, extracted long-term memories, and the current conversation context are preserved.';
 
   @override
-  String get memoryShortDeleteFailed => '删除未完成，列表已刷新，请重新选择后重试。';
+  String get memoryShortDeleteFailed =>
+      'Deletion was not completed. The list has been refreshed; select the entries again and retry.';
 
   @override
-  String get memoryShortDeleted => '短期记忆已删除';
+  String get memoryShortDeleted => 'Short-term memories deleted';
 
   @override
-  String get appName => '小万';
+  String get appName => 'Omnibot';
 
   @override
-  String get brandName => '小万';
+  String get brandName => 'Omnibot';
 
   @override
   String get brandNameEnglish => 'Omnibot';
 
   @override
-  String get commonLoading => '加载中';
+  String get commonLoading => 'Loading';
 
   @override
-  String get homeDrawerSearchHint => '搜索全部对话';
+  String get homeDrawerSearchHint => 'Search';
 
   @override
-  String get homeDrawerClearSearch => '清空搜索';
+  String get homeDrawerClearSearch => 'Clear search';
 
   @override
-  String get themeModeTitle => '主题模式';
+  String get themeModeTitle => 'Theme Mode';
 
   @override
-  String get themeModeSubtitle => '切换浅色、深色或跟随系统外观';
+  String get themeModeSubtitle =>
+      'Switch between light, dark, or system appearance';
 
   @override
-  String get themeModeLight => '浅色';
+  String get themeModeLight => 'Light';
 
   @override
-  String get themeModeDark => '深色';
+  String get themeModeDark => 'Dark';
 
   @override
-  String get themeModeSystem => '系统';
+  String get themeModeSystem => 'System';
 
   @override
-  String get languageTitle => '语言';
+  String get languageTitle => 'Language';
 
   @override
-  String get languageSubtitle => '设置应用界面、Agent 提示词与工具文案的显示语言';
+  String get languageSubtitle =>
+      'Choose the display language for the app UI, agent prompts, and tool text';
 
   @override
-  String get languageFollowSystem => '跟随系统';
+  String get languageFollowSystem => 'System';
 
   @override
-  String get languageZhHans => '简体中文';
+  String get languageZhHans => 'English';
 
   @override
   String get languageEnglish => 'English';
@@ -80,1847 +84,1955 @@ class AppLocalizationsZh extends AppLocalizations {
   String get languageArabic => 'العربية';
 
   @override
-  String get settingsTitle => '设置';
+  String get settingsTitle => 'Settings';
 
   @override
-  String get settingsSectionModelMemory => '模型与记忆';
+  String get settingsSectionModelMemory => 'Models & Memory';
 
   @override
-  String get settingsSectionServiceEnvironment => '服务与环境';
+  String get settingsSectionServiceEnvironment => 'Services & Environment';
 
   @override
-  String get settingsSectionExperienceAppearance => '体验与外观';
+  String get settingsSectionExperienceAppearance => 'Experience & Appearance';
 
   @override
-  String get settingsSectionPermissionInfo => '权限与信息';
+  String get settingsSectionPermissionInfo => 'Permissions & Info';
 
   @override
-  String get settingsModelProviderTitle => '模型提供商';
+  String get settingsModelProviderTitle => 'Model Providers';
 
   @override
-  String get settingsModelProviderSubtitle => '配置模型地址、密钥与模型列表';
+  String get settingsModelProviderSubtitle =>
+      'Configure model endpoints, API keys, and model lists';
 
   @override
-  String get settingsSceneModelTitle => '场景模型配置';
+  String get settingsSceneModelTitle => 'Scene Model Config';
 
   @override
-  String get settingsSceneModelSubtitle => '按场景绑定模型，未绑定场景使用默认模型';
+  String get settingsSceneModelSubtitle =>
+      'Bind models by scene and use the default model for unbound scenes';
 
   @override
-  String get settingsWorkspaceMemoryTitle => 'Workspace 记忆配置';
+  String get settingsWorkspaceMemoryTitle => 'Workspace Memory';
 
   @override
-  String get settingsWorkspaceMemoryLoading => '加载中...';
+  String get settingsWorkspaceMemoryLoading => 'Loading...';
 
   @override
-  String get settingsWorkspaceMemoryEnabled => '已启用 workspace 记忆（嵌入检索可用）';
+  String get settingsWorkspaceMemoryEnabled =>
+      'Workspace memory enabled (embedding retrieval available)';
 
   @override
-  String get settingsWorkspaceMemoryLexical => '使用 workspace 记忆（当前为词法检索）';
+  String get settingsWorkspaceMemoryLexical =>
+      'Use workspace memory (currently lexical retrieval)';
 
   @override
-  String get settingsMcpToolsTitle => 'MCP 工具';
+  String get settingsMcpToolsTitle => 'MCP Tools';
 
   @override
-  String get settingsMcpToolsSubtitle => '添加、启停和管理远端 MCP 服务';
+  String get settingsMcpToolsSubtitle =>
+      'Add, enable, and manage remote MCP services';
 
   @override
-  String get settingsLocalServiceTitle => '本机服务';
+  String get settingsLocalServiceTitle => 'Local Service';
 
   @override
-  String get settingsLocalServiceSubtitle => '在局域网内访问小万 MCP 和 webchat 服务';
+  String get settingsLocalServiceSubtitle =>
+      'Access Omnibot MCP and webchat over your local network';
 
   @override
-  String get settingsAlpineTitle => '终端环境';
+  String get settingsAlpineTitle => 'Terminal Environment';
 
   @override
-  String get settingsAlpineSubtitle => '选择并管理应用内 Alpine 或 Ubuntu 终端系统';
+  String get settingsAlpineSubtitle =>
+      'Choose and manage the built-in Alpine or Ubuntu terminal system';
 
   @override
-  String get settingsHideRecentsTitle => '后台隐藏';
+  String get settingsHideRecentsTitle => 'Hide from Recents';
 
   @override
-  String get settingsHideRecentsSubtitle => '开启后应用将从最近任务列表中隐藏';
+  String get settingsHideRecentsSubtitle =>
+      'Hide the app from the recent tasks list when enabled';
 
   @override
-  String get settingsRecentConversationsOnlyTitle => '仅显示近7天会话';
+  String get settingsRecentConversationsOnlyTitle =>
+      'Show Only Recent 7-Day Conversations';
 
   @override
   String get settingsRecentConversationsOnlySubtitle =>
-      '自动归档超过 7 天未更新的会话，减少侧边栏加载卡顿';
+      'Automatically archive conversations not updated for over 7 days to speed up the sidebar';
 
   @override
-  String get settingsAlarmTitle => '闹钟设置';
+  String get settingsAlarmTitle => 'Alarm Settings';
 
   @override
-  String get settingsAlarmSubtitle => '配置默认铃声、本地 mp3 或 mp3 直链';
+  String get settingsAlarmSubtitle =>
+      'Configure the default ringtone, a local mp3, or an mp3 URL';
 
   @override
-  String get settingsAppearanceTitle => '外观设置';
+  String get settingsAppearanceTitle => 'Appearance';
 
   @override
-  String get settingsAppearanceSubtitle => '配置主题模式、语言、共享背景图、聊天字号和文本颜色';
+  String get settingsAppearanceSubtitle =>
+      'Configure theme mode, language, shared background, chat font size, and text color';
 
   @override
-  String get settingsVibrationTitle => '振动反馈';
+  String get settingsVibrationTitle => 'Vibration Feedback';
 
   @override
-  String get settingsVibrationSubtitle => '执行任务时，通过振动进行操作提醒';
+  String get settingsVibrationSubtitle =>
+      'Use vibration to signal task progress while executing';
 
   @override
-  String get settingsIndependentSendButtonTitle => '使用独立的发送按钮';
+  String get settingsIndependentSendButtonTitle => 'Independent Send Button';
 
   @override
   String get settingsIndependentSendButtonSubtitle =>
-      '开启后，聊天页键盘回车为换行；关闭后，回车直接发送';
+      'When enabled, Enter creates a new line; when disabled, Enter sends the message directly';
 
   @override
-  String get settingsHabitualHandTitle => '惯用手';
+  String get settingsHabitualHandTitle => 'Dominant Hand';
 
   @override
-  String get settingsHabitualHandSubtitle => '影响聊天历史记录的侧滑菜单方向';
+  String get settingsHabitualHandSubtitle =>
+      'Changes the swipe direction for chat history menus';
 
   @override
-  String get settingsHabitualHandLeft => '左手';
+  String get settingsHabitualHandLeft => 'Left';
 
   @override
-  String get settingsHabitualHandRight => '右手';
+  String get settingsHabitualHandRight => 'Right';
 
   @override
-  String get settingsAboutTitle => '关于小万';
+  String get settingsAboutTitle => 'About Omnibot';
 
   @override
-  String get settingsHideRecentsFailed => '设置后台隐藏失败';
+  String get settingsHideRecentsFailed => 'Failed to update hide-from-recents';
 
   @override
-  String get settingsSaveFailed => '设置失败';
+  String get settingsSaveFailed => 'Failed to save settings';
 
   @override
   String settingsMcpEnabledToast(Object endpoint) {
-    return 'MCP 已开启：$endpoint';
+    return 'MCP enabled: $endpoint';
   }
 
   @override
-  String get settingsMcpDisabledToast => 'MCP 已关闭';
+  String get settingsMcpDisabledToast => 'MCP disabled';
 
   @override
-  String get settingsMcpToggleFailed => 'MCP 开关失败';
+  String get settingsMcpToggleFailed => 'Failed to toggle MCP';
 
   @override
-  String get settingsCopiedAddress => '已复制访问地址';
+  String get settingsCopiedAddress => 'Address copied';
 
   @override
-  String get settingsCopiedToken => '已复制 Token';
+  String get settingsCopiedToken => 'Token copied';
 
   @override
-  String get settingsTokenRefreshed => '已刷新 Token';
+  String get settingsTokenRefreshed => 'Token refreshed';
 
   @override
-  String get settingsTokenRefreshFailed => '刷新 Token 失败';
+  String get settingsTokenRefreshFailed => 'Failed to refresh token';
 
   @override
-  String get settingsMcpLocalService => '本机服务';
+  String get settingsMcpLocalService => 'Local Service';
 
   @override
-  String get settingsMcpAddress => '地址';
+  String get settingsMcpAddress => 'Address';
 
   @override
   String get settingsMcpToken => 'Token';
 
   @override
-  String get settingsNotGenerated => '未生成';
+  String get settingsNotGenerated => 'Not generated';
 
   @override
-  String get settingsCopyAddress => '复制地址';
+  String get settingsCopyAddress => 'Copy Address';
 
   @override
-  String get settingsCopyToken => '复制 Token';
+  String get settingsCopyToken => 'Copy Token';
 
   @override
-  String get settingsRefreshToken => '刷新 Token';
+  String get settingsRefreshToken => 'Refresh Token';
 
   @override
   String get settingsMcpSecurityNotice =>
-      '请在同一局域网内使用 Authorization: Bearer <Token> 调用本机 MCP 服务，避免将地址或 Token 暴露到公网。';
+      'Use the local MCP service on the same LAN with Authorization: Bearer <Token>, and avoid exposing the address or token to the public internet.';
 
   @override
-  String get settingsInstalledAppsPermissionFailed => '请求应用列表权限失败';
+  String get settingsInstalledAppsPermissionFailed =>
+      'Failed to request installed apps permission';
 
   @override
-  String get appearanceTitle => '外观设置';
+  String get appearanceTitle => 'Appearance';
 
   @override
-  String get appearanceAppIconTitle => '应用图标';
+  String get appearanceAppIconTitle => 'App Icon';
 
   @override
-  String get appearanceAppIconSubtitle => '同步更换桌面图标、开屏动画和应用内图标。';
+  String get appearanceAppIconSubtitle =>
+      'Change the launcher icon, splash animation, and in-app icon together.';
 
   @override
-  String get appearanceAppIconSparkle => '灵光星芒';
+  String get appearanceAppIconSparkle => 'AI Sparkle';
 
   @override
-  String get appearanceAppIconDot => '在线圆点';
+  String get appearanceAppIconDot => 'Live Dot';
 
   @override
-  String get appearanceAppIconCursor => '终端光标';
+  String get appearanceAppIconCursor => 'Terminal Cursor';
 
   @override
-  String get appearanceAppIconWave => '倾听声波';
+  String get appearanceAppIconWave => 'Listening Wave';
 
   @override
-  String get appearanceAppIconOpen => '纯净断口';
+  String get appearanceAppIconOpen => 'Open Ring';
 
   @override
-  String get appearanceAppIconClassic => '经典侧耳';
+  String get appearanceAppIconClassic => 'Classic Ear';
 
   @override
-  String get appearanceAppIconDefault => '默认';
+  String get appearanceAppIconDefault => 'Default';
 
   @override
-  String get appearanceAppIconUpdateFailed => '无法更换应用图标，请重试。';
+  String get appearanceAppIconUpdateFailed =>
+      'Couldn’t change the app icon. Try again.';
 
   @override
-  String get appearanceAutoSaving => '正在自动保存…';
+  String get appearanceAutoSaving => 'Saving changes…';
 
   @override
-  String get appearanceAutosaveHint => '更改会自动保存';
+  String get appearanceAutosaveHint => 'Changes are saved automatically';
 
   @override
-  String get appearanceBackgroundSource => '背景来源';
+  String get appearanceBackgroundSource => 'Background Source';
 
   @override
-  String get appearancePreview => '效果预览';
+  String get appearancePreview => 'Preview';
 
   @override
-  String get appearanceAdjustments => '效果调整';
+  String get appearanceAdjustments => 'Adjustments';
 
   @override
-  String get appearancePreviewChat => '聊天';
+  String get appearancePreviewChat => 'Chat';
 
   @override
-  String get appearancePreviewWorkspace => '工作区';
+  String get appearancePreviewWorkspace => 'Workspace';
 
   @override
-  String get appearanceEnableBackground => '启用背景图';
+  String get appearanceEnableBackground => 'Enable background image';
 
   @override
   String get appearanceEnableBackgroundSubtitle =>
-      '同时作用于聊天页和 Workspace 页面，并自动保存';
+      'Apply it to both Chat and Workspace pages and save automatically';
 
   @override
-  String get appearanceSourceLocal => '本地图片';
+  String get appearanceSourceLocal => 'Local Image';
 
   @override
-  String get appearanceSourceRemote => '图片直链';
+  String get appearanceSourceRemote => 'Image URL';
 
   @override
-  String get appearanceNoLocalImage => '尚未选择本地图片';
+  String get appearanceNoLocalImage => 'No local image selected yet';
 
   @override
-  String get appearancePickImage => '选择图片';
+  String get appearancePickImage => 'Choose Image';
 
   @override
-  String get appearanceRepickImage => '重新选择';
+  String get appearanceRepickImage => 'Choose Again';
 
   @override
-  String get appearanceRemoteImageUrl => '图片直链';
+  String get appearanceRemoteImageUrl => 'Image URL';
 
   @override
   String get appearanceRemoteImageUrlHint =>
       'https://example.com/background.jpg';
 
   @override
-  String get appearanceBackgroundBlur => '背景柔化';
+  String get appearanceBackgroundBlur => 'Background Blur';
 
   @override
-  String get appearanceBackgroundBlurSubtitle => '调节图片上方蒙版的柔化程度';
+  String get appearanceBackgroundBlurSubtitle =>
+      'Adjust the blur of the overlay above the image';
 
   @override
-  String get appearanceOverlayIntensity => '蒙版强度';
+  String get appearanceOverlayIntensity => 'Overlay Strength';
 
   @override
-  String get appearanceOverlayIntensitySubtitle => '增强统一蒙版，让页面元素更干净';
+  String get appearanceOverlayIntensitySubtitle =>
+      'Increase the unified overlay to make the UI cleaner';
 
   @override
-  String get appearanceOverlayBrightness => '蒙版明暗';
+  String get appearanceOverlayBrightness => 'Overlay Brightness';
 
   @override
-  String get appearanceOverlayBrightnessSubtitle => '提亮或压暗蒙版，不会直接修改原图';
+  String get appearanceOverlayBrightnessSubtitle =>
+      'Brighten or darken the overlay without modifying the image itself';
 
   @override
-  String get appearanceChatTextSize => '聊天文本大小';
+  String get appearanceChatTextSize => 'Chat Text Size';
 
   @override
-  String get appearanceChatTextSizeSubtitle => '仅调整用户消息、AI 回复与思考区字号';
+  String get appearanceChatTextSizeSubtitle =>
+      'Only affects user messages, AI replies, and the thinking panel';
 
   @override
-  String get appearanceTextColorTitle => '聊天文本颜色';
+  String get appearanceTextColorTitle => 'Chat Text Color';
 
   @override
-  String get appearanceTextColorSubtitle => '默认会自动跟随背景明暗，也可以改成固定颜色';
+  String get appearanceTextColorSubtitle =>
+      'By default it adapts to the background, or you can pin a custom color';
 
   @override
-  String get appearanceTextColorAuto => '自动';
+  String get appearanceTextColorAuto => 'Auto';
 
   @override
-  String get appearanceCustomColorLabel => '自定义色号';
+  String get appearanceCustomColorLabel => 'Custom Color';
 
   @override
-  String get appearanceCustomColorHint => '#FFFFFF 或 #FF112233';
+  String get appearanceCustomColorHint => '#FFFFFF or #FF112233';
 
   @override
-  String get appearancePreviewTip => '图片可直接在上方预览里拖动和双指缩放，预览会尽量贴近实际效果。';
+  String get appearancePreviewTip =>
+      'You can drag the image and pinch to zoom in the preview above. The preview stays close to the actual effect.';
 
   @override
-  String get appearanceColorWhite => '白';
+  String get appearanceColorWhite => 'White';
 
   @override
-  String get appearanceColorDarkGray => '深灰';
+  String get appearanceColorDarkGray => 'Dark Gray';
 
   @override
-  String get appearanceColorLightBlue => '浅蓝';
+  String get appearanceColorLightBlue => 'Light Blue';
 
   @override
-  String get appearanceColorNavy => '藏蓝';
+  String get appearanceColorNavy => 'Navy';
 
   @override
-  String get appearanceColorTeal => '青绿';
+  String get appearanceColorTeal => 'Teal';
 
   @override
-  String get appearanceColorWarmYellow => '暖黄';
+  String get appearanceColorWarmYellow => 'Warm Yellow';
 
   @override
-  String get appearanceInvalidHttpUrl => '请输入有效的 http(s) 图片直链';
+  String get appearanceInvalidHttpUrl => 'Enter a valid http(s) image URL';
 
   @override
-  String get appearanceInvalidHexColor => '请输入 #RRGGBB 或 #AARRGGBB';
+  String get appearanceInvalidHexColor => 'Enter #RRGGBB or #AARRGGBB';
 
   @override
-  String get appearanceInvalidHexColorFormat => '色号格式不正确';
+  String get appearanceInvalidHexColorFormat => 'Invalid color code';
 
   @override
   String appearancePickImageFailed(Object error) {
-    return '选择图片失败：$error';
+    return 'Failed to pick image: $error';
   }
 
   @override
-  String get appearancePickLocalImageFirst => '请先选择本地图片';
+  String get appearancePickLocalImageFirst => 'Select a local image first';
 
   @override
-  String get appearanceLocalImageMissing => '本地图片不存在，请重新选择';
+  String get appearanceLocalImageMissing =>
+      'The local image no longer exists. Please choose it again';
 
   @override
   String appearanceAutosaveFailed(Object error) {
-    return '自动保存失败：$error';
+    return 'Auto-save failed: $error';
   }
 
   @override
-  String get chatToolCalling => '正在调用工具';
+  String get chatToolCalling => 'Calling tool';
 
   @override
-  String get chatFallbackReply => '暂时无法生成回复，请重试。';
+  String get chatFallbackReply =>
+      'I can\'t generate a reply right now. Please try again.';
 
   @override
-  String get chatPermissionRequired => '执行任务前需要先开启权限';
+  String get chatPermissionRequired =>
+      'Permissions must be enabled before running tasks';
 
   @override
   String chatPermissionRequiredWithNames(Object names) {
-    return '执行任务前，请先开启：$names';
+    return 'Enable these permissions before running tasks: $names';
   }
 
   @override
-  String get chatRecentTerminalOutputNotice => '[只显示最近的部分终端输出]\n';
+  String get chatRecentTerminalOutputNotice =>
+      '[Only the most recent terminal output is shown]\n';
 
   @override
   String chatUserPrefix(Object text) {
-    return '用户: $text\n';
+    return 'User: $text\n';
   }
 
   @override
-  String get permissionOverlay => '悬浮窗权限';
+  String get permissionOverlay => 'Overlay';
 
   @override
-  String get permissionInstalledApps => '应用列表读取权限';
+  String get permissionInstalledApps => 'Installed Apps Access';
 
   @override
-  String get permissionPublicStorage => '公共文件访问';
+  String get permissionPublicStorage => 'Public Storage Access';
 
   @override
   String get browserOverlayTitle => 'Agent Browser';
 
   @override
-  String get browserOverlayClose => '关闭浏览器窗口';
+  String get browserOverlayClose => 'Close browser window';
 
   @override
-  String get browserOverlayUnsupported => '当前平台暂不支持浏览器工具视图';
+  String get browserOverlayUnsupported =>
+      'Browser tool view is not supported on this platform yet';
 
   @override
-  String get networkErrorMessage => '抱歉，刚刚网络开小差了。再发一次试试？';
+  String get networkErrorMessage =>
+      'Sorry, the network stumbled just now. Please try sending it again.';
 
   @override
-  String get rateLimitErrorMessage => '小万忙不过来了，等会儿再试试吧';
+  String get rateLimitErrorMessage =>
+      'Omnibot is busy right now. Please try again in a moment.';
 
   @override
-  String get chatHistoryArchivedTitle => '归档对话';
+  String get chatHistoryArchivedTitle => 'Archived Conversations';
 
   @override
-  String get chatHistoryTitle => '聊天记录';
+  String get chatHistoryTitle => 'Chat History';
 
   @override
-  String get chatHistoryNoArchived => '暂无归档对话';
+  String get chatHistoryNoArchived => 'No archived conversations';
 
   @override
-  String get chatHistoryEmpty => '暂无聊天记录';
+  String get chatHistoryEmpty => 'No conversations yet';
 
   @override
-  String get chatHistoryArchivedToast => '已归档';
+  String get chatHistoryArchivedToast => 'Archived';
 
   @override
-  String get chatHistoryUnarchivedToast => '已移出归档';
+  String get chatHistoryUnarchivedToast => 'Moved out of archive';
 
   @override
-  String get chatHistoryArchiveFailed => '归档对话失败';
+  String get chatHistoryArchiveFailed => 'Couldn\'t archive the conversation';
 
   @override
-  String get chatHistoryUnarchiveFailed => '移出归档失败';
+  String get chatHistoryUnarchiveFailed => 'Couldn\'t restore the conversation';
 
   @override
-  String get chatHistoryArchiveHint => '左滑对话即可归档';
+  String get chatHistoryArchiveHint =>
+      'Swipe left on a conversation to archive it';
 
   @override
-  String get homeDrawerArchive => '归档对话';
+  String get homeDrawerArchive => 'Archive';
 
   @override
-  String get homeDrawerNewChat => '新对话';
+  String get homeDrawerNewChat => 'New conversation';
 
   @override
-  String get webchatNoChats => '开始一个新的对话吧';
+  String get webchatNoChats => 'Start a new conversation';
 
   @override
-  String get memoryCenterTitle => '记忆中心';
+  String get memoryCenterTitle => 'Memory Center';
 
   @override
-  String get memoryShortTermTitle => '短期记忆';
+  String get memoryShortTermTitle => 'Short-term Memory';
 
   @override
-  String get memoryLongTermTitle => '长期记忆';
+  String get memoryLongTermTitle => 'Long-term Memory';
 
   @override
-  String get memoryNoShortTerm => '还没有短期记忆';
+  String get memoryNoShortTerm => 'No short-term memory yet';
 
   @override
-  String get memoryNoShortTermDesc => '会话中的过程性信息会沉淀到短期记忆，并在后续整理后转入长期记忆。';
+  String get memoryNoShortTermDesc =>
+      'Process information from conversations settles into short-term memory and later gets organized into long-term memory.';
 
   @override
-  String get memoryFilteredNoShortTerm => '当前筛选下还没有短期记忆';
+  String get memoryFilteredNoShortTerm =>
+      'No short-term memory under current filter';
 
   @override
-  String get memoryFilteredNoShortTermDesc => '稍后再来看看，新的短期记忆会逐步出现。';
+  String get memoryFilteredNoShortTermDesc =>
+      'Check back later, new short-term memories will appear gradually.';
 
   @override
-  String get memoryNoLongTerm => '长期记忆还未初始化';
+  String get memoryNoLongTerm => 'Long-term memory not yet initialized';
 
   @override
-  String get memoryNoLongTermDesc => '记忆能力启用后，你的跨会话长期记忆会在这里持续沉淀。';
+  String get memoryNoLongTermDesc =>
+      'Once memory capability is enabled, your cross-session long-term memories will accumulate here.';
 
   @override
-  String get memoryDeleteConfirmTitle => '确定删除吗？';
+  String get memoryDeleteConfirmTitle => 'Are you sure you want to delete?';
 
   @override
-  String get memoryDeleteWarning => '删除后该内容将不可找回';
+  String get memoryDeleteWarning => 'This action cannot be undone';
 
   @override
-  String get memoryEditDisabled => '短期记忆暂不支持编辑';
+  String get memoryEditDisabled => 'Editing short-term memory is not supported';
 
   @override
-  String get memoryDeleteDisabled => '短期记忆暂不支持删除';
+  String get memoryDeleteDisabled =>
+      'Deleting short-term memory is not supported';
 
   @override
-  String get memoryGreeting => '你好呀，\n欢迎回来，我们会在这里慢慢整理你的记忆。';
+  String get memoryGreeting =>
+      'Hi there,\nWe\'ll keep your memories together here.';
 
   @override
   String memorySelectedCount(Object n) {
-    return '已选择$n项';
+    return '$n selected';
   }
 
   @override
-  String get memoryDeselectAll => '全不选';
+  String get memoryDeselectAll => 'Deselect all';
 
   @override
-  String get memoryEditTitle => '编辑记忆';
+  String get memoryEditTitle => 'Edit Memory';
 
   @override
-  String get memoryIdLabel => '记忆 ID';
+  String get memoryIdLabel => 'Memory ID';
 
   @override
-  String get memoryMatchScore => '匹配度';
+  String get memoryMatchScore => 'Match Score';
 
   @override
-  String get memoryAdditionalInfo => '附加信息';
+  String get memoryAdditionalInfo => 'Additional Info';
 
   @override
-  String get memoryAddLongTerm => '新增长期记忆';
+  String get memoryAddLongTerm => 'Add Long-term Memory';
 
   @override
-  String get memorySaveToLongTerm => '保存到长期记忆';
+  String get memorySaveToLongTerm => 'Save to Long-term Memory';
 
   @override
-  String get memoryLongTermAdded => '长期记忆已新增';
+  String get memoryLongTermAdded => 'Long-term memory added';
 
   @override
-  String get memoryEditLongTerm => '编辑长期记忆';
+  String get memoryEditLongTerm => 'Edit Long-term Memory';
 
   @override
-  String get memorySaveChanges => '保存修改';
+  String get memorySaveChanges => 'Save changes';
 
   @override
-  String get memoryDeleteLongTermConfirm => '删除这条长期记忆？';
+  String get memoryDeleteLongTermConfirm => 'Delete this long-term memory?';
 
   @override
-  String get memoryLongTermDeleted => '长期记忆已删除';
+  String get memoryLongTermDeleted => 'Long-term memory deleted';
 
   @override
   String memoryLongTermFailed(Object error) {
-    return '长期记忆操作失败：$error';
+    return 'Long-term memory operation failed: $error';
   }
 
   @override
-  String get memoryNoMemories => '暂无记忆';
+  String get memoryNoMemories => 'No memories';
 
   @override
-  String get memoryNoMemoriesDesc => '快去探索，添加喜欢的内容吧';
+  String get memoryNoMemoriesDesc => 'Start exploring and add content you like';
 
   @override
-  String get pluginMarketTitle => '插件市场';
+  String get pluginMarketTitle => 'Plugin Market';
 
   @override
-  String get pluginMarketEmpty => '暂无可用插件';
+  String get pluginMarketEmpty => 'No plugins available';
 
   @override
-  String get pluginMarketEmptyDesc => '官方插件接入后会显示在这里';
+  String get pluginMarketEmptyDesc =>
+      'Official plugins will appear here once connected';
 
   @override
-  String get pluginInstall => '安装';
+  String get pluginInstall => 'Install';
 
   @override
-  String get pluginUpdate => '更新';
+  String get pluginUpdate => 'Update';
 
   @override
-  String get pluginUninstall => '卸载';
+  String get pluginUninstall => 'Uninstall';
 
   @override
-  String get pluginCancel => '取消';
+  String get pluginCancel => 'Cancel';
 
   @override
-  String get pluginNoDescription => '暂无描述';
+  String get pluginNoDescription => 'No description';
 
   @override
-  String get pluginIncompatible => '此插件与当前版本不兼容';
+  String get pluginIncompatible =>
+      'This plugin is incompatible with the current version';
 
   @override
-  String get pluginLoadFailed => '加载插件市场失败';
+  String get pluginLoadFailed => 'Failed to load plugin market';
 
   @override
-  String get pluginInstallFailed => '插件安装失败';
+  String get pluginInstallFailed => 'Failed to install plugin';
 
   @override
-  String get pluginUpdateFailed => '插件更新失败';
+  String get pluginUpdateFailed => 'Failed to update plugin';
 
   @override
-  String get pluginToggleFailed => '插件启停失败';
+  String get pluginToggleFailed => 'Failed to toggle plugin';
 
   @override
-  String get pluginUninstallFailed => '插件卸载失败';
+  String get pluginUninstallFailed => 'Failed to uninstall plugin';
 
   @override
-  String get pluginUninstallTitle => '卸载插件';
+  String get pluginUninstallTitle => 'Uninstall Plugin';
 
   @override
   String pluginUninstallConfirmMsg(Object name) {
-    return '确认卸载\"$name\"？';
+    return 'Uninstall \"$name\"?';
   }
 
   @override
   String pluginInstalledMsg(Object name) {
-    return '已安装 $name';
+    return 'Installed $name';
   }
 
   @override
   String pluginUpdatedMsg(Object name) {
-    return '已更新 $name';
+    return 'Updated $name';
   }
 
   @override
   String pluginEnabledMsg(Object name) {
-    return '已启用 $name';
+    return 'Enabled $name';
   }
 
   @override
   String pluginDisabledMsg(Object name) {
-    return '已停用 $name';
+    return 'Disabled $name';
   }
 
   @override
   String pluginUninstalledMsg(Object name) {
-    return '已卸载 $name';
+    return 'Uninstalled $name';
   }
 
   @override
-  String get pluginKindBundledModule => '内置模块';
+  String get pluginKindBundledModule => 'Bundled module';
 
   @override
-  String get pluginKindRuntimeBundle => '运行时包';
+  String get pluginKindRuntimeBundle => 'Runtime bundle';
 
   @override
-  String get pluginKindCompanionApp => '伴生应用';
+  String get pluginKindCompanionApp => 'Companion app';
 
   @override
-  String get pluginDetailTitle => '插件详情';
+  String get pluginDetailTitle => 'Plugin Details';
 
   @override
-  String get pluginSearchHint => '搜索插件名称、描述或能力';
+  String get pluginSearchHint =>
+      'Search plugins, descriptions, or capabilities';
 
   @override
-  String get pluginSearchEmpty => '未找到匹配的插件';
+  String get pluginSearchEmpty => 'No matching plugins';
 
   @override
-  String get pluginAboutTitle => '关于';
+  String get pluginAboutTitle => 'About';
 
   @override
-  String get pluginCapabilitiesTitle => '能力';
+  String get pluginCapabilitiesTitle => 'Capabilities';
 
   @override
-  String get pluginNoCapabilities => '此插件未声明额外能力';
+  String get pluginNoCapabilities =>
+      'This plugin declares no additional capabilities';
 
   @override
-  String get pluginInformationTitle => '信息';
+  String get pluginInformationTitle => 'Information';
 
   @override
-  String get pluginPublisherLabel => '开发者';
+  String get pluginPublisherLabel => 'Developer';
 
   @override
-  String get pluginVersionLabel => '版本';
+  String get pluginVersionLabel => 'Version';
 
   @override
-  String get pluginTypeLabel => '类型';
+  String get pluginTypeLabel => 'Type';
 
   @override
-  String get pluginDownloadSizeLabel => '下载大小';
+  String get pluginDownloadSizeLabel => 'Download size';
 
   @override
-  String get pluginInterfaceVersionLabel => '接口版本';
+  String get pluginInterfaceVersionLabel => 'Interface version';
 
   @override
-  String get pluginStatusInstalled => '已安装';
+  String get pluginStatusInstalled => 'Installed';
 
   @override
-  String get pluginStatusEnabled => '已启用';
+  String get pluginStatusEnabled => 'Enabled';
 
   @override
-  String get pluginStatusNotInstalled => '未安装';
+  String get pluginStatusNotInstalled => 'Not installed';
 
   @override
-  String get pluginEnableTitle => '启用插件';
+  String get pluginEnableTitle => 'Enable plugin';
 
   @override
-  String get pluginEnableDescription => '允许 Agent 使用此插件提供的能力';
+  String get pluginEnableDescription =>
+      'Allow the Agent to use capabilities from this plugin';
 
   @override
-  String get pluginRetry => '重试';
+  String get pluginRetry => 'Retry';
 
   @override
-  String get skillStoreTitle => '技能仓库';
+  String get skillStoreTitle => 'Skill Store';
 
   @override
-  String get skillBuiltin => '内置';
+  String get skillBuiltin => 'Built-in';
 
   @override
-  String get skillOfficial => '官方';
+  String get skillOfficial => 'Official';
 
   @override
-  String get skillUser => '用户';
+  String get skillUser => 'User';
 
   @override
-  String get skillInstalled => '已安装';
+  String get skillInstalled => 'Installed';
 
   @override
-  String get skillNotInstalled => '未安装';
+  String get skillNotInstalled => 'Not installed';
 
   @override
-  String get skillEnabled => '启用中';
+  String get skillEnabled => 'Enabled';
 
   @override
-  String get skillDisabled => '已禁用';
+  String get skillDisabled => 'Disabled';
 
   @override
-  String get skillInstall => '安装';
+  String get skillInstall => 'Install';
 
   @override
-  String get skillDelete => '删除';
+  String get skillDelete => 'Delete';
 
   @override
-  String get skillEmpty => '暂无已接入的技能';
+  String get skillEmpty => 'No skills available';
 
   @override
-  String get skillNoDescription => '暂无描述';
+  String get skillNoDescription => 'No description';
 
   @override
-  String get skillBuiltinRemovedDesc => '该内置技能已从工作区移除，可随时重新安装。';
+  String get skillBuiltinRemovedDesc =>
+      'This built-in skill has been removed from the workspace. You can reinstall it anytime.';
 
   @override
-  String get skillDeleteTitle => '删除技能';
+  String get skillDeleteTitle => 'Delete Skill';
 
   @override
   String skillDeleteConfirmMsg(Object name) {
-    return '确认删除\"$name\"？';
+    return 'Delete \"$name\"?';
   }
 
   @override
-  String get skillDeleted => '已删除';
+  String get skillDeleted => 'Deleted';
 
   @override
-  String get skillDeleteFailed => '删除失败';
+  String get skillDeleteFailed => 'Failed to delete';
 
   @override
   String skillInstalledMsg(Object name) {
-    return '已安装 $name';
+    return 'Installed $name';
   }
 
   @override
-  String get skillInstallFailed => '安装失败';
+  String get skillInstallFailed => 'Failed to install';
 
   @override
   String skillEnabledMsg(Object name) {
-    return '已启用 $name';
+    return 'Enabled $name';
   }
 
   @override
   String skillDisabledMsg(Object name) {
-    return '已禁用 $name';
+    return 'Disabled $name';
   }
 
   @override
-  String get skillToggleFailed => '切换失败';
+  String get skillToggleFailed => 'Failed to toggle';
 
   @override
-  String get skillSyncOfficialTooltip => '安装/更新官方 Skills';
+  String get skillSyncOfficialTooltip => 'Install/update official skills';
 
   @override
   String skillSyncOfficialSuccess(Object count) {
-    return '官方 Skills 已同步（$count 个）';
+    return 'Official skills synced ($count)';
   }
 
   @override
-  String get skillSyncOfficialFailed => '同步官方 Skills 失败';
+  String get skillSyncOfficialFailed => 'Failed to sync official skills';
 
   @override
-  String get skillLoadFailed => '加载技能仓库失败';
+  String get skillLoadFailed => 'Failed to load skills';
 
   @override
-  String get modelProviderConfigTitle => 'Provider 配置';
+  String get modelProviderConfigTitle => 'Provider Configuration';
 
   @override
-  String get modelProviderConfigDesc => '新增、切换并维护模型服务提供商的名称、地址与密钥。';
+  String get modelProviderConfigDesc =>
+      'Add, switch, and maintain model service provider names, addresses, and keys.';
 
   @override
-  String get modelProviderName => 'Provider 名称';
+  String get modelProviderName => 'Provider Name';
 
   @override
-  String get modelProviderNameHint => '例如：DeepSeek';
+  String get modelProviderNameHint => 'e.g., DeepSeek';
 
   @override
-  String get modelProviderBaseUrlHint => '末尾加 # 可禁用自动补全请求路径';
+  String get modelProviderBaseUrlHint =>
+      'Append # to disable auto-complete request path';
 
   @override
-  String get modelProviderApiKeyHint => '未填写 API Key 时，会以无鉴权方式请求 Provider。';
+  String get modelProviderApiKeyHint =>
+      'Requests will be made without authentication when API Key is not filled in.';
 
   @override
-  String get modelListTitle => '模型列表';
+  String get modelListTitle => 'Model List';
 
   @override
-  String get modelListDesc => '支持手动补充模型，也可从当前 Provider 拉取远端模型清单。';
+  String get modelListDesc =>
+      'Supports manually adding models or fetching the remote model list from the current Provider.';
 
   @override
   String modelListCount(Object count) {
-    return '共 $count 个模型';
+    return '$count models in total';
   }
 
   @override
-  String get modelAddPrompt => '请添加模型！';
+  String get modelAddPrompt => 'Please add a model!';
 
   @override
-  String get modelBuiltinProvider => '内置 Provider';
+  String get modelBuiltinProvider => 'Built-in Provider';
 
   @override
-  String get modelIdEmpty => '模型 ID 不能为空且不能以 scene. 开头';
+  String get modelIdEmpty =>
+      'Model ID cannot be empty and cannot start with \'scene.\'';
 
   @override
-  String get modelAlreadyExists => '模型已存在';
+  String get modelAlreadyExists => 'Model already exists';
 
   @override
-  String get modelAdded => '已添加模型';
+  String get modelAdded => 'Model added';
 
   @override
-  String get modelDeleted => '已删除模型';
+  String get modelDeleted => 'Model deleted';
 
   @override
-  String get modelDeleteFailed => '删除模型失败';
+  String get modelDeleteFailed => 'Failed to delete model';
 
   @override
-  String get modelIdHint => '请输入模型 ID';
+  String get modelIdHint => 'Enter model ID';
 
   @override
-  String get modelAddProviderTitle => '新增 Provider';
+  String get modelAddProviderTitle => 'Add Provider';
 
   @override
-  String get modelAddButton => '新增';
+  String get modelAddButton => 'Add';
 
   @override
-  String get modelProviderAdded => '已新增 Provider';
+  String get modelProviderAdded => 'Provider added';
 
   @override
   String modelProviderAddFailed(Object error) {
-    return '新增 Provider 失败：$error';
+    return 'Failed to add Provider: $error';
   }
 
   @override
-  String get modelDeleteProviderTitle => '删除 Provider';
+  String get modelDeleteProviderTitle => 'Delete Provider';
 
   @override
   String modelDeleteProviderMsg(Object name) {
-    return '确定删除\"$name\"吗？场景绑定会保留，但需要重新选择可用 Provider。';
+    return 'Delete \"$name\"? Scene bindings will be preserved, but you need to reselect an available Provider.';
   }
 
   @override
-  String get modelProviderDeleted => '已删除 Provider';
+  String get modelProviderDeleted => 'Provider deleted';
 
   @override
   String modelProviderDeleteFailed(Object error) {
-    return '删除 Provider 失败：$error';
+    return 'Failed to delete Provider: $error';
   }
 
   @override
-  String get modelProviderLoadFailed => '加载模型提供商配置失败';
+  String get modelProviderLoadFailed =>
+      'Failed to load model provider settings';
 
   @override
   String modelProviderSwitchFailed(Object error) {
-    return '切换 Provider 失败：$error';
+    return 'Failed to switch providers: $error';
   }
 
   @override
-  String get modelProviderBaseUrlRequired => '请先填写 Base URL';
+  String get modelProviderBaseUrlRequired => 'Enter a Base URL first';
 
   @override
-  String get modelProviderInvalidBaseUrl => '请输入有效的 http(s) Base URL';
+  String get modelProviderInvalidBaseUrl => 'Enter a valid http(s) Base URL';
 
   @override
   String modelProviderFetchedModels(Object count) {
-    return '已获取 $count 个模型';
+    return 'Fetched $count models';
   }
 
   @override
   String modelProviderFetchFailed(Object error) {
-    return '拉取模型列表失败：$error';
+    return 'Failed to fetch the model list: $error';
   }
 
   @override
-  String get sceneModelMapping => '场景映射';
+  String get sceneModelMapping => 'Scene Mapping';
 
   @override
-  String get sceneModelMappingDesc => '按场景绑定 Provider 与模型，未绑定的场景会继续使用默认模型。';
+  String get sceneModelMappingDesc =>
+      'Bind Providers and models by scene. Unbound scenes will continue using the default model.';
 
   @override
-  String get sceneModelRefreshList => '刷新模型列表';
+  String get sceneModelRefreshList => 'Refresh model list';
 
   @override
   String get sceneModelSearchHint =>
-      '点击右侧按钮后，可按 Provider 搜索、折叠并选择模型；顶部搜索框固定不随列表滚动。';
+      'Click the button on the right to search, collapse, and select models by Provider; the top search bar stays fixed.';
 
   @override
-  String get sceneModelNoScenes => '暂无可配置场景';
+  String get sceneModelNoScenes => 'No configurable scenes';
 
   @override
-  String get sceneModelLoadFailed => '加载场景模型配置失败';
+  String get sceneModelLoadFailed => 'Failed to load scene model settings';
 
   @override
   String sceneModelPartialUpdateFailed(Object profiles) {
-    return '部分模型已更新，但这些 Provider 刷新失败：$profiles';
+    return 'Updated some models, but these providers failed: $profiles';
   }
 
   @override
   String sceneModelUpdatedModels(Object count) {
-    return '已更新 $count 个模型';
+    return 'Updated $count models';
   }
 
   @override
   String sceneModelRefreshFailed(Object error) {
-    return '刷新模型列表失败：$error';
+    return 'Failed to refresh the model list: $error';
   }
 
   @override
-  String get sceneModelInvalidModelId => '模型 ID 不能以 scene. 开头';
+  String get sceneModelInvalidModelId => 'Model ID can\'t start with scene.';
 
   @override
   String sceneModelBoundToast(Object scene, Object model) {
-    return '已将 $scene 绑定到 $model';
+    return '$scene is now using $model';
   }
 
   @override
   String sceneModelSaveFailed(Object scene, Object error) {
-    return '保存 $scene 配置失败：$error';
+    return 'Failed to save $scene: $error';
   }
 
   @override
   String sceneModelBindingCleared(Object scene) {
-    return '已清除 $scene 的绑定';
+    return 'Cleared the binding for $scene';
   }
 
   @override
   String sceneModelDefaultRestored(Object scene) {
-    return '$scene 已恢复为默认模型';
+    return '$scene is back to the default model';
   }
 
   @override
   String sceneModelClearFailed(Object scene, Object error) {
-    return '清除 $scene 配置失败：$error';
+    return 'Failed to clear $scene: $error';
   }
 
   @override
-  String get modelsNoAvailableModels => '暂无可用模型';
+  String get modelsNoAvailableModels => 'No models available';
 
   @override
-  String get alarmSaved => '闹钟设置已保存';
+  String get alarmSaved => 'Alarm settings saved';
 
   @override
-  String get alarmRingtoneSource => '铃声来源';
+  String get alarmRingtoneSource => 'Ringtone Source';
 
   @override
-  String get alarmSystemDefault => '系统默认铃声';
+  String get alarmSystemDefault => 'System Default';
 
   @override
-  String get alarmSystemDefaultDesc => '无需额外配置，兼容性最好';
+  String get alarmSystemDefaultDesc =>
+      'No extra configuration needed, best compatibility';
 
   @override
-  String get alarmLocalMp3 => '本地 mp3';
+  String get alarmLocalMp3 => 'Local MP3';
 
   @override
-  String get alarmLocalMp3Desc => '选择手机内 mp3 作为闹钟铃声';
+  String get alarmLocalMp3Desc =>
+      'Select an MP3 file on your phone as the alarm ringtone';
 
   @override
-  String get alarmMp3Url => 'mp3 直链';
+  String get alarmMp3Url => 'MP3 URL';
 
   @override
-  String get alarmMp3UrlDesc => '使用 http(s) 直链播放在线 mp3';
+  String get alarmMp3UrlDesc => 'Use an HTTP(S) URL to play an online MP3';
 
   @override
-  String get alarmAudioPermissionDenied => '读取音频权限未授予';
+  String get alarmAudioPermissionDenied => 'Audio read permission not granted';
 
   @override
-  String get alarmInvalidFilePath => '文件路径无效，请重新选择';
+  String get alarmInvalidFilePath => 'Invalid file path, please select again';
 
   @override
-  String get alarmSelectLocalFirst => '请先选择本地 mp3 文件';
+  String get alarmSelectLocalFirst => 'Please select a local MP3 file first';
 
   @override
-  String get alarmEnterHttpsUrl => '请输入 http(s) 开头的 mp3 直链';
+  String get alarmEnterHttpsUrl => 'Please enter an HTTP(S) MP3 URL';
 
   @override
-  String get alarmLocalFile => '本地文件';
+  String get alarmLocalFile => 'Local File';
 
   @override
-  String get alarmSelectMp3 => '选择 mp3 文件';
+  String get alarmSelectMp3 => 'Select MP3 File';
 
   @override
-  String get authorizePageTitle => '应用权限授权';
+  String get authorizePageTitle => 'App Permission Authorization';
 
   @override
-  String get authorizeReceiveNotifications => '接收消息通知';
+  String get authorizeReceiveNotifications => 'Receive message notifications';
 
   @override
-  String get authorizeNotificationsDesc => '打开后可以及时了解任务进展';
+  String get authorizeNotificationsDesc =>
+      'Enable this to get task progress updates in time';
 
   @override
-  String get storageUsageTitle => '存储占用';
+  String get storageUsageTitle => 'Storage Usage';
 
   @override
-  String get storageUsageSubtitle => '查看空间占用明细，支持分项清理';
+  String get storageUsageSubtitle =>
+      'View storage usage details and clean up by category';
 
   @override
-  String get storageAnalyzeFailed => '存储分析失败，请重试';
+  String get storageAnalyzeFailed =>
+      'Storage analysis failed, please try again';
 
   @override
   String storageCategoryCleaned(Object name, Object size) {
-    return '已清理$name，释放 $size';
+    return 'Cleaned $name, freed $size';
   }
 
   @override
-  String get storageCleanFailed => '清理失败，请稍后重试';
+  String get storageCleanFailed => 'Cleanup failed, please try again later';
 
   @override
   String storageCleanCategory(Object name) {
-    return '清理$name';
+    return 'Clean $name';
   }
 
   @override
-  String get storageCleanConfirmMsg => '确认清理该分类数据吗？';
+  String get storageCleanConfirmMsg => 'Confirm cleanup of this category?';
 
   @override
-  String get storageCleanScope => '清理范围';
+  String get storageCleanScope => 'Cleanup Scope';
 
   @override
-  String get storageCleanAll => '全部';
+  String get storageCleanAll => 'All';
 
   @override
-  String get storageClean7Days => '7天前';
+  String get storageClean7Days => '7 days ago';
 
   @override
-  String get storageClean30Days => '30天前';
+  String get storageClean30Days => '30 days ago';
 
   @override
   String storageStrategyName(Object name) {
-    return '执行策略：$name';
+    return 'Strategy: $name';
   }
 
   @override
   String storageStrategyDone(Object size) {
-    return '策略执行完成，释放 $size';
+    return 'Strategy completed, freed $size';
   }
 
   @override
   String storageStrategyPartialDone(Object count, Object size) {
-    return '策略完成，释放 $size，$count 项未完全成功';
+    return 'Strategy completed, freed $size, $count items not fully successful';
   }
 
   @override
-  String get storageStrategyFailed => '策略执行失败，请稍后重试';
+  String get storageStrategyFailed => 'Strategy failed, please try again later';
 
   @override
-  String get storageLoadFailed => '加载失败';
+  String get storageLoadFailed => 'Failed to load';
 
   @override
-  String get storageReanalyze => '重新分析';
+  String get storageReanalyze => 'Reanalyze';
 
   @override
-  String get storageTotalUsage => '总占用';
+  String get storageTotalUsage => 'Total Usage';
 
   @override
-  String get storageAppSize => '应用大小';
+  String get storageAppSize => 'App Size';
 
   @override
-  String get storageUserData => '用户数据';
+  String get storageUserData => 'User Data';
 
   @override
-  String get storageCleanable => '可清理';
+  String get storageCleanable => 'Cleanable';
 
   @override
   String storageStatsSource(Object source) {
-    return '统计口径：$source';
+    return 'Statistics source: $source';
   }
 
   @override
   String storagePackageName(Object name) {
-    return '当前包名：$name';
+    return 'Current package: $name';
   }
 
   @override
-  String get storageTrendFirst => '这是首次分析，后续将展示占用变化趋势';
+  String get storageTrendFirst =>
+      'This is the first analysis. Usage trends will be shown in future analyses.';
 
   @override
-  String get storageSmartCleanup => '智能清理策略';
+  String get storageSmartCleanup => 'Smart Cleanup';
 
   @override
-  String get storageExecute => '执行';
+  String get storageExecute => 'Execute';
 
   @override
-  String get storageUsageAnalysis => '占用分析';
+  String get storageUsageAnalysis => 'Usage Analysis';
 
   @override
-  String get storageClean => '清理';
+  String get storageClean => 'Clean';
 
   @override
-  String get storageRiskLow => '低风险';
+  String get storageRiskLow => 'Low Risk';
 
   @override
-  String get storageRiskCaution => '谨慎';
+  String get storageRiskCaution => 'Caution';
 
   @override
-  String get storageRiskHigh => '高风险';
+  String get storageRiskHigh => 'High Risk';
 
   @override
-  String get storageReadOnly => '只读';
+  String get storageReadOnly => 'Read Only';
 
   @override
-  String get storageSystemStats => '系统统计（与系统设置更接近）';
+  String get storageSystemStats =>
+      'System statistics (closer to system settings)';
 
   @override
-  String get storageDirectoryScan => '目录扫描估算';
+  String get storageDirectoryScan => 'Directory scan estimate';
 
   @override
-  String get storageAdditionalInfo => '附加信息';
+  String get storageAdditionalInfo => 'Additional Info';
 
   @override
-  String get storageCatAppBinary => '应用安装包';
+  String get storageCatAppBinary => 'App Binary';
 
   @override
-  String get storageCatAppBinaryDesc => '应用安装文件占用（APK/AAB split）';
+  String get storageCatAppBinaryDesc => 'Installed app files (APK/AAB split)';
 
   @override
-  String get storageCatCache => '缓存';
+  String get storageCatCache => 'Cache';
 
   @override
-  String get storageCatCacheDesc => '临时文件与图片缓存，可安全清理';
+  String get storageCatCacheDesc =>
+      'Temporary files and image cache, safe to clean';
 
   @override
-  String get storageCatCacheHint => '清理后会在使用中自动重新生成';
+  String get storageCatCacheHint =>
+      'Will regenerate automatically during use after cleanup';
 
   @override
-  String get storageCatConversation => '会话历史';
+  String get storageCatConversation => 'Conversation History';
 
   @override
-  String get storageCatConversationDesc => '对话与工具执行历史（估算）';
+  String get storageCatConversationDesc =>
+      'Chat and tool execution history (estimated)';
 
   @override
-  String get storageCatConversationHint => '会删除历史消息记录，且不可恢复';
+  String get storageCatConversationHint =>
+      'Will delete historical message records and cannot be recovered';
 
   @override
-  String get storageCatDatabaseOther => '数据库其他占用';
+  String get storageCatDatabaseOther => 'Other Database';
 
   @override
-  String get storageCatDatabaseOtherDesc => '索引与系统表等数据库占用';
+  String get storageCatDatabaseOtherDesc => 'Indexes and system tables';
 
   @override
-  String get storageCatWorkspaceBrowser => 'Workspace 浏览器产物';
+  String get storageCatWorkspaceBrowser => 'Workspace Browser Artifacts';
 
   @override
-  String get storageCatWorkspaceBrowserDesc => '浏览器截图、下载文件和中间产物';
+  String get storageCatWorkspaceBrowserDesc =>
+      'Browser screenshots, downloads, and intermediate files';
 
   @override
-  String get storageCatWorkspaceBrowserHint => '会删除浏览器工具相关的中间文件';
+  String get storageCatWorkspaceBrowserHint =>
+      'Will delete browser tool intermediate files';
 
   @override
   String get storageCatWorkspaceOffloads => 'Workspace Offloads';
 
   @override
-  String get storageCatWorkspaceOffloadsDesc => '工具离线输出与临时文件';
+  String get storageCatWorkspaceOffloadsDesc =>
+      'Tool offline outputs and temporary files';
 
   @override
-  String get storageCatWorkspaceOffloadsHint => '仅删除离线产物，不影响核心功能';
+  String get storageCatWorkspaceOffloadsHint =>
+      'Only deletes offline artifacts, does not affect core functionality';
 
   @override
-  String get storageCatWorkspaceAttachments => 'Workspace 附件';
+  String get storageCatWorkspaceAttachments => 'Workspace Attachments';
 
   @override
-  String get storageCatWorkspaceAttachmentsDesc => '历史任务使用的附件文件';
+  String get storageCatWorkspaceAttachmentsDesc =>
+      'Attachment files used by historical tasks';
 
   @override
-  String get storageCatWorkspaceAttachmentsHint => '可能影响历史任务对附件的回看';
+  String get storageCatWorkspaceAttachmentsHint =>
+      'May affect viewing attachments in historical tasks';
 
   @override
-  String get storageCatWorkspaceShared => 'Workspace 共享区';
+  String get storageCatWorkspaceShared => 'Workspace Shared';
 
   @override
-  String get storageCatWorkspaceSharedDesc => '跨任务共享的工作区文件';
+  String get storageCatWorkspaceSharedDesc =>
+      'Shared workspace files across tasks';
 
   @override
-  String get storageCatWorkspaceSharedHint => '可能影响后续任务复用共享文件';
+  String get storageCatWorkspaceSharedHint =>
+      'May affect subsequent tasks reusing shared files';
 
   @override
-  String get storageCatWorkspaceMemory => 'Workspace 记忆数据';
+  String get storageCatWorkspaceMemory => 'Workspace Memory Data';
 
   @override
-  String get storageCatWorkspaceMemoryDesc => '长期/短期记忆与索引数据';
+  String get storageCatWorkspaceMemoryDesc =>
+      'Long/short-term memory and index data';
 
   @override
-  String get storageCatWorkspaceUserFiles => 'Workspace 用户文件';
+  String get storageCatWorkspaceUserFiles => 'Workspace User Files';
 
   @override
-  String get storageCatWorkspaceUserFilesDesc => '用户主动保存到 workspace 的文件';
+  String get storageCatWorkspaceUserFilesDesc =>
+      'Files manually saved to workspace by user';
 
   @override
-  String get storageCatTerminalLocal => '终端运行时（local）';
+  String get storageCatTerminalLocal => 'Terminal Runtime (local)';
 
   @override
-  String get storageCatTerminalLocalDesc => 'Alpine/Ubuntu 终端 local 运行目录';
+  String get storageCatTerminalLocalDesc =>
+      'Alpine/Ubuntu terminal local runtime directory';
 
   @override
-  String get storageCatTerminalLocalHint => '会删除终端 local 目录，需重新初始化';
+  String get storageCatTerminalLocalHint =>
+      'Will delete terminal local directory, needs re-initialization';
 
   @override
-  String get storageCatTerminalBootstrap => '终端运行时（引导文件）';
+  String get storageCatTerminalBootstrap => 'Terminal Runtime (bootstrap)';
 
   @override
-  String get storageCatTerminalBootstrapDesc => 'proot/lib/rootfs 引导文件';
+  String get storageCatTerminalBootstrapDesc =>
+      'proot/lib/rootfs bootstrap files';
 
   @override
-  String get storageCatTerminalBootstrapHint => '会删除终端引导文件，需重新初始化';
+  String get storageCatTerminalBootstrapHint =>
+      'Will delete terminal bootstrap files, needs re-initialization';
 
   @override
-  String get storageCatSharedDrafts => '共享草稿';
+  String get storageCatSharedDrafts => 'Shared Drafts';
 
   @override
-  String get storageCatSharedDraftsDesc => '外部分享导入的草稿缓存';
+  String get storageCatSharedDraftsDesc =>
+      'Draft cache from external sharing imports';
 
   @override
-  String get storageCatSharedDraftsHint => '会删除未发送的草稿附件';
+  String get storageCatSharedDraftsHint =>
+      'Will delete unsent draft attachments';
 
   @override
-  String get storageCatMcpInbox => 'MCP 收件箱';
+  String get storageCatMcpInbox => 'MCP Inbox';
 
   @override
-  String get storageCatMcpInboxDesc => 'MCP 文件传输接收目录';
+  String get storageCatMcpInboxDesc => 'MCP file transfer receive directory';
 
   @override
-  String get storageCatMcpInboxHint => '会删除 MCP 收件箱中的文件';
+  String get storageCatMcpInboxHint => 'Will delete files in MCP inbox';
 
   @override
-  String get storageCatLegacyWorkspace => '旧版遗留数据';
+  String get storageCatLegacyWorkspace => 'Legacy Data';
 
   @override
-  String get storageCatLegacyWorkspaceDesc => '升级后可能残留的旧 workspace 目录';
+  String get storageCatLegacyWorkspaceDesc =>
+      'Old workspace directories possibly left after upgrade';
 
   @override
-  String get storageCatLegacyWorkspaceHint => '建议确认无用后再清理';
+  String get storageCatLegacyWorkspaceHint =>
+      'Confirm it is no longer needed before cleanup';
 
   @override
-  String get storageCatOtherUserData => '其他数据';
+  String get storageCatOtherUserData => 'Other Data';
 
   @override
-  String get storageCatOtherUserDataDesc => '未命中分类规则的数据';
+  String get storageCatOtherUserDataDesc =>
+      'Data not matched to any category rule';
 
   @override
-  String get storageStrategySafeQuick => '安全快速清理';
+  String get storageStrategySafeQuick => 'Safe Quick Cleanup';
 
   @override
-  String get storageStrategySafeQuickDesc => '优先清理低风险缓存与临时产物';
+  String get storageStrategySafeQuickDesc =>
+      'Prioritize cleaning low-risk cache and temporary artifacts';
 
   @override
-  String get storageStrategyBalanceDeep => '平衡深度清理';
+  String get storageStrategyBalanceDeep => 'Balanced Deep Cleanup';
 
   @override
-  String get storageStrategyBalanceDeepDesc => '释放更多空间，保留核心用户数据与文件';
+  String get storageStrategyBalanceDeepDesc =>
+      'Free more space while keeping core user data and files';
 
   @override
-  String get storageStrategyFree1gb => '目标释放 1GB';
+  String get storageStrategyFree1gb => 'Target Free 1GB';
 
   @override
-  String get storageStrategyFree1gbDesc => '按高收益顺序清理，尽量达到 1GB 释放目标';
+  String get storageStrategyFree1gbDesc =>
+      'Clean in high-value order, aiming for 1GB release target';
 
   @override
-  String get storageHintConversation => '如历史未释放，请重新进入页面执行「重新分析」';
+  String get storageHintConversation =>
+      'If history is not released, re-enter the page and run \"Reanalyze\"';
 
   @override
-  String get storageHintTerminal => '终端运行时被清理后，可在终端环境页重新初始化';
+  String get storageHintTerminal =>
+      'After terminal runtime is cleaned, you can re-initialize it from the Terminal Environment page';
 
   @override
-  String get storageHintGeneral => '若清理失败，可稍后重试或重启应用后再次清理';
+  String get storageHintGeneral =>
+      'If cleanup fails, try again later or restart the app';
 
   @override
-  String get storageHintNotCleanable => '该分类当前不可清理';
+  String get storageHintNotCleanable =>
+      'This category is currently not cleanable';
 
   @override
-  String get storageHintSkipped => '该分类已跳过（可选项）';
+  String get storageHintSkipped => 'This category was skipped (optional)';
 
   @override
   String storageCleanPartialFailed(Object hint) {
-    return '部分清理失败：$hint';
+    return 'Some cleanup failed: $hint';
   }
 
   @override
-  String get storageCleanPartialFailedGeneric => '部分文件清理失败，请稍后重试';
+  String get storageCleanPartialFailedGeneric =>
+      'Some files failed to clean up, please try again later';
 
   @override
   String storageTrendVsLast(Object cleanable, Object total) {
-    return '对比上次分析：总计 $total，可清理 $cleanable';
+    return 'Vs last analysis: total $total, cleanable $cleanable';
   }
 
   @override
   String storageLastAnalyzed(Object time) {
-    return '上次分析时间：$time';
+    return 'Last analyzed: $time';
   }
 
   @override
   String get aboutDescription =>
-      '小万，是一款以智能对话为核心的手机AI助\n手，通过语义理解与持续学习能力，协助用户\n完成信息处理、决策辅助和日常管理。';
+      'Omnibot is an AI assistant app centered on\nintelligent conversation, using semantic understanding\nand continuous learning to help with information\nprocessing, decision support, and daily management.';
 
   @override
-  String get aboutBetaProgramTitle => '加入 beta 测试';
+  String get aboutBetaProgramTitle => 'Join beta testing';
 
   @override
-  String get aboutBetaProgramDescription => '接收更快的四段版更新。';
+  String get aboutBetaProgramDescription =>
+      'Get faster four-part beta updates.';
 
   @override
-  String get aboutBetaProgramToggleFailed => 'beta 测试设置更新失败';
+  String get aboutBetaProgramToggleFailed =>
+      'Failed to update beta testing preference';
 
   @override
-  String get aboutPreferencesSectionTitle => '更新与测试';
+  String get aboutPreferencesSectionTitle => 'Update & Testing';
 
   @override
-  String get aboutApkSourceTitle => '安装包下载源';
+  String get aboutApkSourceTitle => 'APK Download Source';
 
   @override
-  String get aboutApkSourceDescription => '选择安装更新时使用的下载源。';
+  String get aboutApkSourceDescription =>
+      'Choose the source used for update installs.';
 
   @override
   String get aboutApkSourceDisclaimer =>
-      '使用本软件即表示您同意我们的隐私政策，并同意我们通过开源的网站后端收集匿名使用信息，以持续改进软件。因使用本软件产生的任何损失或后果由您自行承担。';
+      'By using this app, you agree to our Privacy Policy and consent to the collection of anonymous usage information through the open-source website backend to help improve the software. You are solely responsible for any loss or consequence arising from your use of the app.';
 
   @override
-  String get aboutApkSourceOptionCnb => '小万官网';
+  String get aboutApkSourceOptionCnb => 'Omnibot website';
 
   @override
-  String get aboutApkSourceOptionCnbDescription => '通过小万官网分发';
+  String get aboutApkSourceOptionCnbDescription =>
+      'Served by the Omnibot website';
 
   @override
   String get aboutApkSourceOptionGithub => 'GitHub';
 
   @override
-  String get aboutApkSourceOptionGithubDescription => '官方 Release';
+  String get aboutApkSourceOptionGithubDescription => 'Official release source';
 
   @override
-  String get aboutApkSourceSwitchFailed => '安装包下载源切换失败';
+  String get aboutApkSourceSwitchFailed =>
+      'Failed to switch APK download source';
 
   @override
-  String get aboutUpdateHintDefault => '检查更新获取最新版本';
+  String get aboutUpdateHintDefault =>
+      'Check for updates to get the latest version';
 
   @override
-  String get workspaceMemoryLoadFailed => '加载 workspace 记忆配置失败';
+  String get workspaceMemoryLoadFailed =>
+      'Failed to load workspace memory config';
 
   @override
-  String get agentSoulSaved => 'Agent 灵魂设置已保存';
+  String get agentSoulSaved => 'Agent soul setting saved';
 
   @override
-  String get agentSoulSaveFailed => 'Agent 灵魂设置保存失败';
+  String get agentSoulSaveFailed => 'Failed to save Agent soul setting';
 
   @override
-  String get chatPromptSaved => '纯聊天系统提示词已保存';
+  String get chatPromptSaved => 'Chat-only system prompt saved';
 
   @override
-  String get chatPromptSaveFailed => '纯聊天系统提示词保存失败';
+  String get chatPromptSaveFailed => 'Failed to save chat-only system prompt';
 
   @override
-  String get workspaceMemorySaved => 'MEMORY.md 已保存';
+  String get workspaceMemorySaved => 'MEMORY.md saved';
 
   @override
-  String get workspaceMemorySaveFailed => 'MEMORY.md 保存失败';
+  String get workspaceMemorySaveFailed => 'Failed to save MEMORY.md';
 
   @override
-  String get workspaceEmbeddingToggleFailed => '记忆嵌入开关更新失败';
+  String get workspaceEmbeddingToggleFailed =>
+      'Failed to update memory embedding toggle';
 
   @override
-  String get workspaceRollupToggleFailed => '夜间整理开关更新失败';
+  String get workspaceRollupToggleFailed =>
+      'Failed to update nightly rollup toggle';
 
   @override
-  String get workspaceRollupDone => '整理完成';
+  String get workspaceRollupDone => 'Rollup completed';
 
   @override
-  String get workspaceRollupFailed => '立即整理失败';
+  String get workspaceRollupFailed => 'Rollup failed';
 
   @override
-  String get workspaceNone => '暂无';
+  String get workspaceNone => 'None';
 
   @override
-  String get workspaceMemoryTitle => 'Workspace 记忆';
+  String get workspaceMemoryTitle => 'Workspace Memory';
 
   @override
-  String get workspaceMemoryCapability => '记忆能力';
+  String get workspaceMemoryCapability => 'Memory Capability';
 
   @override
-  String get workspaceEmbeddingReady => '已配置，可使用向量检索';
+  String get workspaceEmbeddingReady =>
+      'Configured, vector retrieval available';
 
   @override
-  String get workspaceEmbeddingNotReady => '未配置，将自动降级为词法检索';
+  String get workspaceEmbeddingNotReady =>
+      'Not configured, will fall back to lexical retrieval';
 
   @override
-  String get workspaceGoToConfig => '去场景模型配置记忆嵌入模型';
+  String get workspaceGoToConfig =>
+      'Go to scene model config to set up embedding model';
 
   @override
-  String get workspaceNightlyRollup => '夜间记忆整理（22:00）';
+  String get workspaceNightlyRollup => 'Nightly Memory Rollup (22:00)';
 
   @override
   String workspaceLastRun(Object time) {
-    return '最近运行：$time';
+    return 'Last run: $time';
   }
 
   @override
   String workspaceNextRun(Object time) {
-    return '下次运行：$time';
+    return 'Next run: $time';
   }
 
   @override
-  String get workspaceRollupNow => '立即整理一次';
+  String get workspaceRollupNow => 'Rollup now';
 
   @override
-  String get workspaceSettingsAndMemory => 'Agent 设置与记忆';
+  String get workspaceSettingsAndMemory => 'Agent Settings and Memory';
 
   @override
-  String get agentSoulSetting => 'Agent 灵魂';
+  String get agentSoulSetting => 'Agent Soul';
 
   @override
-  String get chatPromptSetting => '纯聊天系统提示词';
+  String get chatPromptSetting => 'Chat-only system prompt';
 
   @override
-  String get workspaceMemoryMd => 'MEMORY.md（长期记忆）';
+  String get workspaceMemoryMd => 'MEMORY.md (Long-term Memory)';
 
   @override
-  String get alpineNodeJs => 'Node.js 运行时';
+  String get alpineNodeJs => 'Node.js Runtime';
 
   @override
-  String get alpineNpm => 'Node.js 包管理器';
+  String get alpineNpm => 'Node.js Package Manager';
 
   @override
-  String get alpineGit => 'Git 版本控制';
+  String get alpineGit => 'Git Version Control';
 
   @override
-  String get alpinePython => 'Python 解释器';
+  String get alpinePython => 'Python Interpreter';
 
   @override
-  String get alpinePip => 'Python 项目与包工具';
+  String get alpinePip => 'Python Projects & Packages';
 
   @override
-  String get alpinePipInstall => 'Python 包安装器';
+  String get alpinePipInstall => 'Python Package Installer';
 
   @override
-  String get alpineCodex => 'OpenAI Codex CLI（供 ACP Agent 使用）';
+  String get alpineCodex => 'OpenAI Codex CLI for ACP Agents';
 
   @override
-  String get alpineClaudeCode => 'Anthropic Claude Code CLI（供 ACP Agent 使用）';
+  String get alpineClaudeCode => 'Anthropic Claude Code CLI for ACP Agents';
 
   @override
-  String get alpineOpenCode => 'OpenCode CLI（内置 ACP 支持）';
+  String get alpineOpenCode => 'OpenCode CLI with built-in ACP support';
 
   @override
-  String get alpineKimiCode => 'Kimi Code 官方 CLI 与本地 Web 界面';
+  String get alpineKimiCode => 'Kimi Code official CLI and local Web UI';
 
   @override
-  String get alpinePi => 'Pi Agent 与 MCP 工具支持';
+  String get alpinePi => 'Pi Agent with MCP tool support';
 
   @override
-  String get alpineSshClient => 'SSH 客户端';
+  String get alpineSshClient => 'SSH Client';
 
   @override
-  String get alpineSshpass => 'SSH 密码辅助工具';
+  String get alpineSshpass => 'SSH Password Helper';
 
   @override
-  String get alpineOpenSshServer => 'OpenSSH 服务器';
+  String get alpineOpenSshServer => 'OpenSSH Server';
 
   @override
-  String get alpineDetectFailed => '检测终端环境失败';
+  String get alpineDetectFailed => 'Failed to detect terminal environment';
 
   @override
-  String get alpineBootTasksLoadFailed => '读取自启动任务失败';
+  String get alpineBootTasksLoadFailed => 'Failed to load boot tasks';
 
   @override
-  String get alpineConfigOpenFailed => '打开终端环境配置失败';
+  String get alpineConfigOpenFailed =>
+      'Failed to open terminal environment config';
 
   @override
-  String get alpineBootTaskAdded => '已新增自启动任务';
+  String get alpineBootTaskAdded => 'Boot task added';
 
   @override
-  String get alpineBootTaskUpdated => '已更新自启动任务';
+  String get alpineBootTaskUpdated => 'Boot task updated';
 
   @override
-  String get alpineBootTaskSaveFailed => '保存自启动任务失败';
+  String get alpineBootTaskSaveFailed => 'Failed to save boot task';
 
   @override
-  String get alpineBootEnabled => '已开启应用启动时自启动';
+  String get alpineBootEnabled => 'Enabled auto-start on app launch';
 
   @override
-  String get alpineBootDisabled => '已关闭自动启动';
+  String get alpineBootDisabled => 'Disabled auto-start';
 
   @override
-  String get alpineBootTaskUpdateFailed => '更新任务失败';
+  String get alpineBootTaskUpdateFailed => 'Failed to update task';
 
   @override
-  String get alpineDeleteBootTask => '删除自启动任务';
+  String get alpineDeleteBootTask => 'Delete Boot Task';
 
   @override
   String alpineDeleteBootTaskMsg(Object name) {
-    return '确认删除\"$name\"吗？';
+    return 'Delete \"$name\"?';
   }
 
   @override
-  String get alpineBootTaskDeleted => '已删除自启动任务';
+  String get alpineBootTaskDeleted => 'Boot task deleted';
 
   @override
-  String get alpineBootTaskDeleteFailed => '删除任务失败';
+  String get alpineBootTaskDeleteFailed => 'Failed to delete task';
 
   @override
-  String get alpineCommandSent => '启动命令已发送';
+  String get alpineCommandSent => 'Start command sent';
 
   @override
-  String get alpineStartFailed => '启动任务失败';
+  String get alpineStartFailed => 'Failed to start task';
 
   @override
-  String get alpineDetecting => '正在检测环境';
+  String get alpineDetecting => 'Detecting environment';
 
   @override
   String alpineStartConfig(Object count) {
-    return '开始配置（$count 项）';
+    return 'Start configuration ($count items)';
   }
 
   @override
-  String get alpineAllReady => '全部已就绪';
+  String get alpineAllReady => 'All ready';
 
   @override
-  String get alpineDetectingDesc => '正在后台检测当前终端系统内常见开发环境的版本信息。';
+  String get alpineDetectingDesc =>
+      'Detecting version info of common development tools in the selected terminal system.';
 
   @override
   String alpineReadyCount(Object ready, Object total) {
-    return '当前终端系统已就绪 $ready/$total 项，可直接勾选缺失项并进入 ReTerminal 自动配置。';
+    return '$ready/$total items ready in the selected terminal system. Check missing items and auto-configure in ReTerminal.';
   }
 
   @override
-  String get alpineBootTasks => '自启动任务';
+  String get alpineBootTasks => 'Boot Tasks';
 
   @override
   String get alpineBootTasksDesc =>
-      '打开 Omnibot 时会在后台检查已启用的任务，并在对应 ReTerminal 会话内启动命令，适合常驻服务。';
+      'When Omnibot opens, enabled tasks are checked in the background and commands are started in the corresponding ReTerminal session. Suitable for persistent services.';
 
   @override
-  String get alpineAddTask => '新增任务';
+  String get alpineAddTask => 'Add Task';
 
   @override
-  String get alpineOpenTerminal => '打开终端';
+  String get alpineOpenTerminal => 'Open Terminal';
 
   @override
   String get alpineNoTasksDesc =>
-      '暂无任务。你可以添加例如 `python app.py`、`node server.js`、`./start.sh` 之类的常驻命令。';
+      'No tasks. You can add persistent commands like `python app.py`, `node server.js`, or `./start.sh`.';
 
   @override
-  String get alpineBootOnAppOpen => '开机打开 app 后启动';
+  String get alpineBootOnAppOpen => 'Start after app opens on boot';
 
   @override
-  String get alpineNotEnabled => '未启用';
+  String get alpineNotEnabled => 'Not enabled';
 
   @override
-  String get alpineRunning => '已在运行';
+  String get alpineRunning => 'Running';
 
   @override
-  String get alpineStartNow => '立即启动';
+  String get alpineStartNow => 'Start Now';
 
   @override
-  String get alpineEdit => '编辑';
+  String get alpineEdit => 'Edit';
 
   @override
-  String get alpineVersionDetected => '已检测到可用版本';
+  String get alpineVersionDetected => 'Version detected';
 
   @override
-  String get alpineVersionNotFound => '未检测到';
+  String get alpineVersionNotFound => 'Not detected';
 
   @override
-  String get alpineTaskNameHint => '请输入任务名称';
+  String get alpineTaskNameHint => 'Enter task name';
 
   @override
-  String get alpineCommandHint => '请输入启动命令';
+  String get alpineCommandHint => 'Enter start command';
 
   @override
-  String get alpineEditBootTask => '编辑自启动任务';
+  String get alpineEditBootTask => 'Edit Boot Task';
 
   @override
-  String get alpineAddBootTask => '新增自启动任务';
+  String get alpineAddBootTask => 'Add Boot Task';
 
   @override
-  String get alpineTaskName => '任务名称';
+  String get alpineTaskName => 'Task Name';
 
   @override
-  String get alpineTaskNameExample => '例如：本地 API 服务';
+  String get alpineTaskNameExample => 'e.g., Local API service';
 
   @override
-  String get alpineStartCommand => '启动命令';
+  String get alpineStartCommand => 'Start Command';
 
   @override
-  String get alpineCommandExample => '例如：python app.py 或 pnpm start';
+  String get alpineCommandExample => 'e.g., python app.py or pnpm start';
 
   @override
-  String get alpineWorkDir => '工作目录';
+  String get alpineWorkDir => 'Working Directory';
 
   @override
-  String get alpineBootAutoStart => '打开小万时自动启动';
+  String get alpineBootAutoStart => 'Auto-start when Omnibot opens';
 
   @override
-  String get alpineDevEnv => '开发环境';
+  String get alpineDevEnv => 'Dev Environment';
 
   @override
   String get alpineAiAgent => 'AI Agent';
 
   @override
-  String get alpineEnvConfig => '环境配置';
+  String get alpineEnvConfig => 'Environment Config';
 
   @override
   String alpineWorkDirValue(Object dir) {
-    return '工作目录：$dir';
+    return 'Working directory: $dir';
   }
 
   @override
-  String get workspaceEmbeddingRetrieval => '记忆嵌入检索';
+  String get workspaceEmbeddingRetrieval => 'Memory Embedding Retrieval';
 
   @override
-  String get chatHistoryStartConversation => '开始对话';
+  String get chatHistoryStartConversation => 'Start a conversation';
 
   @override
-  String get homeDrawerSearching => '正在搜索对话内容…';
+  String get homeDrawerSearching => 'Searching conversations...';
 
   @override
-  String get homeDrawerNoResults => '没有找到相关对话';
+  String get homeDrawerNoResults => 'No matching conversations found';
 
   @override
-  String get homeDrawerSearchHint2 => '试试更短的关键词，或换一种说法';
+  String get homeDrawerSearchHint2 =>
+      'Try shorter keywords or rephrase your search';
 
   @override
-  String get homeDrawerSearchResults => '搜索结果';
+  String get homeDrawerSearchResults => 'Search results';
 
   @override
-  String get homeDrawerResultCount => '条';
+  String get homeDrawerResultCount => 'results';
 
   @override
-  String get homeDrawerScheduled => '定时';
+  String get homeDrawerScheduled => 'Scheduled';
 
   @override
-  String get homeDrawerScheduledTasks => '定时任务';
+  String get homeDrawerScheduledTasks => 'Scheduled tasks';
 
   @override
-  String get homeDrawerPinnedConversations => '置顶会话';
+  String get homeDrawerPinnedConversations => 'Pinned conversations';
 
   @override
   String get homeDrawerAgentSection => 'Agent';
 
   @override
-  String get homeDrawerOmniAiSection => '小万';
+  String get homeDrawerOmniAiSection => 'OmniAi';
 
   @override
-  String get homeDrawerChatOnlySection => '纯聊天';
+  String get homeDrawerChatOnlySection => 'Pure chat';
 
   @override
-  String get homeDrawerAgentNoProject => '其他';
+  String get homeDrawerAgentNoProject => 'Other';
 
   @override
-  String get homeDrawerGreeting => '你好！';
+  String get homeDrawerGreeting => 'Hello!';
 
   @override
-  String get homeDrawerWelcome => '欢迎使用小万';
+  String get homeDrawerWelcome => 'Welcome to Omnibot';
 
   @override
-  String get homeDrawerDawnGreeting => '凌晨啦';
+  String get homeDrawerDawnGreeting => 'Late night';
 
   @override
-  String get homeDrawerDawnSub => '还没休息吗？';
+  String get homeDrawerDawnSub => 'Still awake?';
 
   @override
-  String get homeDrawerDawnGreeting2 => '天还没亮';
+  String get homeDrawerDawnGreeting2 => 'Before dawn';
 
   @override
-  String get homeDrawerDawnSub2 => '早起的你辛苦啦～';
+  String get homeDrawerDawnSub2 => 'Early bird, take care!';
 
   @override
-  String get homeDrawerDawnGreeting3 => '深夜的时光很静';
+  String get homeDrawerDawnGreeting3 => 'Quiet midnight';
 
   @override
-  String get homeDrawerDawnSub3 => '但也要记得给身体留些休息呀～';
+  String get homeDrawerDawnSub3 => 'Remember to get some rest.';
 
   @override
-  String get homeDrawerMorningGreeting => '早安！';
+  String get homeDrawerMorningGreeting => 'Good morning!';
 
   @override
-  String get homeDrawerMorningSub => '开启元气一天';
+  String get homeDrawerMorningSub => 'Start your day with energy';
 
   @override
-  String get homeDrawerMorningGreeting2 => '早呀！';
+  String get homeDrawerMorningGreeting2 => 'Morning!';
 
   @override
-  String get homeDrawerMorningSub2 => '新的一天开始啦';
+  String get homeDrawerMorningSub2 => 'A new day has begun';
 
   @override
-  String get homeDrawerForenoonGreeting => '上午好！';
+  String get homeDrawerForenoonGreeting => 'Good forenoon!';
 
   @override
-  String get homeDrawerForenoonSub => '再忙也别忘了活动下肩膀';
+  String get homeDrawerForenoonSub => 'Take a quick shoulder stretch';
 
   @override
-  String get homeDrawerForenoonGreeting2 => '上午的效率超棒！';
+  String get homeDrawerForenoonGreeting2 => 'Great momentum!';
 
   @override
-  String get homeDrawerForenoonSub2 => '继续加油';
+  String get homeDrawerForenoonSub2 => 'Keep it going';
 
   @override
-  String get homeDrawerLunchGreeting => '午饭时间到！';
+  String get homeDrawerLunchGreeting => 'Lunch time!';
 
   @override
-  String get homeDrawerLunchSub => '好好吃饭，别凑合';
+  String get homeDrawerLunchSub => 'Have a proper meal';
 
   @override
-  String get homeDrawerLunchGreeting2 => '午安～';
+  String get homeDrawerLunchGreeting2 => 'Good noon~';
 
   @override
-  String get homeDrawerLunchSub2 => '吃完记得歇会儿';
+  String get homeDrawerLunchSub2 => 'Take a short break after lunch';
 
   @override
-  String get homeDrawerLunchGreeting3 => '午餐不知道吃什么？';
+  String get homeDrawerLunchGreeting3 => 'Not sure what to eat?';
 
   @override
-  String get homeDrawerLunchSub3 => '让小万帮你推荐吧！';
+  String get homeDrawerLunchSub3 => 'Let Omnibot recommend for you';
 
   @override
-  String get homeDrawerAfternoonGreeting => '喝杯茶提提神';
+  String get homeDrawerAfternoonGreeting => 'Time for a tea break';
 
   @override
-  String get homeDrawerAfternoonSub => '剩下的任务也能轻松搞定～';
+  String get homeDrawerAfternoonSub => 'You\'ve got this!';
 
   @override
-  String get homeDrawerAfternoonGreeting2 => '工作间隙看看窗外';
+  String get homeDrawerAfternoonGreeting2 => 'Look away for a bit';
 
   @override
-  String get homeDrawerAfternoonSub2 => '让眼睛歇一歇～';
+  String get homeDrawerAfternoonSub2 => 'Refresh your eyes for a moment';
 
   @override
-  String get homeDrawerEveningGreeting => '回家路上慢点';
+  String get homeDrawerEveningGreeting => 'Take it easy on the way home';
 
   @override
-  String get homeDrawerEveningSub => '今晚好好放松～';
+  String get homeDrawerEveningSub => 'Relax tonight';
 
   @override
-  String get homeDrawerEveningGreeting2 => '傍晚了';
+  String get homeDrawerEveningGreeting2 => 'Evening breeze';
 
   @override
-  String get homeDrawerEveningSub2 => '吹来的晚风很舒服呀！～';
+  String get homeDrawerEveningSub2 => 'Feels nice, doesn\'t it?';
 
   @override
-  String get homeDrawerEveningGreeting3 => '忙了一天';
+  String get homeDrawerEveningGreeting3 => 'Long day today';
 
   @override
-  String get homeDrawerEveningSub3 => '吃顿好的犒劳自己～';
+  String get homeDrawerEveningSub3 => 'Treat yourself to a good meal';
 
   @override
-  String get homeDrawerNightGreeting => '晚上好！';
+  String get homeDrawerNightGreeting => 'Good evening!';
 
   @override
-  String get homeDrawerNightSub => '享受属于自己的时光吧～';
+  String get homeDrawerNightSub => 'Enjoy your own time';
 
   @override
-  String get homeDrawerNightGreeting2 => '夜色渐浓';
+  String get homeDrawerNightGreeting2 => 'Night is settling in';
 
   @override
-  String get homeDrawerNightSub2 => '准备下早点休息啦～';
+  String get homeDrawerNightSub2 => 'Get ready to rest earlier';
 
   @override
-  String get homeDrawerNightGreeting3 => '该休息了';
+  String get homeDrawerNightGreeting3 => 'Time to rest';
 
   @override
-  String get homeDrawerNightSub3 => '让小万帮你定个闹钟吧！';
+  String get homeDrawerNightSub3 => 'Let Omnibot set an alarm for you';
 
   @override
-  String get homeDrawerLateNightGreeting => '放下手机早点睡';
+  String get homeDrawerLateNightGreeting =>
+      'Put the phone down and sleep earlier';
 
   @override
-  String get homeDrawerLateNightSub => '明天才能元气满满～';
+  String get homeDrawerLateNightSub => 'Recharge for tomorrow';
 
   @override
-  String get homeDrawerLateNightGreeting2 => '深夜了';
+  String get homeDrawerLateNightGreeting2 => 'It is late';
 
   @override
-  String get homeDrawerLateNightSub2 => '好好和今天说晚安～';
+  String get homeDrawerLateNightSub2 => 'Say good night to today';
 
   @override
-  String get dialogCancel => '取消';
+  String get dialogCancel => 'Cancel';
 
   @override
-  String get dialogConfirm => '确认';
+  String get dialogConfirm => 'Confirm';
 
   @override
-  String get dialogOk => '确定';
+  String get dialogOk => 'OK';
 
   @override
-  String get dialogLoading => '加载中';
+  String get dialogLoading => 'Loading';
 
   @override
-  String get dialogPleaseWait => '请稍候...';
+  String get dialogPleaseWait => 'Please wait...';
 
   @override
-  String get webviewDownloading => '正在下载中，请稍候...';
+  String get webviewDownloading => 'Downloading, please wait...';
 
   @override
-  String get webviewDownloadStarted => '开始下载...';
+  String get webviewDownloadStarted => 'Download started...';
 
   @override
-  String get webviewImageSaved => '图片已保存到相册';
+  String get webviewImageSaved => 'Image saved to gallery';
 
   @override
-  String get webviewFileSavedDownloads => '文件已保存到下载目录';
+  String get webviewFileSavedDownloads => 'File saved to Downloads';
 
   @override
   String webviewFileSaved(Object fileName) {
-    return '文件已下载：$fileName';
+    return 'File downloaded: $fileName';
   }
 
   @override
-  String get webviewDownloadFailed => '下载失败';
+  String get webviewDownloadFailed => 'Download failed';
 
   @override
-  String get webviewBrowse => '网页浏览';
+  String get webviewBrowse => 'Web Browser';
 
   @override
-  String get webviewRefresh => '刷新';
+  String get webviewRefresh => 'Refresh';
 
   @override
-  String get webviewLoadFailed => '页面加载失败';
+  String get webviewLoadFailed => 'Page load failed';
 
   @override
-  String get webviewUnknownError => '未知错误';
+  String get webviewUnknownError => 'Unknown error';
 
   @override
-  String get webviewReload => '重新加载';
+  String get webviewReload => 'Reload';
 
   @override
-  String get openclawBaseUrlEmpty => 'OpenClaw Base URL 为空，请先配置';
+  String get openclawBaseUrlEmpty =>
+      'OpenClaw Base URL is empty, please configure first';
 
   @override
-  String get openclawConnected => 'OpenClaw 连接成功，Gateway 协议正常';
+  String get openclawConnected =>
+      'OpenClaw connected successfully, Gateway protocol OK';
 
   @override
   String get openclawConnectedNoChallenge =>
-      'OpenClaw 已连接但未收到 challenge，请检查 Gateway 版本';
+      'OpenClaw connected but no challenge received, check Gateway version';
 
   @override
-  String get openclawTimeout => 'OpenClaw 连接超时，请检查服务地址和网络';
+  String get openclawTimeout =>
+      'OpenClaw connection timeout, check service address and network';
 
   @override
   String openclawFailed(Object error) {
-    return 'OpenClaw 连接失败：$error';
+    return 'OpenClaw connection failed: $error';
   }
 
   @override
-  String get chatHistoryExpandAll => '展开全部日期';
+  String get chatHistoryExpandAll => 'Expand all dates';
 
   @override
-  String get chatHistoryCollapseAll => '折叠全部日期';
+  String get chatHistoryCollapseAll => 'Collapse all dates';
 
   @override
   String chatHistoryMessageCount(Object count) {
-    return '$count 条消息';
+    return '$count messages';
   }
 
   @override
-  String get chatHistoryUntitled => '未命名对话';
+  String get chatHistoryUntitled => 'Untitled conversation';
 
   @override
   String authContinueTaskRequires(Object permissions) {
-    return '继续任务仅要求：$permissions';
+    return 'Continue task only requires: $permissions';
   }
 
   @override
-  String get authSetPermissions => '设置权限';
+  String get authSetPermissions => 'Set Permissions';
 
   @override
-  String get authPermissionsSafe => '请放心，这些权限你随时可以收回';
+  String get authPermissionsSafe =>
+      'Don\'t worry, you can revoke these permissions anytime';
 
   @override
-  String get authCheckingPermissions => '权限检查中...';
+  String get authCheckingPermissions => 'Checking permissions...';
 
   @override
-  String get authContinueTask => '继续任务';
+  String get authContinueTask => 'Continue Task';
 
   @override
-  String get permissionAccessibility => '无障碍权限';
+  String get permissionAccessibility => 'Accessibility permission';
 
   @override
-  String get permissionAccessibilityAndroidGui => 'Android GUI 无障碍权限';
+  String get permissionAccessibilityAndroidGui =>
+      'Android GUI Accessibility permission';
 }
