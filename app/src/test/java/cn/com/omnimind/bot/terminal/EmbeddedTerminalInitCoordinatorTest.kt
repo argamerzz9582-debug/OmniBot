@@ -116,7 +116,7 @@ class EmbeddedTerminalInitCoordinatorTest {
         for (request in differentRequests) {
             val result = withTimeout(1_000L) { coordinator.retry(context, request) }
             assertFalse(result.success)
-            assertEquals("另一个终端环境准备任务正在运行，请稍后再试。", result.message)
+            assertEquals("Another terminal setup task is already running. Please try again later.", result.message)
             assertEquals(snapshot, coordinator.buildSnapshot())
             assertFalse(active.isCompleted)
         }

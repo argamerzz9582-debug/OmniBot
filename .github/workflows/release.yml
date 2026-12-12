@@ -153,7 +153,11 @@ jobs:
       - name: Flutter tests and analysis
         working-directory: ui
         run: |
-          flutter test
+          set -o pipefail
+          flutter test --reporter expanded | awk '{
+            print
+            if (/\[E\]$/ || /Expected:|Actual:|Error: /) print "::error::" $0
+          }'
           flutter analyze --no-fatal-warnings --no-fatal-infos
 
       - name: Install and test WebChat
@@ -177,6 +181,18 @@ jobs:
           :core:terminal-emulator:testDebugUnitTest
           :core:terminal-view:testDebugUnitTest
           -Ptarget=lib/main_standard.dart
+
+      - name: Report failed Android tests
+        if: failure()
+        run: |
+          python3 - <<'PY'
+          import pathlib, xml.etree.ElementTree as ET
+          for report in pathlib.Path('.').glob('**/test-results/**/TEST-*.xml'):
+              for case in ET.parse(report).iter('testcase'):
+                  for failure in case.findall('failure'):
+                      message = failure.get('message', '').split('\n')[0][:500]
+                      print(f"::error::{case.get('classname')}.{case.get('name')}: {message}")
+          PY
 
       - name: Check signing secrets and decode keystore
         id: signing
