@@ -7,12 +7,12 @@ import 'package:flutter/material.dart';
 /// `context.omniPalette` instead of these constants.
 class AppColors {
   // Brand family.
-  static const Color primaryBlue = Color(0xFF5B4BA8);
+  static const Color primaryBlue = Color(0xFF57479F);
   static const Color onBrandPrimary = Color(0xFFFFFFFF);
-  static const Color primaryBlue03 = Color(0x145B4BA8);
+  static const Color primaryBlue03 = Color(0x1457479F);
   static const Color gradientAux = Color(0xFF8C7AE0);
   static const Color iconPrimary = Color(0xFF171223);
-  static const Color buttonPrimary = Color(0xFF5B4BA8);
+  static const Color buttonPrimary = Color(0xFF57479F);
   static const Color buttonSmall = Color(0xFFF1EDF8);
 
   // Accent hues.
@@ -21,7 +21,7 @@ class AppColors {
 
   // Semantic alerts.
   static const Color alertRed = Color(0xFFB02F44);
-  static const Color linkBlue = Color(0xFF5B4BA8);
+  static const Color linkBlue = Color(0xFF57479F);
 
   // Text scale.
   static const Color text90 = Color(0xE5000000);

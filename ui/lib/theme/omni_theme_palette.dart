@@ -86,7 +86,7 @@ class OmniThemePalette extends ThemeExtension<OmniThemePalette> {
     textPrimary: Color(0xFF171223),
     textSecondary: Color(0xFF5F5872),
     textTertiary: Color(0xFF6E6785),
-    accentPrimary: Color(0xFF5B4BA8),
+    accentPrimary: Color(0xFF57479F),
     brandPrimary: Color(0xFF6C57C9),
     brandAccent: Color(0xFFB84055),
     brandSurface: Color(0xFFEDE7FB),

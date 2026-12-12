@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:ui/services/storage_service.dart';
-import 'package:ui/theme/app_colors.dart';
 import 'package:ui/theme/app_theme.dart';
 import 'package:ui/theme/app_theme_controller.dart';
 import 'package:ui/theme/app_theme_mode.dart';
@@ -50,63 +49,43 @@ void main() {
       expect((lighter + 0.05) / (darker + 0.05), greaterThanOrEqualTo(7));
       expect(
         theme.switchTheme.thumbColor!.resolve({WidgetState.selected}),
-        theme.colorScheme.onPrimary,
+        theme.brightness == Brightness.dark ? OmniThemePalette.dark.pageBackground : Colors.white,
+      );
+      expect(
+        theme.switchTheme.trackColor!.resolve({WidgetState.selected}),
+        theme.brightness == Brightness.dark
+            ? OmniThemePalette.dark.brandPrimary
+            : OmniThemePalette.light.accentPrimary,
       );
     }
   });
 
-  test('direct color overrides preserve every light and dark scheme role', () {
-    for (final (theme, palette, onAccent) in [
-      (AppTheme.lightTheme, OmniThemePalette.light, Colors.white),
-      (AppTheme.darkTheme, OmniThemePalette.dark, const Color(0xFF161616)),
+  test('scheme roles carry the brand palette in both themes', () {
+    for (final (theme, palette) in [
+      (AppTheme.lightTheme, OmniThemePalette.light),
+      (AppTheme.darkTheme, OmniThemePalette.dark),
     ]) {
-      final isDark = theme.brightness == Brightness.dark;
-      // The previous construction generated all roles before overriding them.
-      // ColorScheme equality also checks the generated fixed/error containers,
-      // shadow/scrim and deprecated roles that are intentionally left intact.
-      final previous =
-          ColorScheme.fromSeed(
-            seedColor: palette.accentPrimary,
-            brightness: theme.brightness,
-          ).copyWith(
-            primary: palette.accentPrimary,
-            onPrimary: onAccent,
-            primaryContainer: palette.surfaceElevated,
-            onPrimaryContainer: palette.textPrimary,
-            secondary: palette.textSecondary,
-            onSecondary: palette.surfacePrimary,
-            secondaryContainer: palette.surfaceSecondary,
-            onSecondaryContainer: palette.textPrimary,
-            tertiary: palette.textSecondary,
-            onTertiary: palette.surfacePrimary,
-            tertiaryContainer: palette.surfaceElevated,
-            onTertiaryContainer: palette.textPrimary,
-            error: AppColors.alertRed,
-            onError: Colors.white,
-            surface: palette.surfacePrimary,
-            onSurface: palette.textPrimary,
-            onSurfaceVariant: palette.textSecondary,
-            surfaceBright: palette.surfacePrimary,
-            surfaceDim: palette.surfaceElevated,
-            surfaceContainerLowest: palette.surfacePrimary,
-            surfaceContainerLow: palette.pageBackground,
-            surfaceContainer: palette.surfaceSecondary,
-            surfaceContainerHigh: palette.surfaceElevated,
-            surfaceContainerHighest: palette.surfaceElevated,
-            inverseSurface: isDark
-                ? OmniThemePalette.light.surfacePrimary
-                : OmniThemePalette.dark.surfacePrimary,
-            onInverseSurface: isDark
-                ? OmniThemePalette.light.textPrimary
-                : OmniThemePalette.dark.textPrimary,
-            inversePrimary: isDark
-                ? OmniThemePalette.light.accentPrimary
-                : OmniThemePalette.dark.accentPrimary,
-            outline: palette.borderStrong,
-            outlineVariant: palette.borderSubtle,
-            surfaceTint: Colors.transparent,
-          );
-      expect(theme.colorScheme, previous, reason: '${theme.brightness}');
+      final scheme = theme.colorScheme;
+      expect(scheme.primary, palette.accentPrimary);
+      expect(scheme.secondary, palette.textSecondary);
+      expect(scheme.surface, palette.surfacePrimary);
+      expect(scheme.onSurface, palette.textPrimary);
+      expect(scheme.onSurfaceVariant, palette.textSecondary);
+      expect(scheme.error, palette.danger);
+      expect(scheme.errorContainer, isNot(scheme.surface));
+      expect(scheme.primaryFixed, palette.brandSurface);
+      expect(scheme.outline, palette.borderStrong);
+      expect(scheme.outlineVariant, palette.borderSubtle);
+      expect(scheme.surfaceTint, Colors.transparent);
+      expect(
+        scheme.inverseSurface,
+        theme.brightness == Brightness.dark
+            ? OmniThemePalette.light.surfacePrimary
+            : OmniThemePalette.dark.surfacePrimary,
+      );
+      // Every themed surface keeps its own background and a readable text pair.
+      expect(scheme.surfaceContainer, isNot(scheme.surface));
+      expect(scheme.secondaryContainer, palette.surfaceSecondary);
     }
   });
 

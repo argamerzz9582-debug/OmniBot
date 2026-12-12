@@ -128,7 +128,7 @@ class AppBackgroundVisualProfile {
       usesLightText ? const Color(0xFFEFEAF9) : const Color(0xFF4B3F73);
 
   Color get accentBlue =>
-      usesLightText ? const Color(0xFFC9BDFB) : const Color(0xFF5B4BA8);
+      usesLightText ? const Color(0xFFC9BDFB) : const Color(0xFF57479F);
 
   Color get accentGreen =>
       usesLightText ? const Color(0xFFA9F0C6) : const Color(0xFF256B4D);

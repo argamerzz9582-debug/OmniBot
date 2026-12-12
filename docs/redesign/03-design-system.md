@@ -52,7 +52,7 @@ platforms.
 | text primary | `#171223` | `#F5F1FB` |
 | text secondary | `#5F5872` | `#C2B9D4` |
 | text tertiary | `#6E6785` | `#9790AA` |
-| accent (action) | `#5B4BA8` | `#C9BDFB` |
+| accent (action) | `#57479F` | `#C9BDFB` |
 | brand primary | `#6C57C9` | `#B4A6F4` |
 | brand accent | `#B84055` | `#F07C90` |
 | success | `#256B4D` | `#63D2A2` |
@@ -73,9 +73,9 @@ platforms.
 | light text primary / page | 16.92 |
 | light text secondary / page | 6.21 |
 | light text tertiary / page | 4.92 |
-| light accent / white | 6.96 |
+| light accent / white | 7.48 |
 | light coral accent / white | 5.38 |
-| white on light accent | 6.96 |
+| white on light accent | 7.48 |
 | dark ink on dark accent | 10.87 |
 
 All normal-text pairs meet or exceed 4.5:1. The light tertiary token was

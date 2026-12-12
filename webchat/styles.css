@@ -16,9 +16,9 @@
   --text-secondary: #5f5872;
   --muted: #5f5872;
   --subtle: #6e6785;
-  --accent: #5b4ba8;
+  --accent: #57479f;
   --accent-soft: rgb(91 75 168 / 10%);
-  --accent-link: #5b4ba8;
+  --accent-link: #57479f;
   --accent-coral: #b84055;
   --accent-lavender: #8c7ae0;
   --scrim: rgb(23 18 35 / 32%);
@@ -53,7 +53,7 @@
   --tool-error: #b02f44;
   --tool-timeout: #a15a00;
   --tool-interrupted: #8a5a00;
-  --tool-running: #5b4ba8;
+  --tool-running: #57479f;
 
   --danger: #b02f44;
   --danger-soft: #fdeef1;
