@@ -8,6 +8,7 @@ import 'package:ui/features/home/pages/command_overlay/widgets/cards/bot_status.
     show ShimmeringStatusText;
 import 'package:ui/theme/theme_context.dart';
 import 'package:ui/widgets/agent_brand_icon.dart';
+import 'package:ui/widgets/omni_motion.dart';
 
 /// The single header rendered above every agent turn.
 ///
@@ -157,6 +158,14 @@ class _AgentRunHeaderState extends State<AgentRunHeader> {
           key: ValueKey('agent-run-acp-avatar-${widget.taskId}'),
           agentId: widget.agentId,
         ),
+        if (running) ...[
+          const SizedBox(width: 6),
+          OmniStatusOrb(
+            key: ValueKey('agent-run-status-orb-${widget.taskId}'),
+            state: OmniStatusOrbState.working,
+            size: 14,
+          ),
+        ],
         const SizedBox(width: 8),
         ConstrainedBox(
           constraints: BoxConstraints(
