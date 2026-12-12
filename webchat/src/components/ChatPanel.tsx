@@ -5,8 +5,10 @@ import {
   type ChangeEvent,
   type FormEvent,
   type KeyboardEvent,
+  type UIEvent,
 } from "react";
 import { agentAvatarUrl, isRecord } from "../api";
+import { shouldFollowLatest } from "../conversationNavigation";
 import { formatBytes, markdownToHtml, messageContent, messageTime } from "../format";
 import { buildRunTimeline } from "../runTimeline";
 import type { Attachment, ChatMessage, Conversation } from "../types";
@@ -732,6 +734,9 @@ export function ChatPanel({
   const [draft, setDraft] = useState("");
   const [attachments, setAttachments] = useState<Attachment[]>([]);
   const messageListRef = useRef<HTMLDivElement>(null);
+  // True while the reader is parked at the newest message. Streaming must not
+  // drag the viewport back down when they scrolled up to read history.
+  const stickToLatestRef = useRef(true);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const attachmentInputRef = useRef<HTMLInputElement>(null);
   const sortedMessages = [...messages].sort((left, right) => messageTime(left) - messageTime(right));
@@ -769,8 +774,18 @@ export function ChatPanel({
 
   useEffect(() => {
     const list = messageListRef.current;
-    if (list) list.scrollTop = list.scrollHeight;
+    if (!list || !stickToLatestRef.current) return;
+    list.scrollTop = list.scrollHeight;
   }, [messages, activeTaskId]);
+
+  function handleMessageListScroll(event: UIEvent<HTMLDivElement>) {
+    const list = event.currentTarget;
+    stickToLatestRef.current = shouldFollowLatest({
+      scrollHeight: list.scrollHeight,
+      scrollTop: list.scrollTop,
+      clientHeight: list.clientHeight,
+    });
+  }
 
   useEffect(() => {
     const textarea = textareaRef.current;
@@ -782,6 +797,8 @@ export function ChatPanel({
   async function submit(event?: FormEvent<HTMLFormElement>) {
     event?.preventDefault();
     if (!canSend) return;
+    // Sending is an explicit intent to see the newest turn.
+    stickToLatestRef.current = true;
     onClearError();
     const sent = await onSend(draft.trim(), attachments);
     if (sent) {
@@ -846,7 +863,7 @@ export function ChatPanel({
 
       {globalError && <div className="global-error" role="alert">{globalError}</div>}
 
-      <div className="message-list" aria-live="polite" ref={messageListRef}>
+      <div className="message-list" aria-live="polite" ref={messageListRef} onScroll={handleMessageListScroll}>
         {!sortedMessages.length && <EmptyGreeting />}
         {buildGroups(sortedMessages, activeTaskId).map((item, index) => {
           if (item.kind === "run") {

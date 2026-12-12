@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import {
   appendConversationNavigation,
+  shouldFollowLatest,
   type ConversationNavigationHistory,
 } from "../src/conversationNavigation.ts";
 
@@ -30,4 +31,11 @@ test("a navigation branch removes only forward visits", () => {
     keys: ["first", "replacement"],
     index: 1,
   });
+});
+
+test("streaming follows the newest message only while the reader is at the bottom", () => {
+  assert.equal(shouldFollowLatest({ scrollHeight: 2000, scrollTop: 1500, clientHeight: 500 }), true);
+  assert.equal(shouldFollowLatest({ scrollHeight: 2000, scrollTop: 1480, clientHeight: 500 }), true);
+  assert.equal(shouldFollowLatest({ scrollHeight: 2000, scrollTop: 900, clientHeight: 500 }), false);
+  assert.equal(shouldFollowLatest({ scrollHeight: 400, scrollTop: 0, clientHeight: 400 }), true);
 });
